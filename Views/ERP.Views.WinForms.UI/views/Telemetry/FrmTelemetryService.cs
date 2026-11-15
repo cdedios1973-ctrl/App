@@ -35,7 +35,7 @@ namespace ERP.Views.WinForms.UI.views.Telemetry
             if (e is not UpdateStatusEventArgs args) return;
 
             string hora = args.TimeReached.ToString("HH:mm:ss");
-            EscribirLog($"[{hora}] {args.Sender}: {args.Message} [{args.Status}]");
+            EscribirLog($"[{hora}] {args.Sender} {args.Message} : [{args.Status}]");
 
             // Fuerza a Windows Forms a pintar la línea al instante en pantalla
             txtTelemetry.Refresh();
@@ -49,7 +49,7 @@ namespace ERP.Views.WinForms.UI.views.Telemetry
             }
         }
 
-        public void EscribirLog(string mensaje)
+        private void EscribirLog(string mensaje)
         {
             txtTelemetry.AppendText(mensaje + Environment.NewLine);
         }

@@ -91,7 +91,6 @@
             txtTelemetry.Size = new Size(550, 226);
             txtTelemetry.TabIndex = 4;
             txtTelemetry.TabStop = false;
-            txtTelemetry.Text = "C:>";
             txtTelemetry.WordWrap = false;
             // 
             // pnlMainContainer

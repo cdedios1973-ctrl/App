@@ -3,7 +3,6 @@
 using ERP.Application.DTO;
 using ERP.Application.Interfaces.EntityService;
 
-// Controlador básico, SIN SEGURIDAD de momento, para aplicaciones pequeñas a nivel de red local / intranet, con comentarios de uso y guia.
 namespace ERP.UI.Presenters;
 
 public class UserFormPresenter

@@ -44,8 +44,50 @@ namespace ERP.Views.WinForms.UI
                 services.AddSingleton<FrmLoginService>();
                 services.AddSingleton<ILoginView>(provider => provider.GetRequiredService<FrmLoginService>());
 
+                
+                services.AddSingleton<FrmTelemetryService>();
+
                 // 4. Construir el proveedor
                 using var serviceProvider = services.BuildServiceProvider();
+
+                var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
+
+
+                //using (var frmTelemetry = new FrmTelemetryService(messageHandler))
+                using (var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>())
+                {
+                    // Abrimos en modal y capturamos el resultado
+                    DialogResult resultado = frmTelemetry.ShowDialog();
+
+                    messageHandler.updateStatus("C:>", "Checking Database file", "OK", true);
+                    Thread.Sleep(600);
+
+                    messageHandler.updateStatus("   ", "Creando archivo SQLite...", "OK");
+                    Thread.Sleep(600);
+
+                    messageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
+                    Thread.Sleep(700);
+
+                    messageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
+                    Thread.Sleep(500);
+
+                    messageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
+                    Thread.Sleep(600);
+
+                    messageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
+
+                    if (resultado == DialogResult.OK)
+                    {
+                        MessageBox.Show("Continuar");
+                        // Servicio de creación/migración de SQLite
+                        // dbInitializer.InitializeDatabase();
+                    }
+                    else
+                    {
+                        MessageBox.Show("pulsado cancel");
+                        //throw new FileNotFoundException($"No se encontró la base de datos '{dbConfig.DatabaseName}' en la ruta '{dbConfig.LocalDatabasePath}'.");
+                    }
+                }
 
                 // 4.5 Verificar que la base de datos existe
                 var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
@@ -53,7 +95,7 @@ namespace ERP.Views.WinForms.UI
 
                 if (!fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName))
                 {
-                    var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
+                    //var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
 
                     // TODO : para sqlite installer
                     //messageHandler.updateStatus("SQLite", "Creando tabla Usuarios", "OK");
@@ -61,10 +103,8 @@ namespace ERP.Views.WinForms.UI
                     using (var frmTelemetry = new FrmTelemetryService(messageHandler))
                     {
                         // Le pasamos las trazas estilo MS-DOS antes de mostrarla
-                        frmTelemetry.EscribirLog($" Error de comando : No se encuentra {dbConfig.DatabaseName}");
-                        frmTelemetry.EscribirLog($" Ruta : {dbConfig.LocalDatabasePath}");
-                        frmTelemetry.EscribirLog("");
-                        frmTelemetry.EscribirLog("  [F2] Instalar base de datos    [F3] Salir");
+                        messageHandler.updateStatus("SETUP", $" Error de comando: No se encuentra {dbConfig.DatabaseName}" , "");
+                        messageHandler.updateStatus("Options:", $"  [F2] Instalar base de datos    [F3] Salir" , "");
 
                         // Simulación síncrona paso a paso usando tu AppMessageHandler
                         frmTelemetry.AccionInstalacion = () =>
