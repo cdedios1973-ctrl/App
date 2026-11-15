@@ -30,7 +30,8 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
 
         const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Password], [User].[MachineName] " +
         "FROM UserLogin INNER JOIN USER ON [UserLogin].[UserId] = [User].[ID] " +
-        "WHERE [UserLogin].[UserName] = @UserName;";
+        "WHERE [User].[Active] = 1 " +
+        "AND [UserLogin].[UserName] = @UserName;";
 
         AuthUserDto? loggedUser = null;
 
