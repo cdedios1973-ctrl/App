@@ -2,7 +2,7 @@
 using ERP.Views.Presenter.Interfaces;
 using System;
 
-namespace ERP.View.Presenter.Telemetry;
+namespace ERP.Views.Presenter.Telemetry;
 
 internal sealed class TelemetryPresenter
 {

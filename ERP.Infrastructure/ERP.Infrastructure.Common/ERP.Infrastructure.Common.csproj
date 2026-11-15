@@ -9,23 +9,17 @@
 
   <ItemGroup>
     <Compile Remove="Common\DDBB\**" />
-    <Compile Remove="Deprecated\Database Related\DbType\**" />
-    <Compile Remove="Deprecated\Database Related\DbType\**" />
-    <Compile Remove="Deprecated\Database Related\DbType\**" />
+    <Compile Remove="Deprecated\**" />
     <Compile Remove="Docs\**" />
     <Compile Remove="OLD\**" />
     <Compile Remove="Persistance\**" />
     <EmbeddedResource Remove="Common\DDBB\**" />
-    <EmbeddedResource Remove="Deprecated\Database Related\DbType\**" />
-    <EmbeddedResource Remove="Deprecated\Database Related\DbType\**" />
-    <EmbeddedResource Remove="Deprecated\Database Related\DbType\**" />
+    <EmbeddedResource Remove="Deprecated\**" />
     <EmbeddedResource Remove="Docs\**" />
     <EmbeddedResource Remove="OLD\**" />
     <EmbeddedResource Remove="Persistance\**" />
     <None Remove="Common\DDBB\**" />
-    <None Remove="Deprecated\Database Related\DbType\**" />
-    <None Remove="Deprecated\Database Related\DbType\**" />
-    <None Remove="Deprecated\Database Related\DbType\**" />
+    <None Remove="Deprecated\**" />
     <None Remove="Docs\**" />
     <None Remove="OLD\**" />
     <None Remove="Persistance\**" />
@@ -39,8 +33,8 @@
 	<ItemGroup>
 		<ProjectReference Include="..\..\ERP.Application\ERP.Application.csproj" />
 		<ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />
-		<ProjectReference Include="..\..\Infrastructure\ERP.Infrastructure.Sqlite\ERP.Infrastructure.Sqlite.csproj" />
 		<ProjectReference Include="..\ERP.Infrastructure.Services\ERP.Infrastructure.Services.csproj" />
+		<ProjectReference Include="..\ERP.Infrastructure.Sqlite\ERP.Infrastructure.Sqlite.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -8,7 +8,7 @@ using ERP.Views.Presenter.Interfaces;
 /// Layer responsible for communicating view requests to logic calls
 /// </summary>
 
-namespace ERP.View.Presenter.Login;
+namespace ERP.Views.Presenter.Login;
 
 internal sealed class LoginPresenter
 {

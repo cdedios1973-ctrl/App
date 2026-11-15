@@ -8,8 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Deprecated\**" />
     <Compile Remove="Interfaces\IDAOCommands\**" />
+    <EmbeddedResource Remove="Deprecated\**" />
     <EmbeddedResource Remove="Interfaces\IDAOCommands\**" />
+    <None Remove="Deprecated\**" />
     <None Remove="Interfaces\IDAOCommands\**" />
   </ItemGroup>
 

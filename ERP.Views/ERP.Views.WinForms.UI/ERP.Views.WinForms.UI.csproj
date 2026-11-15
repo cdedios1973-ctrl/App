@@ -18,8 +18,8 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />
-		<ProjectReference Include="..\..\Infrastructure\ERP.Infrastructure.Common\ERP.Infrastructure.Common.csproj" />
-		<ProjectReference Include="..\ERP.Views.Presenter\ERP.View.Presenter.csproj" />
+		<ProjectReference Include="..\..\ERP.Infrastructure\ERP.Infrastructure.Common\ERP.Infrastructure.Common.csproj" />
+		<ProjectReference Include="..\ERP.Views.Presenter\ERP.Views.Presenter.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
