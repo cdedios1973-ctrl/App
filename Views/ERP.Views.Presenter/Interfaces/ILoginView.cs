@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ERP.View.Presenter.Interfaces;
+namespace ERP.Views.Presenter.Interfaces;
 
 public interface ILoginView
 {

@@ -74,7 +74,6 @@
             btnClose.TabIndex = 4;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
-            btnClose.Click += btnClose_Click;
             // 
             // txtTelemetry
             // 
@@ -125,10 +124,8 @@
             Controls.Add(pnlMainContainer);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FrmTelemetryService";
-            ShowInTaskbar = false;
-            StartPosition = FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.Manual;
             Text = "FrmTelemetryService";
-            TopMost = true;
             pnlTitle.ResumeLayout(false);
             pnlTitle.PerformLayout();
             pnlMainContainer.ResumeLayout(false);

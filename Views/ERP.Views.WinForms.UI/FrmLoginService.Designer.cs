@@ -173,6 +173,7 @@
             FormBorderStyle = FormBorderStyle.None;
             Margin = new Padding(4, 3, 4, 3);
             Name = "FrmLoginService";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Servicio de Acceso a la Aplicación";
             gbLogin.ResumeLayout(false);
             gbLogin.PerformLayout();

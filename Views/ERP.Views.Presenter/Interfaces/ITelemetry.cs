@@ -1,16 +1,16 @@
 ﻿using System;
 
-namespace ERP.View.Presenter.Interfaces;
+namespace ERP.Views.Presenter.Interfaces;
 
 public interface ITelemetry
 {
-    // Propiedades para leer los TextBox
-    //string Usuario { get; }
-    //string Password { get; }
 
-    event EventHandler MinimizeClick;
+    event EventHandler CloseButtonClick;
 
     void ShowMessage(string message);
-    void WindowMinimize();
+
+    void ProcessCommandKey(string keyData);
+
+    void CloseApplication();
 
 }

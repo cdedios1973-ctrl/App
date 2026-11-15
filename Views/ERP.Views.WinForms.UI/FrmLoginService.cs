@@ -8,7 +8,7 @@ using System.Windows.Forms;
 //using System.Data;
 //using System.Text;
 //using System.Threading.Tasks;
-using ERP.View.Presenter.Interfaces;
+using ERP.Views.Presenter.Interfaces;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -37,7 +37,6 @@ public partial class FrmLoginService : Form, ILoginView
         this.btnClose.Click += BtnClose_Click;
     }
 
-    /*
     private void FrmLoginService_Load(object sender, EventArgs e)
     {
         this.CenterToScreen();
@@ -49,7 +48,6 @@ public partial class FrmLoginService : Form, ILoginView
         this.ApplyLinuxCloseButtonStyle(ref this.btnClose);
 
     }
-    */
 
     // Método mágico para transformar cualquier botón cuadrado en un círculo
     private void ChangeButtonStyleRounded(Button boton)
