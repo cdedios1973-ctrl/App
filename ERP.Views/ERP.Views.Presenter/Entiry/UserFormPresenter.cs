@@ -9,9 +9,6 @@ public class UserFormPresenter
 {
     private readonly IUserService _userService;
 
-    #region Constructor
-
-    // Inyección limpia de dependencias (Fail-Fast de infraestructura)
     public UserFormPresenter(IUserService userService)
     {
         if(userService == null)
@@ -20,16 +17,10 @@ public class UserFormPresenter
         this._userService = userService;
     }
 
-    #endregion
-
-    // TODO : Mover la validacion a la logica, en la transformacion de dto a poco deberia saltar el error
-    // TODO : Ademas es alli donde hay que aplicar la seguridad de Microsoft para que no instancie a Persistencia si no tiene permisos
-    // TODO : Tambien creo que se aplica mejor alli SOLID, donde se valida la Logica
+    // TODO : Mover la validacion a Application.
     /// <summary>
     /// Procesa el registro acumulando estados en una lista.
     /// </summary>
-    #region Logic Service Call { Add New User }
-
     public List<string> ExecuteRegister(UserDto userRawData)
     {
         var errors = new List<string>();
@@ -67,7 +58,4 @@ public class UserFormPresenter
         }
         return errors;
     }
-
-    #endregion
-
 }

@@ -3,7 +3,7 @@
 /// <summary>
 /// Modelo Visual Studio versiones anteriores
 /// DTO de la tabla maestra 'User' (Vista).
-/// Nota de diseño: Se conserva este formato clásico (readonly + get puro con campos privados) como referencia histórica. 
+/// Nota de diseño: Se conserva este formato clásico (readonly + get con campos privados) como referencia histórica. 
 /// En la refactorización final hacia Native AOT, se migra hacia record class con init para eliminar la necesidad de reflexión dinámica y suprimir el atributo 
 /// [Serializable] obsoleto
 /// </summary>
@@ -19,29 +19,16 @@ namespace ERP.Application.DTO
         private readonly string _address;
         private readonly string _countryIdentity;
 
-        #region Properties { immutable, locked after creation }
         public long Id
-        {
-            get { return this._id; }
-        }
+        { get { return this._id; } }
         public string Name
-        {
-            get { return this._name; }
-        }
+        { get { return this._name; } }
         public string Surname
-        {
-            get { return this._surname; }
-        }
+        { get { return this._surname; } }
         public string Address
-        {
-            get { return this._address; }
-        }
+        { get { return this._address; } }
         public string CountryIdentity
-        {
-            get { return this._countryIdentity; }
-        }
-
-        #endregion
+        { get { return this._countryIdentity; } }
 
         /// <summary>
         /// Inicializa una nueva instancia de la clase <see cref="UserDto"/>.
@@ -51,8 +38,6 @@ namespace ERP.Application.DTO
         /// <param name="surname">User.Surname</param>
         /// <param name="address">User.Address</param>
         /// <param name="countryIdentity">User.CountryIdentity</param>
-
-        #region Constructor
         public UserDto(long id, string name, string surname, string address, string countryIdentity) 
         {
             this._id = id;
@@ -61,8 +46,5 @@ namespace ERP.Application.DTO
             this._address = address;
             this._countryIdentity = countryIdentity;
         }
-
-        #endregion
-
     }
 }

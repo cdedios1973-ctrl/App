@@ -5,19 +5,14 @@ using ERP.Application.DTO;
 using ERP.Application.Interfaces.EntityService;
 using ERP.Application.Interfaces.Persistence;
 
-// TODO : Aqui es donde debo implementar la seguridad de microsoft, para que no llegue a la capa de persistencia
-// TODO : Implementar en main() -> Inicializacion de herramientas.
-// TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, pero se evita el salto en el autonumerico
-// DONE : La logica solo procesa aqui validaciones y tranformacion dto->poco
-
+// TODO : Aqui es donde debo implementar la seguridad
+// TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
 namespace ERP.Application.Services.Entities;
 
 internal sealed class UserService : IUserService
 {
     private const string INCORRECT_PARAM = "Parámetros incorrectos.";
     private readonly IUserWriteRepository _userRepository;
-
-    #region Constructor
 
     public UserService(IUserWriteRepository userReposity)
     {
@@ -27,20 +22,13 @@ internal sealed class UserService : IUserService
         _userRepository = userReposity;
     }
 
-    #endregion
-
-    #region Interface Implementation { Insert, Update, Delete Methods }
-
     public bool InsertUser(UserDto user)
     {
-        // 1. Validaciones defensivas de entrada
         if (user == null)
             throw new ArgumentException(nameof(user), INCORRECT_PARAM);
 
-        // 2. Mapeo de datos a entidad de dominio
         // Si hubiese que realizar calculos seria aqui.
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-
         return this._userRepository.Insert(userEntity);
     }
 
@@ -51,9 +39,7 @@ internal sealed class UserService : IUserService
 
         // TODO : Comprobar que campos son los obigatorios y cuales no se deben de cambiar, p.e. NIF o identificativo único
 
-        // Mapeo manual a entidad de dominio
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-
         return this._userRepository.Update(userEntity);
     }
 
@@ -63,7 +49,6 @@ internal sealed class UserService : IUserService
             throw new ArgumentException(nameof(user), INCORRECT_PARAM);
 
         bool isSuccess = false;
-
         if (user.Id > 0)
         {
             User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
@@ -71,7 +56,4 @@ internal sealed class UserService : IUserService
         }
         return isSuccess;
     }
-
-    #endregion
-
 }

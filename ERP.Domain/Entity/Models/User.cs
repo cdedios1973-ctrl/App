@@ -15,8 +15,6 @@ namespace ERP.Domain.Entity
         private readonly string _address;
         private readonly string _countryIdentity;
 
-        #region Constructor
-
         public User(long id, string name, string surname, string address, string countryIdentity) 
         {
             this._id = id;
@@ -26,36 +24,19 @@ namespace ERP.Domain.Entity
             this._countryIdentity = countryIdentity;
         }
 
-        #endregion
-
-        #region Properties { Readonly }
-
         public long Id
-        {   
-            get { return this._id; }
-        }
+        { get { return this._id; } }
 
         public string Name
-        { 
-            get { return this._name; }
-        }
+        { get { return this._name; } }
 
         public string Surname
-        { 
-            get { return this._surname; }
-        }
+        { get { return this._surname; } }
 
         public string Address
-        { 
-            get { return this._address; }
-        }
+        { get { return this._address; } }
 
         public string CountryIdentity
-        {
-            get { return this._countryIdentity; }
-        }
-
-        #endregion
-
+        { get { return this._countryIdentity; } }
     }
 }

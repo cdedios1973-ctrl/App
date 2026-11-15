@@ -18,6 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ERP.Application\ERP.Application.csproj" />
     <ProjectReference Include="..\ERP.Domain\ERP.Domain.csproj" />
+    <ProjectReference Include="..\ERP.Infrastructure\ERP.Infrastructure.Sqlite\ERP.Infrastructure.Sqlite.csproj" />
     <ProjectReference Include="..\ERP.Views\ERP.Views.Presenter\ERP.Views.Presenter.csproj" />
   </ItemGroup>
 

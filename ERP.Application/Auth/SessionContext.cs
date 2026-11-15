@@ -7,7 +7,7 @@ public sealed class SessionContext : ISessionContext
 {
     private AuthUser? _currentUser;
 
-    // TODO: Nueva sintaxis : public bool IsAuthenticated => _currentUser is not null;
+    // TODO: sintaxis : public bool IsAuthenticated => _currentUser is not null;
     public bool IsAuthenticated 
     {
         get { return (this._currentUser != null); }
@@ -17,8 +17,6 @@ public sealed class SessionContext : ISessionContext
     {
         _currentUser = new AuthUser(userId, userName, machineName);
     }
-
-    #region Interface Implementation
 
     public void Clear()
     { 
@@ -39,8 +37,6 @@ public sealed class SessionContext : ISessionContext
     {
         return this._currentUser?.MachineName ?? string.Empty;
     }
-
-    #endregion
 
 }
 

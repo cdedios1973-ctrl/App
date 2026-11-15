@@ -24,15 +24,10 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
     /// <summary>
     /// Inicializa una nueva instancia de la clase <see cref="SqliteUserWriteRepository"/>.
     /// </summary>
-    
-    #region Constructor
-
     internal SqliteUserWriteRepository(IConnectionStringService connectionStringService)
     {
         this._connectionStringService = connectionStringService;
     }
-
-    #endregion
 
     /// <summary>
     /// Inserta el registro del usuario actual en la base de datos. Modelo previo con bloque try/catch/finally
@@ -42,9 +37,6 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
     /// <remarks>
     /// **Seguridad:** Requiere nivel de permiso 2 o superior.
     /// </remarks>
-    
-    #region Interface Implementation { Insert Command }
-
     public bool Insert(User user)
     {
         if (user == null)
@@ -111,8 +103,6 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
         return lid > 0;
     }
 
-    #endregion
-
     /// <summary>
     /// Modifica el registro del usuario actual en la base de datos.
     /// </summary>
@@ -121,8 +111,6 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
     /// <remarks>
     /// **Seguridad:** Requiere nivel de permiso 2 o superior.
     /// </remarks>
-
-    #region Interface Implementation { Update Command }
     public bool Update(User user)
     {
         if (user == null)
@@ -163,8 +151,6 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
         return isSuccess;
     }
 
-    #endregion
-
     /// <summary>
     /// Elimina el registro del usuario actual en la base de datos.
     /// </summary>
@@ -173,9 +159,6 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
     /// <remarks>
     /// **Seguridad:** Requiere nivel de permiso 2 o superior.
     /// </remarks>
-
-    #region Interface Implementation { Delete Command }
-
     public bool Delete(User user)
     {
         if (user == null)
@@ -209,7 +192,4 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
         }
         return isSuccess;
     }
-
-    #endregion
-
 }

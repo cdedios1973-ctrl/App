@@ -12,24 +12,31 @@ namespace ERP.Infrastructure.Sqlite;
 internal class SqliteAuthUserRepository : IAuthUserReadRepository
 {
     private readonly IConnectionStringService _connectionStringService;
+    private readonly IEnvironmentContext _environmentContext;
 
     public SqliteAuthUserRepository(IConnectionStringService connectionStringService, IEnvironmentContext environmentContext)
     {
-        this._connectionStringService = connectionStringService;
+        ArgumentNullException.ThrowIfNull(connectionStringService);
+        ArgumentNullException.ThrowIfNull(environmentContext);
 
-        if (environmentContext == null ||
-            string.IsNullOrEmpty(environmentContext.GetMachineIdentity()) ||
-            string.IsNullOrEmpty(environmentContext.GetCurrentUserIdentity()))
-            throw new UnauthorizedAccessException(nameof(environmentContext));
+        _connectionStringService = connectionStringService;
+        _environmentContext = environmentContext;
     }
 
     public AuthUserDto? Find(UserLoginQueryDto userToLogin)
     {
-        if (userToLogin == null || string.IsNullOrEmpty(userToLogin.UserName))
-            throw new ArgumentNullException(nameof(userToLogin), "SqliteAuthUserRepository: Incorrect arguments");
+
+        if (string.IsNullOrWhiteSpace(_environmentContext.GetMachineIdentity()) ||
+            string.IsNullOrWhiteSpace(_environmentContext.GetCurrentUserIdentity()))
+        {
+            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
+        }
+
+        ArgumentNullException.ThrowIfNull(userToLogin);
+        ArgumentException.ThrowIfNullOrWhiteSpace(userToLogin.UserName);
 
         const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Password], [User].[MachineName] " +
-        "FROM UserLogin INNER JOIN USER ON [UserLogin].[UserId] = [User].[ID] " +
+        "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[ID] " +
         "WHERE [User].[Active] = 1 " +
         "AND [UserLogin].[UserName] = @UserName;";
 
