@@ -28,12 +28,12 @@ public sealed class SessionContext : ISessionContext
         return this._currentUser?.UserId ?? 0;
     }
     
-    public string? GetCurrenUserName()
+    public string? GetCurrentUserName()
     { 
         return _currentUser?.UserName ?? string.Empty;
     }
     
-    public string? GetCurrenMachine()
+    public string? GetCurrentMachine()
     {
         return this._currentUser?.MachineName ?? string.Empty;
     }

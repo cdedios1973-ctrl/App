@@ -1,4 +1,5 @@
-﻿using ERP.Application.Auth;
+﻿using System;
+using ERP.Application.Auth;
 using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Interfaces.Persistence;
 using ERP.Application.Services;
@@ -12,7 +13,6 @@ using ERP.Infrastructure.Services;
 using ERP.Infrastructure.Services.Files;
 using ERP.Infrastructure.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
-using System;
 
 namespace ERP.Infrastructure.Common.Start;
 
@@ -20,20 +20,20 @@ internal sealed class ApplicationStart
 {
     private readonly IServiceCollection _services;
     
-    public ApplicationStart(IServiceCollection services) // El constructor recibe la lista oficial del Main
+    public ApplicationStart(IServiceCollection services)
     {
         this._services = services;
     }
 
     public void Initialize()
     {
-        // 1. Herramientas básicas (se crean una vez y viven siempre)
+        // 1. Herramientas básicas
         this._services.AddSingleton<IFileSystemChecker, LocalFileSystemChecker>();
         this._services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
         this._services.AddSingleton<ISessionContext, SessionContext>();
         this._services.AddSingleton<AppMessageHandler>();
 
-        // 2. Configuración (lee el JSON una vez)
+        // 2. Configuración
         this._services.AddSingleton<ApplicationSettings>();
         this._services.AddSingleton<IDatabaseConfig>(p => p.GetRequiredService<ApplicationSettings>().GetValues());
         this._services.AddSingleton<IStorageConfig>(p => p.GetRequiredService<ApplicationSettings>().GetValues());

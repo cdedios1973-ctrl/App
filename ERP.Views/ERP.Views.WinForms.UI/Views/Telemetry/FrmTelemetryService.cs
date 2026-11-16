@@ -1,18 +1,37 @@
-﻿using System;
+﻿using ERP.Views.Presenter.Interfaces;
+using System;
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using ERP.Views.Presenter.Interfaces;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
 public partial class FrmTelemetryService : Form , ITelemetryView
 {
+
+    // API de Windows para enviar mensajes de Scroll
+    [DllImport("user32.dll", CharSet = CharSet.Auto)]
+    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+    private const int WM_VSCROLL = 0x115; // Mensaje de scroll vertical
+    private const int SB_LINEUP = 0;      // Mover una línea arriba
+    private const int SB_LINEDOWN = 1;    // Mover una línea abajo
+
     public FrmTelemetryService()
     {
         InitializeComponent();
 
+        txtTelemetry.ReadOnly = true;
+        txtTelemetry.Enabled = true;
+        txtTelemetry.ScrollBars = ScrollBars.None;
+
         this.KeyPreview = true;
         this.btnClose.Click += BtnClose_Click;
+        this.btnScrollUp.Click += BtnScrollUp_Click;
+        this.btnScrollDown.Click += BtnScrollDown_Click;
+
+        this.ApplyScrollButtonsStyle();
+
     }
 
     public event EventHandler? CloseButtonClick;
@@ -50,6 +69,34 @@ public partial class FrmTelemetryService : Form , ITelemetryView
         if (MessageBox.Show("¿ Seguro que desea finalizar la aplicacion ? ", "Finalizar", MessageBoxButtons.YesNo) == DialogResult.Yes)
             System.Windows.Forms.Application.Exit();
     }
+
+    // Evento del botón para subir (▲)
+    private void BtnScrollUp_Click(object? sender, EventArgs e)
+    {
+        SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEUP, IntPtr.Zero);
+    }
+
+    // Evento del botón para bajar (▼)
+    private void BtnScrollDown_Click(object? sender, EventArgs e)
+    {
+        SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEDOWN, IntPtr.Zero);
+    }
+
+    private void ApplyScrollButtonsStyle()
+    {
+        btnScrollUp.FlatStyle = FlatStyle.Flat;
+        btnScrollUp.FlatAppearance.BorderSize = 0;
+        btnScrollUp.BackColor = Color.FromArgb(20, 20, 40); // Ajusta al azul de tu fondo
+        btnScrollUp.ForeColor = Color.White;
+        btnScrollUp.Text = "▲";
+
+        btnScrollDown.FlatStyle = FlatStyle.Flat;
+        btnScrollDown.FlatAppearance.BorderSize = 0;
+        btnScrollDown.BackColor = Color.FromArgb(20, 20, 40);
+        btnScrollDown.ForeColor = Color.White;
+        btnScrollDown.Text = "▼";
+    }
+
 
 
     //private readonly AppMessageHandler _messageHandler;

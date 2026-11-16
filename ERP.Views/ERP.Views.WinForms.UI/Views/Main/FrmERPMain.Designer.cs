@@ -38,10 +38,10 @@
             panel1 = new Panel();
             pnlDetail = new Panel();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            pnlHeaderModule = new Panel();
-            lblModulePath = new Label();
             itemCardControl1 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             itemCardControl2 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
+            pnlHeaderModule = new Panel();
+            lblModulePath = new Label();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlDetail.SuspendLayout();
@@ -149,6 +149,22 @@
             flowLayoutPanel1.Size = new Size(594, 344);
             flowLayoutPanel1.TabIndex = 0;
             // 
+            // itemCardControl1
+            // 
+            itemCardControl1.Location = new Point(20, 20);
+            itemCardControl1.Margin = new Padding(8);
+            itemCardControl1.Name = "itemCardControl1";
+            itemCardControl1.Size = new Size(77, 110);
+            itemCardControl1.TabIndex = 0;
+            // 
+            // itemCardControl2
+            // 
+            itemCardControl2.Location = new Point(113, 20);
+            itemCardControl2.Margin = new Padding(8);
+            itemCardControl2.Name = "itemCardControl2";
+            itemCardControl2.Size = new Size(77, 110);
+            itemCardControl2.TabIndex = 1;
+            // 
             // pnlHeaderModule
             // 
             pnlHeaderModule.BackColor = Color.FromArgb(234, 234, 234);
@@ -175,26 +191,11 @@
             lblModulePath.Text = "Home";
             lblModulePath.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // itemCardControl1
-            // 
-            itemCardControl1.Location = new Point(20, 20);
-            itemCardControl1.Margin = new Padding(8);
-            itemCardControl1.Name = "itemCardControl1";
-            itemCardControl1.Size = new Size(77, 110);
-            itemCardControl1.TabIndex = 0;
-            // 
-            // itemCardControl2
-            // 
-            itemCardControl2.Location = new Point(113, 20);
-            itemCardControl2.Margin = new Padding(8);
-            itemCardControl2.Name = "itemCardControl2";
-            itemCardControl2.Size = new Size(77, 110);
-            itemCardControl2.TabIndex = 1;
-            // 
             // FrmERPMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             ClientSize = new Size(800, 450);
             Controls.Add(pnlDetail);
             Controls.Add(panel1);

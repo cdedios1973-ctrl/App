@@ -19,85 +19,59 @@ public partial class FrmLoginService : Form, ILoginView
     public event EventHandler MinimizarClick;
 
     public string Usuario => txtUser.Text;
-
     public string Password => txtPass.Text;
 
-    // El contenedor de .NET 9 inyectará el controlador aquí automáticamente al arrancar
+    private bool _moving = false;
+    private Point _initialPos;
+
     public FrmLoginService()
     {
         InitializeComponent();
-
-        // Solo una suscripción por botón, delegando al Presenter
         btnClose.Click += (s, e) => CerrarClick?.Invoke(this, EventArgs.Empty);
         btnMinimize.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
         btnAccept.Click += (s, e) => LoginClick?.Invoke(this, EventArgs.Empty);
 
-
-        // Conectar los botones de barra de título que ya creaste en el Designer
-        //btnClose.Click += (s, e) => CerrarClick?.Invoke(this, EventArgs.Empty);
-        //btnMinimize.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
-        //btnAccept.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
-        //this.btnAccept.Click += BtnAccept_Click;
-        //this.btnMinimize.Click += BtnMinimize_Click;
-        //this.btnClose.Click += BtnClose_Click;
+        this.pnlTitle.MouseDown += pnlTitle_MouseDown;
+        this.pnlTitle.MouseMove += pnlTitle_MouseMove;
+        this.pnlTitle.MouseUp += pnlTitle_MouseUp;
     }
 
-    private void FrmLoginService_Load(object sender, EventArgs e)
+    private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
-        this.CenterToScreen();
-
-        this.ChangeButtonStyleRounded(btnMinimize);
-        this.ChangeButtonStyleRounded(btnClose);
-
-        this.ApplyLinuxMinusButtonStyle(ref this.btnMinimize);
-        this.ApplyLinuxCloseButtonStyle(ref this.btnClose);
-
+        if (e.Button == MouseButtons.Left)
+        {
+            this._moving = true;
+            this._initialPos = new Point(e.X, e.Y);
+        }
     }
 
-    // Método mágico para transformar cualquier botón cuadrado en un círculo
-    private void ChangeButtonStyleRounded(Button boton)
+    private void pnlTitle_MouseMove(object? sender, MouseEventArgs e)
     {
-        GraphicsPath rutaClip = new GraphicsPath();
-        // Dibuja una elipse que ocupa todo el ancho y alto del botón
-        rutaClip.AddEllipse(0, 0, boton.Width, boton.Height);
-        boton.Region = new Region(rutaClip);
+        if (this._moving)
+        {
+            Point posicionPantalla = PointToScreen(e.Location);
+            this.Location = new Point(posicionPantalla.X - this._initialPos.X, posicionPantalla.Y - this._initialPos.Y);
+        }
     }
-
-    // 2. Colores estilo Linux (Ubuntu / Fedora) -> Minimizar: Gris oscuro o naranja apagado
-    private void ApplyLinuxMinusButtonStyle(ref Button btn)
+    private void pnlTitle_MouseUp(object? sender, MouseEventArgs e)
     {
-        btn.BackColor = Color.FromArgb(212, 212, 212);
-        btn.ForeColor = Color.FromArgb(60, 60, 60);
+        this._moving = false;
     }
 
-    // Cerrar: El clásico rojo/naranja de Linux
-    private void ApplyLinuxCloseButtonStyle(ref Button btn)
-    {
-        btn.BackColor = Color.FromArgb(232, 17, 35);
-        btn.ForeColor = Color.White;
-    }
-
-    // Acciones de los botones
     private void BtnMinimize_Click(object? sender, EventArgs e)
     {
         this.WindowState = FormWindowState.Minimized;
     }
 
-    private void BtnClose_Click(object? sender, EventArgs e)
-    {
-        this.Close();
-    }
 
     private void BtnAccept_Click(object? sender, EventArgs e)
     {
         LoginClick?.Invoke(this, EventArgs.Empty);
     }
 
-    
     private void FrmLoginService_FormClosing(object sender, FormClosingEventArgs e)
     {
         if (this.DialogResult == DialogResult.OK || e.Cancel) return;
-
         DialogResult resultado = MessageBox.Show("¿Estás seguro de que deseas salir de la aplicación?",
             "Confirmar cierre", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
@@ -116,8 +90,15 @@ public partial class FrmLoginService : Form, ILoginView
         this.Close();
     }
 
-    public void MinimizarVentana() => this.WindowState = FormWindowState.Minimized;
-    public void CerrarAplicacion() => this.Close();
+    public void MinimizarVentana() 
+    {
+        this.WindowState = FormWindowState.Minimized;
+    }
+
+    public void CerrarAplicacion()
+    {
+        this.Close();
+    }
 
     public void Login()
     {

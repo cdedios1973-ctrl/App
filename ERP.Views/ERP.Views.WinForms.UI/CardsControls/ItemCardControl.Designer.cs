@@ -29,24 +29,11 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ItemCardControl));
-            picIcon = new PictureBox();
             lblTitle = new Label();
             lblSubtitle = new Label();
+            picIcon = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)picIcon).BeginInit();
             SuspendLayout();
-            // 
-            // picIcon
-            // 
-            picIcon.BackColor = Color.White;
-            picIcon.Dock = DockStyle.Top;
-            picIcon.Image = (Image)resources.GetObject("picIcon.Image");
-            picIcon.Location = new Point(0, 0);
-            picIcon.Name = "picIcon";
-            picIcon.Padding = new Padding(8);
-            picIcon.Size = new Size(77, 70);
-            picIcon.SizeMode = PictureBoxSizeMode.Zoom;
-            picIcon.TabIndex = 0;
-            picIcon.TabStop = false;
             // 
             // lblTitle
             // 
@@ -71,6 +58,19 @@
             lblSubtitle.Text = "Rol";
             lblSubtitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // picIcon
+            // 
+            picIcon.BackColor = Color.White;
+            picIcon.Dock = DockStyle.Top;
+            picIcon.Image = (Image)resources.GetObject("picIcon.Image");
+            picIcon.Location = new Point(0, 0);
+            picIcon.Name = "picIcon";
+            picIcon.Padding = new Padding(8);
+            picIcon.Size = new Size(77, 70);
+            picIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            picIcon.TabIndex = 0;
+            picIcon.TabStop = false;
+            // 
             // ItemCardControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -86,9 +86,8 @@
         }
 
         #endregion
-
-        private PictureBox picIcon;
         private Label lblTitle;
         private Label lblSubtitle;
+        private PictureBox picIcon;
     }
 }
