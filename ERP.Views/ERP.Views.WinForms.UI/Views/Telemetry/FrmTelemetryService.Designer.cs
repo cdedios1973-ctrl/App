@@ -49,7 +49,7 @@
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Margin = new Padding(4, 3, 4, 3);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(590, 26);
+            pnlTitle.Size = new Size(745, 26);
             pnlTitle.TabIndex = 3;
             // 
             // lblTitle
@@ -68,7 +68,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 9F, FontStyle.Bold, GraphicsUnit.Point, 2);
-            btnClose.Location = new Point(564, 3);
+            btnClose.Location = new Point(719, 3);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 23);
@@ -82,14 +82,14 @@
             txtTelemetry.BorderStyle = BorderStyle.None;
             txtTelemetry.Dock = DockStyle.Fill;
             txtTelemetry.Enabled = false;
-            txtTelemetry.Font = new Font("Lucida Console", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtTelemetry.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtTelemetry.ForeColor = Color.FromArgb(170, 170, 170);
             txtTelemetry.Location = new Point(8, 8);
             txtTelemetry.Multiline = true;
             txtTelemetry.Name = "txtTelemetry";
             txtTelemetry.ReadOnly = true;
             txtTelemetry.ScrollBars = ScrollBars.Vertical;
-            txtTelemetry.Size = new Size(574, 148);
+            txtTelemetry.Size = new Size(729, 131);
             txtTelemetry.TabIndex = 4;
             txtTelemetry.TabStop = false;
             txtTelemetry.WordWrap = false;
@@ -103,7 +103,7 @@
             pnlMainContainer.Dock = DockStyle.Fill;
             pnlMainContainer.Location = new Point(0, 0);
             pnlMainContainer.Name = "pnlMainContainer";
-            pnlMainContainer.Size = new Size(592, 192);
+            pnlMainContainer.Size = new Size(747, 175);
             pnlMainContainer.TabIndex = 5;
             // 
             // pnlTextBoxContainer
@@ -114,7 +114,7 @@
             pnlTextBoxContainer.Location = new Point(0, 26);
             pnlTextBoxContainer.Name = "pnlTextBoxContainer";
             pnlTextBoxContainer.Padding = new Padding(8);
-            pnlTextBoxContainer.Size = new Size(590, 164);
+            pnlTextBoxContainer.Size = new Size(745, 147);
             pnlTextBoxContainer.TabIndex = 6;
             // 
             // FrmTelemetryService
@@ -122,7 +122,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(592, 192);
+            ClientSize = new Size(747, 175);
             ControlBox = false;
             Controls.Add(pnlMainContainer);
             FormBorderStyle = FormBorderStyle.None;

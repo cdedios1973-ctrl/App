@@ -4,15 +4,12 @@ namespace ERP.Views.Presenter.Interfaces;
 
 public interface ITelemetry
 {
+    // Eventos: la Vista avisa al Presenter
+    event EventHandler? CloseButtonClick;
+    event EventHandler<string>? CommandKeyPressed;
 
-    event EventHandler CloseButtonClick;
-
+    // Métodos: el Presenter ordena a la Vista
     void ShowMessage(string message);
-
-    void ProcessCommandKey(string keyData);
-
-    //bool DatabaseExist();
-
     void CloseApplication();
 
 }
