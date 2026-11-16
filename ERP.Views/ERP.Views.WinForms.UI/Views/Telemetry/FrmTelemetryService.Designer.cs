@@ -133,7 +133,7 @@
             // 
             // btnScrollDown
             // 
-            btnScrollDown.BackColor = Color.FromArgb(30, 30, 45);
+            btnScrollDown.BackColor = Color.FromArgb(45, 45, 45);
             btnScrollDown.Dock = DockStyle.Bottom;
             btnScrollDown.FlatAppearance.BorderSize = 0;
             btnScrollDown.FlatStyle = FlatStyle.Flat;
@@ -148,7 +148,7 @@
             // 
             // btnScrollUp
             // 
-            btnScrollUp.BackColor = Color.FromArgb(30, 30, 45);
+            btnScrollUp.BackColor = Color.FromArgb(45, 45, 45);
             btnScrollUp.Dock = DockStyle.Top;
             btnScrollUp.FlatAppearance.BorderSize = 0;
             btnScrollUp.FlatStyle = FlatStyle.Flat;

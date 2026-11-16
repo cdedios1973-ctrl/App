@@ -4,13 +4,11 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
 public partial class FrmTelemetryService : Form , ITelemetryView
 {
 
-    // API de Windows para enviar mensajes de Scroll
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
     private const int WM_VSCROLL = 0x115; // Mensaje de scroll vertical
@@ -31,6 +29,13 @@ public partial class FrmTelemetryService : Form , ITelemetryView
         this.btnScrollDown.Click += BtnScrollDown_Click;
 
         this.ApplyScrollButtonsStyle();
+
+        this.StartPosition = FormStartPosition.Manual;
+        Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
+        int margin = 10;
+        int posX = workingArea.Right - this.Width - margin;
+        int posY = workingArea.Bottom - this.Height - margin;
+        this.Location = new Point(posX, posY);
 
     }
 
@@ -70,13 +75,11 @@ public partial class FrmTelemetryService : Form , ITelemetryView
             System.Windows.Forms.Application.Exit();
     }
 
-    // Evento del botón para subir (▲)
     private void BtnScrollUp_Click(object? sender, EventArgs e)
     {
         SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEUP, IntPtr.Zero);
     }
 
-    // Evento del botón para bajar (▼)
     private void BtnScrollDown_Click(object? sender, EventArgs e)
     {
         SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEDOWN, IntPtr.Zero);

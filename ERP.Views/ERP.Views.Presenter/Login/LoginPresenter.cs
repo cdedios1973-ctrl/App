@@ -1,14 +1,13 @@
-﻿using ERP.Application.Auth;
+﻿using System;
+
 using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Services;
 using ERP.Domain.Queries;
 using ERP.Views.Presenter.Interfaces;
-using System;
 
 /// <summary>
-/// Layer responsible for communicating view requests to logic calls
+/// Presnter: Layer responsible for communicating view requests to Application calls
 /// </summary>
-
 namespace ERP.Views.Presenter.Login;
 
 internal sealed class LoginPresenter
@@ -21,27 +20,25 @@ internal sealed class LoginPresenter
         this._view = view;
         this._loginService = loginservice;
 
-        _view.LoginClick += OnLoginClick;
-        _view.CerrarClick += (s, e) => _view.CerrarAplicacion();
-        _view.MinimizarClick += (s, e) => _view.MinimizarVentana();
+        this._view.LoginClick += OnLoginClick;
+        this._view.CloseClick += (s, e) => this._view.CloseWindow();
     }
 
     private void OnLoginClick(object? sender, EventArgs e)
     {
-        var dto = new UserLoginQueryDto(_view.Usuario, _view.Password);
+        var dto = new UserLoginQueryDto(_view.User, _view.Pass);
         try
         {
-            _loginService.Execute(dto);
-            _view.CerrarConExito();
+            this._loginService.Execute(dto);
+            this._view.CloseWindow();
         }
         catch (BusinessRuleException ex)
         {
-            //_view.MostrarErrores(ex.Message, "Validación"); //, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            this._view.DisplayErrors(new List<string> { ex.Message });
         }
         catch (Exception ex)
         {
-            _view.MostrarErrores(new List<string> { "Error inesperado: " + ex.Message });
+            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
         }
-
     }
 }

@@ -5,19 +5,14 @@ namespace ERP.Views.Presenter.Interfaces;
 
 public interface ILoginView
 {
-    // Propiedades para leer los TextBox
-    string Usuario { get; }
-    string Password { get; }
+    string User { get; }
+    string Pass { get; }
 
-    // Eventos que disparará el formulario
     event EventHandler LoginClick;
-    event EventHandler CerrarClick;
-    event EventHandler MinimizarClick;
+    event EventHandler CloseClick;
 
-    // Acciones que el Presenter ordenará a la Vista
-    void MostrarErrores(List<string> errores);
-    void CerrarConExito();
-    void MinimizarVentana();
-    void CerrarAplicacion();
+    void DisplayErrors(List<string> errores);
+    void CloseWindow();
     void Login();
+
 }

@@ -1,25 +1,19 @@
 ﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
-using System.Linq;
 using System.Windows.Forms;
-//using System.Collections.Generic;
-//using System.ComponentModel;
-//using System.Data;
-//using System.Text;
-//using System.Threading.Tasks;
+
 using ERP.Views.Presenter.Interfaces;
 
 namespace ERP.Views.WinForms.UI;
 
 public partial class FrmLoginService : Form, ILoginView
 {
-    public event EventHandler LoginClick;
-    public event EventHandler CerrarClick;
-    public event EventHandler MinimizarClick;
+    public event EventHandler? LoginClick;
+    public event EventHandler? CloseClick;
 
-    public string Usuario => txtUser.Text;
-    public string Password => txtPass.Text;
+    public string User => txtUser.Text;
+    public string Pass => txtPass.Text;
 
     private bool _moving = false;
     private Point _initialPos;
@@ -27,8 +21,7 @@ public partial class FrmLoginService : Form, ILoginView
     public FrmLoginService()
     {
         InitializeComponent();
-        btnClose.Click += (s, e) => CerrarClick?.Invoke(this, EventArgs.Empty);
-        btnMinimize.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
+        btnClose.Click += (s, e) => CloseClick?.Invoke(this, EventArgs.Empty);
         btnAccept.Click += (s, e) => LoginClick?.Invoke(this, EventArgs.Empty);
 
         this.pnlTitle.MouseDown += pnlTitle_MouseDown;
@@ -58,17 +51,6 @@ public partial class FrmLoginService : Form, ILoginView
         this._moving = false;
     }
 
-    private void BtnMinimize_Click(object? sender, EventArgs e)
-    {
-        this.WindowState = FormWindowState.Minimized;
-    }
-
-
-    private void BtnAccept_Click(object? sender, EventArgs e)
-    {
-        LoginClick?.Invoke(this, EventArgs.Empty);
-    }
-
     private void FrmLoginService_FormClosing(object sender, FormClosingEventArgs e)
     {
         if (this.DialogResult == DialogResult.OK || e.Cancel) return;
@@ -79,24 +61,14 @@ public partial class FrmLoginService : Form, ILoginView
             e.Cancel = true;
     }
 
-    public void MostrarErrores(List<string> errores)
+    public void DisplayErrors(List<string> errores)
     {
         MessageBox.Show(string.Join("\n", errores), "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
-    public void CerrarConExito()
+    public void CloseWindow()
     {
         this.DialogResult = DialogResult.OK;
-        this.Close();
-    }
-
-    public void MinimizarVentana() 
-    {
-        this.WindowState = FormWindowState.Minimized;
-    }
-
-    public void CerrarAplicacion()
-    {
         this.Close();
     }
 
@@ -104,4 +76,17 @@ public partial class FrmLoginService : Form, ILoginView
     {
         LoginClick?.Invoke(this, EventArgs.Empty);
     }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        base.OnPaint(e);
+
+        // Dibuja un borde gris suave de 1 píxel alrededor de todo el formulario
+        using (Pen borderPen = new Pen(Color.FromArgb(200, 200, 200), 1))
+        {
+            e.Graphics.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
+        }
+    }
+
+
 }
