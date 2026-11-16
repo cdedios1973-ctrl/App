@@ -6,10 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 using ERP.Domain.Entity.AppConfig; // <-
 using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Files;
-using ERP.Infrastructure.Start;
+using ERP.Infrastructure.Common.Start;
+using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Login;
 using ERP.Views.Presenter.Telemetry;
-using ERP.Views.Presenter.Interfaces;
+using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Telemetry;
 //using ERP.Domain.Interfaces.Config;
 //using ERP.Application.Services;
@@ -32,72 +33,76 @@ internal static class Program
         // Configuración de servicios, BuildServiceProvider() y Application.Run(mainForm)
         try
         {
-            // 1. Crear el contenedor de servicios
+            // --> Crear el contenedor de servicios <--
             var services = new ServiceCollection();
 
-            // 2. Common registra la conexión, repositorios y el ILoginService
+            // Common registra la conexión, repositorios y el ILoginService
             new ApplicationStart(services).Initialize();
 
-            // 3. Registrar componentes de la interfaz de usuario
-            services.AddTransient<LoginPresenter>();
-
+            // Registrar componentes de la interfaz de usuario
             // Registrar el formulario 'FrmLoginService' como Singleton y enlazar la interfaz ILoginView para que apunte a esa MISMA instancia:
+            services.AddTransient<LoginPresenter>();
             services.AddSingleton<FrmLoginService>();
             services.AddSingleton<ILoginView>(provider => provider.GetRequiredService<FrmLoginService>());
 
             // Registrar el formulario 'FrmTelemetryService' como Singleton y enlazar la interfaz ILoginView para que apunte a esa MISMA instancia:
             services.AddSingleton<FrmTelemetryService>();
             services.AddSingleton<TelemetryPresenter>();
-            services.AddSingleton<ITelemetry>(provider => provider.GetRequiredService<FrmTelemetryService>());
+            services.AddSingleton<ITelemetryView>(provider => provider.GetRequiredService<FrmTelemetryService>());
 
-            // 4. Construir el proveedor
+            // Registrar el 'Formulario principal' para cuando pase el Login
+            services.AddSingleton<FrmERPMain>();
+
+
+            // --> Construir el proveedor <--
             using var serviceProvider = services.BuildServiceProvider();
 
-            // 5. Comprobacion de Existencia de base de datos y archivos necesarios.
-            var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
-            var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-
-            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
             var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
 
-            var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
-            var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
-            telemetryPresenter.Initialize(exist);
 
-            System.Windows.Forms.Application.Run(frmTelemetry);
+            // En Program.cs (Main vuelve a ser síncrono normal: static void Main())
+            var context = new ApplicationContext();
+
+            // Lanzamos el flujo asíncrono ya con el bucle de mensajes preparado
+            _ = IniciarFlujoAplicacionAsync(serviceProvider, context);
+
+            // Arranca el motor de Windows Forms inmediatamente (nunca se congela)
+            System.Windows.Forms.Application.Run(context);
+
 
             /*
-            frmTelemetry.Show();
-            // 5 Verificar que la base de datos existe
+            // Comprobacion de Existencia de base de datos y archivos necesarios.
             var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
             var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-            if (!fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName))
+            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
+
+
+            // Instanciar el 'Monitor de sistema'
+            var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
+            var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
+            telemetryPresenter.Initialize(exist);
+            frmTelemetry.Show();
+
+            if (!exist)
             {
-                // TODO : para sqlite installer <-
-
-                // Servicio de creación/migración de SQLite
-                // dbInitializer.InitializeDatabase(); // -> servicio de creacion....
-
-                messageHandler.updateStatus("Config  :", $"DBFind Error: No se encuentra: {dbConfig.DatabaseName}", "ERROR");
-                messageHandler.updateStatus("Options :", $"  [F2] Instalar base de datos    [F3] Salir", "");
-                // TODO : Añadir panel con opciones
-
-                messageHandler.updateStatus("SETUP", "Creando archivo SQLite...", "OK");
-                Thread.Sleep(600);
-                messageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
-                Thread.Sleep(700);
-                messageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
-                Thread.Sleep(500);
-                messageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
-                Thread.Sleep(600);
-                messageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
+                bool appReady = await telemetryPresenter.ApplicationIsReady();
+                if (!appReady) return;
             }
-            // 6. Arrancar la aplicación
-            var mainForm = serviceProvider.GetRequiredService<FrmLoginService>();
-            // Al pedir el Presenter, inyectará automáticamente el mismo 'mainForm'
+
+            // Instanciar el 'Sistema de Login'
+            var frmLogin = serviceProvider.GetRequiredService<FrmLoginService>();
             var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
-            System.Windows.Forms.Application.Run(mainForm);
+
+            if (frmLogin.ShowDialog() == DialogResult.OK)
+            {
+
+                // Arrancar la aplicación
+                var frmMain = serviceProvider.GetRequiredService<FrmERPMain>();
+                // var mainPresenter = serviceProvider.GetRequiredService<MainPresenter>();
+                System.Windows.Forms.Application.Run(frmMain);
+            }
             */
+
         }
         catch (Exception ex)
         {
@@ -106,8 +111,86 @@ internal static class Program
         }
     }
 
+    private static async Task IniciarFlujoAplicacionAsync(IServiceProvider serviceProvider, ApplicationContext context)
+    {
+        try
+        {
+            var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
+            var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
+            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
+
+            // 1. Mostrar Monitor de Sistema vivo
+            var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
+            var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
+            telemetryPresenter.Initialize(exist);
+            frmTelemetry.Show();
+
+            if (!exist)
+            {
+                bool appReady = await telemetryPresenter.ApplicationIsReady();
+                if (!appReady)
+                {
+                    System.Windows.Forms.Application.Exit();
+                    return;
+                }
+            }
+
+            // 2. Abrir Login modal
+            var frmLogin = serviceProvider.GetRequiredService<FrmLoginService>();
+            var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
+
+            if (frmLogin.ShowDialog() == DialogResult.OK)
+            {
+                // 3. Asignar el formulario principal al contexto y mostrarlo
+                var frmMain = serviceProvider.GetRequiredService<FrmERPMain>();
+                context.MainForm = frmMain;
+                frmMain.Show();
+            }
+            else
+            {
+                System.Windows.Forms.Application.Exit();
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Error crítico al iniciar:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            System.Windows.Forms.Application.Exit();
+        }
+    }
 
 
+    /*
+        frmTelemetry.Show();
+        // 5 Verificar que la base de datos existe
+        var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
+        var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
+        if (!fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName))
+        {
+            // TODO : para sqlite installer <-
+
+            // Servicio de creación/migración de SQLite
+            // dbInitializer.InitializeDatabase(); // -> servicio de creacion....
+
+            messageHandler.updateStatus("Config  :", $"DBFind Error: No se encuentra: {dbConfig.DatabaseName}", "ERROR");
+            messageHandler.updateStatus("Options :", $"  [F2] Instalar base de datos    [F3] Salir", "");
+            // TODO : Añadir panel con opciones
+
+            messageHandler.updateStatus("SETUP", "Creando archivo SQLite...", "OK");
+            Thread.Sleep(600);
+            messageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
+            Thread.Sleep(700);
+            messageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
+            Thread.Sleep(500);
+            messageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
+            Thread.Sleep(600);
+            messageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
+        }
+        // 6. Arrancar la aplicación
+        var mainForm = serviceProvider.GetRequiredService<FrmLoginService>();
+        // Al pedir el Presenter, inyectará automáticamente el mismo 'mainForm'
+        var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
+        System.Windows.Forms.Application.Run(mainForm);
+        */
 
 
 

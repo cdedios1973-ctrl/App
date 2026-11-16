@@ -2,7 +2,7 @@
 
 namespace ERP.Views.Presenter.Interfaces;
 
-public interface ITelemetry
+public interface ITelemetryView
 {
     // Eventos: la Vista avisa al Presenter
     event EventHandler? CloseButtonClick;

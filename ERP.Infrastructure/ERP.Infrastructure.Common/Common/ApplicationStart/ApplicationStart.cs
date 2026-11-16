@@ -14,7 +14,7 @@ using ERP.Infrastructure.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
-namespace ERP.Infrastructure.Start;
+namespace ERP.Infrastructure.Common.Start;
 
 internal sealed class ApplicationStart
 {

@@ -1,50 +1,60 @@
-﻿//using ERP.Domain.Entity.AppConfig;
+﻿using System;
+
 using ERP.Application.Services;
 using ERP.Domain.Events;
 using ERP.Views.Presenter.Interfaces;
-using System;
 
 namespace ERP.Views.Presenter.Telemetry;
 
 internal sealed class TelemetryPresenter
 {
-    private readonly ITelemetry _telemetry;
+    private readonly ITelemetryView _telemetry;
     private AppMessageHandler   _appMessageHandler;
     private bool                _databaseExists;
 
-    public TelemetryPresenter(ITelemetry telemetryView, AppMessageHandler appMessageHandler) 
+
+    // La señal que esperará Program.cs sin congelar la UI
+    private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
+
+    public TelemetryPresenter(ITelemetryView telemetryView, AppMessageHandler appMessageHandler) 
     {
         this._telemetry = telemetryView;
-        this._telemetry.CloseButtonClick += (s, e) => telemetryView.CloseApplication(); // <-
-        this._telemetry.CommandKeyPressed += OnCommandKeyPressed; // <-- Suscripción al evento de teclado
+
+        this._telemetry.CloseButtonClick += (s, e) =>
+        {
+            _readyTcs.TrySetResult(false); // Avisamos a Main() que no siga
+            telemetryView.CloseApplication();
+        };
+
+        this._telemetry.CloseButtonClick += (s, e) => telemetryView.CloseApplication();
+        this._telemetry.CommandKeyPressed += OnCommandKeyPressed;
 
         this._appMessageHandler = appMessageHandler;
         this._appMessageHandler.UpdateStatus += OnAppStatusUpdated;
     }
 
+    // Este es el método que llamas desde Program.cs
+    public Task<bool> ApplicationIsReady() => _readyTcs.Task;
+
     private void OnCommandKeyPressed(object? sender, string keyData)
     {
-        // F2: Instalar base de datos si no existe
-        if (keyData == "F2" && !_databaseExists)
+        if (keyData == "F2" && !this._databaseExists)
         {
-            CreateDatabaseFile();
+            InitializeDemoDatabase();
             return;
         }
-
-        // F3 o Escape: Salir de la aplicación
         if (keyData == "F3" || keyData == "Escape")
         {
+            _readyTcs.TrySetResult(false); // Avisamos a Main() que abortamos
             _telemetry.CloseApplication();
             return;
         }
-
-        // Enter: Continuar al Login una vez que la base de datos ya está lista
-        if (keyData == "Enter" && _databaseExists)
+        // Una vez creada la BD (_databaseExists == true), al pulsar F2 (o Enter) damos paso al Login
+        if ((keyData == "F2" || keyData == "Enter") && this._databaseExists)
         {
-            // Aquí dispararemos el paso al Login
+            _readyTcs.TrySetResult(true); // ¡Luz verde para Main()!
         }
     }
-
 
     private void OnAppStatusUpdated(object? sender, EventArgs e)
     {
@@ -66,7 +76,7 @@ internal sealed class TelemetryPresenter
     }
 
     //private void CreateDatabaseFile()
-    private async void CreateDatabaseFile()
+    private async void InitializeDemoDatabase()
     {
         if (!this._databaseExists)
         {

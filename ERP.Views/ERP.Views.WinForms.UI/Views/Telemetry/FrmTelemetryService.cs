@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using ERP.Views.Presenter.Interfaces;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
-public partial class FrmTelemetryService : Form , ITelemetry
+public partial class FrmTelemetryService : Form , ITelemetryView
 {
     public FrmTelemetryService()
     {
@@ -20,7 +20,7 @@ public partial class FrmTelemetryService : Form , ITelemetry
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
-        if (keyData == Keys.F2 || keyData == Keys.F3)
+        if (keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter)
         {
             CommandKeyPressed?.Invoke(this, keyData.ToString());
             return true;

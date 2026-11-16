@@ -27,14 +27,19 @@ public partial class FrmLoginService : Form, ILoginView
     {
         InitializeComponent();
 
-        // Conectar los botones de barra de título que ya creaste en el Designer
+        // Solo una suscripción por botón, delegando al Presenter
         btnClose.Click += (s, e) => CerrarClick?.Invoke(this, EventArgs.Empty);
         btnMinimize.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
-        btnAccept.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
+        btnAccept.Click += (s, e) => LoginClick?.Invoke(this, EventArgs.Empty);
 
-        this.btnAccept.Click += BtnAccept_Click;
-        this.btnMinimize.Click += BtnMinimize_Click;
-        this.btnClose.Click += BtnClose_Click;
+
+        // Conectar los botones de barra de título que ya creaste en el Designer
+        //btnClose.Click += (s, e) => CerrarClick?.Invoke(this, EventArgs.Empty);
+        //btnMinimize.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
+        //btnAccept.Click += (s, e) => MinimizarClick?.Invoke(this, EventArgs.Empty);
+        //this.btnAccept.Click += BtnAccept_Click;
+        //this.btnMinimize.Click += BtnMinimize_Click;
+        //this.btnClose.Click += BtnClose_Click;
     }
 
     private void FrmLoginService_Load(object sender, EventArgs e)
@@ -91,12 +96,10 @@ public partial class FrmLoginService : Form, ILoginView
     
     private void FrmLoginService_FormClosing(object sender, FormClosingEventArgs e)
     {
-        if (e.Cancel) return;
+        if (this.DialogResult == DialogResult.OK || e.Cancel) return;
 
-        DialogResult resultado = MessageBox.Show("¿Estás seguro de que deseas salir de la aplicación?", "Confirmar cierre",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question
-        );
+        DialogResult resultado = MessageBox.Show("¿Estás seguro de que deseas salir de la aplicación?",
+            "Confirmar cierre", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
         if (resultado == DialogResult.No)
             e.Cancel = true;

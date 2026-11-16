@@ -1,8 +1,9 @@
-﻿using System;
+﻿using ERP.Application.Auth;
 using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Services;
 using ERP.Domain.Queries;
 using ERP.Views.Presenter.Interfaces;
+using System;
 
 /// <summary>
 /// Layer responsible for communicating view requests to logic calls
@@ -31,18 +32,14 @@ internal sealed class LoginPresenter
         try
         {
             _loginService.Execute(dto);
-            // Ir a la pantalla principal...
-            //MessageBox.Show("Ocurrió un error crítico en el sistema.", "Error Interno", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            _view.CerrarConExito();
         }
         catch (BusinessRuleException ex)
         {
-            // Errores controlados de tu lógica (lo que falta, datos inválidos, etc.)
             //_view.MostrarErrores(ex.Message, "Validación"); //, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         catch (Exception ex)
         {
-            // Errores genéricos o técnicos inesperados
-            //MessageBox.Show("Ocurrió un error crítico en el sistema.", "Error Interno", MessageBoxButtons.OK, MessageBoxIcon.Error);
             _view.MostrarErrores(new List<string> { "Error inesperado: " + ex.Message });
         }
 

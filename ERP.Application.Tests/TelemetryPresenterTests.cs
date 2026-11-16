@@ -13,7 +13,7 @@ namespace ERP.Application.Tests.Presenter
         public void CloseButtonClick_ShouldCallCloseApplication()
         {
             // Arrange (Preparar)
-            var mockView = new Mock<ITelemetry>();
+            var mockView = new Mock<ITelemetryView>();
             var messageHandler = new AppMessageHandler();
             var presenter = new TelemetryPresenter(mockView.Object, messageHandler);
 
@@ -28,7 +28,7 @@ namespace ERP.Application.Tests.Presenter
         public void UpdateStatus_WhenTriggered_ShouldShowFormattedMessageOnView()
         {
             // Arrange
-            var mockView = new Mock<ITelemetry>();
+            var mockView = new Mock<ITelemetryView>();
             var messageHandler = new AppMessageHandler();
             var presenter = new TelemetryPresenter(mockView.Object, messageHandler);
 
