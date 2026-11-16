@@ -2,9 +2,10 @@
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
-using ERP.Infrastructure.Services.Files; // <-
+//using ERP.Infrastructure.Services.Files; // <-
 using ERP.Domain.Entity.AppConfig; // <-
 using ERP.Domain.Events;
+using ERP.Domain.Interfaces.Files;
 using ERP.Infrastructure.Start;
 using ERP.Views.Presenter.Login;
 using ERP.Views.Presenter.Telemetry;
@@ -52,17 +53,24 @@ internal static class Program
             // 4. Construir el proveedor
             using var serviceProvider = services.BuildServiceProvider();
 
+            // 5. Comprobacion de Existencia de base de datos y archivos necesarios.
+            var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
+            var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
+
+            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
             var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
 
             var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
             var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
-            
-            frmTelemetry.Show();
+            telemetryPresenter.Initialize(exist);
 
+            System.Windows.Forms.Application.Run(frmTelemetry);
+
+            /*
+            frmTelemetry.Show();
             // 5 Verificar que la base de datos existe
             var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
             var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-
             if (!fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName))
             {
                 // TODO : para sqlite installer <-
@@ -84,14 +92,12 @@ internal static class Program
                 Thread.Sleep(600);
                 messageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
             }
-
             // 6. Arrancar la aplicación
             var mainForm = serviceProvider.GetRequiredService<FrmLoginService>();
             // Al pedir el Presenter, inyectará automáticamente el mismo 'mainForm'
             var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
-
             System.Windows.Forms.Application.Run(mainForm);
-
+            */
         }
         catch (Exception ex)
         {
@@ -99,6 +105,12 @@ internal static class Program
                 "Error de sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
+
+
+
+
+
 
     /*
     static void Main()

@@ -127,8 +127,9 @@
             Controls.Add(pnlMainContainer);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FrmTelemetryService";
-            StartPosition = FormStartPosition.Manual;
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "FrmTelemetryService";
+            TopMost = true;
             pnlTitle.ResumeLayout(false);
             pnlTitle.PerformLayout();
             pnlMainContainer.ResumeLayout(false);

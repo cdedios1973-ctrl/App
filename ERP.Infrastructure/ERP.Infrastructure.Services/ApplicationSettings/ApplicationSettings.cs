@@ -1,10 +1,12 @@
-﻿using ERP.Domain.Entity.AppConfig;
-using ERP.Domain.Interfaces.Security;
-using ERP.Infrastructure.Services.Files;
-//using ERP.Infrastructure.Services.Interfaces;
-using Microsoft.Extensions.Configuration;
-using System;
+﻿using System;
 using System.IO;
+using Microsoft.Extensions.Configuration;
+
+using ERP.Domain.Entity.AppConfig;
+using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Files;
+//using ERP.Infrastructure.Services.Files;
+//using ERP.Infrastructure.Services.Interfaces;
 
 namespace ERP.Infrastructure.Services;
 

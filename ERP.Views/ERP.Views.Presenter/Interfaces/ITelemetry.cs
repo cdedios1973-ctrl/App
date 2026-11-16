@@ -11,6 +11,8 @@ public interface ITelemetry
 
     void ProcessCommandKey(string keyData);
 
+    //bool DatabaseExist();
+
     void CloseApplication();
 
 }

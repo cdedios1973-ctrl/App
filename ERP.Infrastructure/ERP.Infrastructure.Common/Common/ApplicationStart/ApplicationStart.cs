@@ -3,6 +3,7 @@ using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Interfaces.Persistence;
 using ERP.Application.Services;
 using ERP.Domain.Entity.AppConfig;
+using ERP.Domain.Interfaces.Files;
 using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Config;
 using ERP.Domain.Interfaces.Security;

@@ -1,14 +1,9 @@
 ﻿using System;
 using System.IO;
 
-namespace ERP.Infrastructure.Services.Files;
+using ERP.Domain.Interfaces.Files;
 
-public interface IFileSystemChecker
-{
-    bool FileExists(string path);
-    bool FileExists(string directory, string fileName);
-    bool DirectoryExists(string path);
-}
+namespace ERP.Infrastructure.Services.Files;
 
 internal sealed class LocalFileSystemChecker : IFileSystemChecker
 {

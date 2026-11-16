@@ -3,23 +3,29 @@ using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
 using ERP.Views.Presenter.Interfaces;
+//using Microsoft.Extensions.DependencyInjection;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry
 {
     public partial class FrmTelemetryService : Form , ITelemetry
     {
+
+        //public FrmTelemetryService()
         public FrmTelemetryService()
         {
             InitializeComponent();
+
             this.KeyPreview = true;
             this.btnClose.Click += BtnClose_Click;
 
+            /*
             this.StartPosition = FormStartPosition.Manual;
             Rectangle workarea = Screen.GetWorkingArea(this);
             this.Location = new Point(
                 workarea.Right - this.Width,
                 workarea.Bottom - this.Height
             );
+            */
         }
 
         public event EventHandler CloseButtonClick;
@@ -33,6 +39,11 @@ namespace ERP.Views.WinForms.UI.Views.Telemetry
         {
             this.btnClose.Click -= BtnClose_Click;
             base.OnFormClosed(e);
+        }
+
+        public bool DatabaseExist()
+        {
+            return false;
         }
 
         public void ProcessCommandKey(string keyData)
@@ -51,6 +62,8 @@ namespace ERP.Views.WinForms.UI.Views.Telemetry
             if (MessageBox.Show("¿ Seguro que desea finalizar la aplicacion ? ", "Finalizar", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 System.Windows.Forms.Application.Exit();
         }
+
+
         //private readonly AppMessageHandler _messageHandler;
         //private bool _instalacionCompletada = false;
         //private bool _instalando = false;
