@@ -2,6 +2,7 @@
 using ERP.Application.Auth;
 using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Services.Database;
 using ERP.Application.Services;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Interfaces.Files;
@@ -9,6 +10,7 @@ using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Config;
 using ERP.Domain.Interfaces.Security;
 using ERP.Infrastructure.Common.Security;
+using ERP.Infrastructure.Sqlite.Installation;
 using ERP.Infrastructure.Services;
 using ERP.Infrastructure.Services.Files;
 using ERP.Infrastructure.Sqlite;
@@ -42,9 +44,11 @@ internal sealed class ApplicationStart
         this._services.AddSingleton<IConnectionStringService, SqliteConnectionStringService>();
         this._services.AddTransient<IAuthUserReadRepository, SqliteAuthUserRepository>();
         this._services.AddTransient<IUserWriteRepository, SqliteUserWriteRepository>();
+        this._services.AddTransient<ICreateRepository, SqLiteDbInstaller>();
 
         // 4. Servicios de negocio
         this._services.AddTransient<ILoginService, LoginService>();
-    }
+        this._services.AddTransient<IDatabaseService, DatabaseService>();
 
+    }
 }

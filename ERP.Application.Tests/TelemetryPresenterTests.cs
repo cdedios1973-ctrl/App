@@ -1,8 +1,9 @@
-﻿using System;
+﻿using ERP.Application.Services.Database;
 using ERP.Domain.Events;
 using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Telemetry;
 using Moq;
+using System;
 using Xunit;
 
 namespace ERP.Application.Tests.Presenter
@@ -14,8 +15,9 @@ namespace ERP.Application.Tests.Presenter
         {
             // Arrange (Preparar)
             var mockView = new Mock<ITelemetryView>();
+            var mockView2 = new Mock<IDatabaseService>();
             var messageHandler = new AppMessageHandler();
-            var presenter = new TelemetryPresenter(mockView.Object, messageHandler);
+            var presenter = new TelemetryPresenter(mockView.Object, mockView2.Object, messageHandler);
 
             // Act (Simulamos el clic en el botón cerrar de la vista)
             mockView.Raise(v => v.CloseButtonClick += null, EventArgs.Empty);
@@ -29,8 +31,9 @@ namespace ERP.Application.Tests.Presenter
         {
             // Arrange
             var mockView = new Mock<ITelemetryView>();
+            var mockView2 = new Mock<IDatabaseService>();
             var messageHandler = new AppMessageHandler();
-            var presenter = new TelemetryPresenter(mockView.Object, messageHandler);
+            var presenter = new TelemetryPresenter(mockView.Object, mockView2.Object, messageHandler);
 
             string sender = "Database";
             string message = "Connected";

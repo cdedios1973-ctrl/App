@@ -36,7 +36,7 @@ internal static class Program
             // --> Crear el contenedor de servicios <--
             var services = new ServiceCollection();
 
-            // Common registra la conexión, repositorios y el ILoginService
+            // Common registra conexión, repositorios, ILoginService
             new ApplicationStart(services).Initialize();
 
             // Registrar componentes de la interfaz de usuario
@@ -53,56 +53,19 @@ internal static class Program
             // Registrar el 'Formulario principal' para cuando pase el Login
             services.AddSingleton<FrmERPMain>();
 
-
             // --> Construir el proveedor <--
-            using var serviceProvider = services.BuildServiceProvider();
+            //using var serviceProvider = services.BuildServiceProvider();
+            var serviceProvider = services.BuildServiceProvider();
 
             var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
 
-
-            // En Program.cs (Main vuelve a ser síncrono normal: static void Main())
+            // Main vuelve a ser síncrono normal: static void Main()
             var context = new ApplicationContext();
 
-            // Lanzamos el flujo asíncrono ya con el bucle de mensajes preparado
             _ = IniciarFlujoAplicacionAsync(serviceProvider, context);
 
-            // Arranca el motor de Windows Forms inmediatamente (nunca se congela)
+            // Arranca el motor de Windows Forms
             System.Windows.Forms.Application.Run(context);
-
-
-            /*
-            // Comprobacion de Existencia de base de datos y archivos necesarios.
-            var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
-            var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
-
-
-            // Instanciar el 'Monitor de sistema'
-            var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
-            var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
-            telemetryPresenter.Initialize(exist);
-            frmTelemetry.Show();
-
-            if (!exist)
-            {
-                bool appReady = await telemetryPresenter.ApplicationIsReady();
-                if (!appReady) return;
-            }
-
-            // Instanciar el 'Sistema de Login'
-            var frmLogin = serviceProvider.GetRequiredService<FrmLoginService>();
-            var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
-
-            if (frmLogin.ShowDialog() == DialogResult.OK)
-            {
-
-                // Arrancar la aplicación
-                var frmMain = serviceProvider.GetRequiredService<FrmERPMain>();
-                // var mainPresenter = serviceProvider.GetRequiredService<MainPresenter>();
-                System.Windows.Forms.Application.Run(frmMain);
-            }
-            */
-
         }
         catch (Exception ex)
         {
@@ -119,7 +82,6 @@ internal static class Program
             var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
             bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
 
-            // 1. Mostrar Monitor de Sistema vivo
             var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
             var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();
             telemetryPresenter.Initialize(exist);
@@ -135,29 +97,25 @@ internal static class Program
                 }
             }
 
-            // 2. Abrir Login modal
             var frmLogin = serviceProvider.GetRequiredService<FrmLoginService>();
             var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
 
             if (frmLogin.ShowDialog() == DialogResult.OK)
             {
-                // 3. Asignar el formulario principal al contexto y mostrarlo
                 var frmMain = serviceProvider.GetRequiredService<FrmERPMain>();
                 context.MainForm = frmMain;
                 frmMain.Show();
             }
             else
-            {
                 System.Windows.Forms.Application.Exit();
-            }
         }
         catch (Exception ex)
         {
             MessageBox.Show($"Error crítico al iniciar:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            System.Windows.Forms.Application.Exit();
+            Environment.Exit(1);
+            //System.Windows.Forms.Application.Exit();
         }
     }
-
 
     /*
         frmTelemetry.Show();
@@ -191,9 +149,6 @@ internal static class Program
         var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
         System.Windows.Forms.Application.Run(mainForm);
         */
-
-
-
 
     /*
     static void Main()

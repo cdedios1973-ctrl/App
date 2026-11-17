@@ -14,6 +14,6 @@ public interface IUserReadRepository
     /// </summary>
     /// <param name="user">El filtro.</param>
     /// <returns>Devuelve una lista de usuarios (dto).</returns>
-    List<UserDto> UserQueryRepository(UserDto user);
+    public List<UserDto> UserQueryRepository(UserDto user);
 
 }

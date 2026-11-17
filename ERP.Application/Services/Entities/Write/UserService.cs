@@ -9,7 +9,7 @@ using ERP.Application.Interfaces.Persistence;
 // TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
 namespace ERP.Application.Services.Entities;
 
-internal sealed class UserService : IUserService
+public sealed class UserService : IUserService
 {
     private const string INCORRECT_PARAM = "Parámetros incorrectos.";
     private readonly IUserWriteRepository _userRepository;

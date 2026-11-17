@@ -1,6 +1,7 @@
 ﻿using System;
 
 using ERP.Application.Services;
+using ERP.Application.Services.Database;
 using ERP.Domain.Events;
 using ERP.Views.Presenter.Interfaces;
 
@@ -8,32 +9,31 @@ namespace ERP.Views.Presenter.Telemetry;
 
 internal sealed class TelemetryPresenter
 {
-    private readonly ITelemetryView _telemetry;
-    private AppMessageHandler   _appMessageHandler;
-    private bool                _databaseExists;
+    private readonly ITelemetryView     _telemetry;
+    private readonly IDatabaseService   _databaseService;
+    private AppMessageHandler           _appMessageHandler;
+    private bool                        _databaseExists;
 
-
-    // La señal que esperará Program.cs sin congelar la UI
     private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
 
-    public TelemetryPresenter(ITelemetryView telemetryView, AppMessageHandler appMessageHandler) 
+    public TelemetryPresenter(ITelemetryView telemetryView, IDatabaseService databaseService, AppMessageHandler appMessageHandler) 
     {
         this._telemetry = telemetryView;
+        this._databaseService = databaseService;
 
         this._telemetry.CloseButtonClick += (s, e) =>
         {
-            _readyTcs.TrySetResult(false); // Avisamos a Main() que no siga
+            _readyTcs.TrySetResult(false); // Avisar a Main() que no siga
             telemetryView.CloseApplication();
         };
 
-        this._telemetry.CloseButtonClick += (s, e) => telemetryView.CloseApplication();
+        //this._telemetry.CloseButtonClick += (s, e) => telemetryView.CloseApplication();
         this._telemetry.CommandKeyPressed += OnCommandKeyPressed;
 
         this._appMessageHandler = appMessageHandler;
         this._appMessageHandler.UpdateStatus += OnAppStatusUpdated;
     }
 
-    // Este es el método que llamas desde Program.cs
     public Task<bool> ApplicationIsReady() => _readyTcs.Task;
 
     private void OnCommandKeyPressed(object? sender, string keyData)
@@ -45,15 +45,13 @@ internal sealed class TelemetryPresenter
         }
         if (keyData == "F3" || keyData == "Escape")
         {
-            _readyTcs.TrySetResult(false); // Avisamos a Main() que abortamos
+            _readyTcs.TrySetResult(false); // Avisar a Main() , abortando
             _telemetry.CloseApplication();
             return;
         }
-        // Una vez creada la BD (_databaseExists == true), al pulsar F2 (o Enter) damos paso al Login
+
         if ((keyData == "F2" || keyData == "Enter") && this._databaseExists)
-        {
-            _readyTcs.TrySetResult(true); // ¡Luz verde para Main()!
-        }
+            _readyTcs.TrySetResult(true);
     }
 
     private void OnAppStatusUpdated(object? sender, EventArgs e)
@@ -75,7 +73,6 @@ internal sealed class TelemetryPresenter
         }
     }
 
-    //private void CreateDatabaseFile()
     private async void InitializeDemoDatabase()
     {
         if (!this._databaseExists)
@@ -84,22 +81,24 @@ internal sealed class TelemetryPresenter
             {
                 // TODO : Servicio de creación/migración de SQLite <- Voy a procesarlo a traves de logica la creacion de la db.
                 // dbInitializer.InitializeDatabase(); // -> servicio de creacion....
-
-                this._appMessageHandler.updateStatus("SETUP", "Creando archivo SQLite...", "OK");
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
-                await Task.Delay(600);
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("", "", "");
-                await Task.Delay(600);
-                this._appMessageHandler.updateStatus("Proceso", $"Pulse [F2] para iniciar el Login", "Waiting");
-                this._databaseExists = true;
+                this._databaseExists = this._databaseService.DatabaseCreate();
+                if (this._databaseExists == true)
+                {
+                    this._appMessageHandler.updateStatus("SETUP", "Creando archivo SQLite...", "OK");
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
+                    await Task.Delay(600);
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("", "", "");
+                    await Task.Delay(600);
+                    this._appMessageHandler.updateStatus("Proceso", $"Pulse [F2] para iniciar el Login", "Waiting");
+                }
             }
             catch (BusinessRuleException exception)
             {
