@@ -6,14 +6,12 @@ using System.Threading;
 using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
+
 public partial class FrmTelemetryService : Form , ITelemetryView
 {
-
-    [DllImport("user32.dll", CharSet = CharSet.Auto)]
-    private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
-    private const int WM_VSCROLL = 0x115; // Mensaje de scroll vertical
-    private const int SB_LINEUP = 0;      // Mover una línea arriba
-    private const int SB_LINEDOWN = 1;    // Mover una línea abajo
+    public event EventHandler? ViewClosed;
+    public event EventHandler? CloseButtonClick;
+    public event EventHandler<string>? CommandKeyPressed;
 
     public FrmTelemetryService()
     {
@@ -21,14 +19,9 @@ public partial class FrmTelemetryService : Form , ITelemetryView
 
         txtTelemetry.ReadOnly = true;
         txtTelemetry.Enabled = true;
-        txtTelemetry.ScrollBars = ScrollBars.None;
 
         this.KeyPreview = true;
         this.btnClose.Click += BtnClose_Click;
-        this.btnScrollUp.Click += BtnScrollUp_Click;
-        this.btnScrollDown.Click += BtnScrollDown_Click;
-
-        this.ApplyScrollButtonsStyle();
 
         this.StartPosition = FormStartPosition.Manual;
         Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
@@ -39,12 +32,9 @@ public partial class FrmTelemetryService : Form , ITelemetryView
 
     }
 
-    public event EventHandler? CloseButtonClick;
-    public event EventHandler<string>? CommandKeyPressed;
-
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
-        if (keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter)
+        if (keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter || keyData == Keys.Escape)
         {
             CommandKeyPressed?.Invoke(this, keyData.ToString());
             return true;
@@ -60,6 +50,7 @@ public partial class FrmTelemetryService : Form , ITelemetryView
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         this.btnClose.Click -= BtnClose_Click;
+        ViewClosed?.Invoke(this, EventArgs.Empty);
         base.OnFormClosed(e);
     }
 
@@ -72,41 +63,18 @@ public partial class FrmTelemetryService : Form , ITelemetryView
         }
 
         txtTelemetry.AppendText(message + Environment.NewLine);
-        txtTelemetry.Refresh();
+        txtTelemetry.SelectionStart = txtTelemetry.TextLength;
+        txtTelemetry.ScrollToCaret();
     }
 
     public void CloseApplication()
     {
-        if (MessageBox.Show("¿ Seguro que desea finalizar la aplicacion ? ", "Finalizar", MessageBoxButtons.YesNo) == DialogResult.Yes)
+        if (MessageBox.Show("¿Seguro que desea finalizar la aplicación?", "Finalizar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+        {
+            this.Close(); // Dispara OnFormClosed (limpia eventos)
             System.Windows.Forms.Application.Exit();
+        }
     }
-
-    private void BtnScrollUp_Click(object? sender, EventArgs e)
-    {
-        SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEUP, IntPtr.Zero);
-    }
-
-    private void BtnScrollDown_Click(object? sender, EventArgs e)
-    {
-        SendMessage(txtTelemetry.Handle, WM_VSCROLL, (IntPtr)SB_LINEDOWN, IntPtr.Zero);
-    }
-
-    private void ApplyScrollButtonsStyle()
-    {
-        btnScrollUp.FlatStyle = FlatStyle.Flat;
-        btnScrollUp.FlatAppearance.BorderSize = 0;
-        btnScrollUp.BackColor = Color.FromArgb(20, 20, 40); // Ajusta al azul de tu fondo
-        btnScrollUp.ForeColor = Color.White;
-        btnScrollUp.Text = "▲";
-
-        btnScrollDown.FlatStyle = FlatStyle.Flat;
-        btnScrollDown.FlatAppearance.BorderSize = 0;
-        btnScrollDown.BackColor = Color.FromArgb(20, 20, 40);
-        btnScrollDown.ForeColor = Color.White;
-        btnScrollDown.Text = "▼";
-    }
-
-
 
     //private readonly AppMessageHandler _messageHandler;
     //private bool _instalacionCompletada = false;

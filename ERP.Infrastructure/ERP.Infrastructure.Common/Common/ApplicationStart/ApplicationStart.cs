@@ -36,7 +36,7 @@ internal sealed class ApplicationStart
         this._services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
         this._services.AddSingleton<ISessionContext, SessionContext>();
         //this._services.AddSingleton<AppMessageHandler>();
-        this._services.AddSingleton<IAppMessageHandler, AppMessageHandler>();
+        this._services.AddSingleton<IAppStatusNotifier, AppStatusNotifier>();
 
 
         // 2. Configuración

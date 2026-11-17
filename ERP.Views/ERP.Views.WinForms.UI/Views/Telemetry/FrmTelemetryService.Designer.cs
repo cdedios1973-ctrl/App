@@ -34,13 +34,9 @@
             txtTelemetry = new TextBox();
             pnlMainContainer = new Panel();
             pnlTextBoxContainer = new Panel();
-            pnlScroll = new Panel();
-            btnScrollDown = new Button();
-            btnScrollUp = new Button();
             pnlTitle.SuspendLayout();
             pnlMainContainer.SuspendLayout();
             pnlTextBoxContainer.SuspendLayout();
-            pnlScroll.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTitle
@@ -91,7 +87,8 @@
             txtTelemetry.Multiline = true;
             txtTelemetry.Name = "txtTelemetry";
             txtTelemetry.ReadOnly = true;
-            txtTelemetry.Size = new Size(698, 131);
+            txtTelemetry.ScrollBars = ScrollBars.Vertical;
+            txtTelemetry.Size = new Size(729, 131);
             txtTelemetry.TabIndex = 4;
             txtTelemetry.TabStop = false;
             txtTelemetry.WordWrap = false;
@@ -112,53 +109,12 @@
             // 
             pnlTextBoxContainer.BackColor = Color.FromArgb(0, 0, 170);
             pnlTextBoxContainer.Controls.Add(txtTelemetry);
-            pnlTextBoxContainer.Controls.Add(pnlScroll);
             pnlTextBoxContainer.Dock = DockStyle.Fill;
             pnlTextBoxContainer.Location = new Point(0, 26);
             pnlTextBoxContainer.Name = "pnlTextBoxContainer";
             pnlTextBoxContainer.Padding = new Padding(8);
             pnlTextBoxContainer.Size = new Size(745, 147);
             pnlTextBoxContainer.TabIndex = 6;
-            // 
-            // pnlScroll
-            // 
-            pnlScroll.Controls.Add(btnScrollDown);
-            pnlScroll.Controls.Add(btnScrollUp);
-            pnlScroll.Dock = DockStyle.Right;
-            pnlScroll.Location = new Point(706, 8);
-            pnlScroll.Name = "pnlScroll";
-            pnlScroll.Padding = new Padding(2);
-            pnlScroll.Size = new Size(31, 131);
-            pnlScroll.TabIndex = 5;
-            // 
-            // btnScrollDown
-            // 
-            btnScrollDown.BackColor = Color.FromArgb(45, 45, 45);
-            btnScrollDown.Dock = DockStyle.Bottom;
-            btnScrollDown.FlatAppearance.BorderSize = 0;
-            btnScrollDown.FlatStyle = FlatStyle.Flat;
-            btnScrollDown.ForeColor = Color.White;
-            btnScrollDown.Location = new Point(2, 106);
-            btnScrollDown.Margin = new Padding(2);
-            btnScrollDown.Name = "btnScrollDown";
-            btnScrollDown.Size = new Size(27, 23);
-            btnScrollDown.TabIndex = 1;
-            btnScrollDown.Text = "▼";
-            btnScrollDown.UseVisualStyleBackColor = false;
-            // 
-            // btnScrollUp
-            // 
-            btnScrollUp.BackColor = Color.FromArgb(45, 45, 45);
-            btnScrollUp.Dock = DockStyle.Top;
-            btnScrollUp.FlatAppearance.BorderSize = 0;
-            btnScrollUp.FlatStyle = FlatStyle.Flat;
-            btnScrollUp.ForeColor = Color.White;
-            btnScrollUp.Location = new Point(2, 2);
-            btnScrollUp.Name = "btnScrollUp";
-            btnScrollUp.Size = new Size(27, 23);
-            btnScrollUp.TabIndex = 0;
-            btnScrollUp.Text = "▲";
-            btnScrollUp.UseVisualStyleBackColor = false;
             // 
             // FrmTelemetryService
             // 
@@ -177,7 +133,6 @@
             pnlMainContainer.ResumeLayout(false);
             pnlTextBoxContainer.ResumeLayout(false);
             pnlTextBoxContainer.PerformLayout();
-            pnlScroll.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -189,8 +144,5 @@
         private Panel pnlMainContainer;
         private Label lblTitle;
         private Panel pnlTextBoxContainer;
-        private Panel pnlScroll;
-        private Button btnScrollDown;
-        private Button btnScrollUp;
     }
 }

@@ -16,7 +16,7 @@ namespace ERP.Application.Tests.Presenter
             // Arrange (Preparar)
             var mockView = new Mock<ITelemetryView>();
             var mockView2 = new Mock<IDatabaseService>();
-            var messageHandler = new AppMessageHandler();
+            var messageHandler = new AppStatusNotifier();
             var presenter = new TelemetryPresenter(mockView.Object, mockView2.Object, messageHandler);
 
             // Act (Simulamos el clic en el botón cerrar de la vista)
@@ -32,15 +32,15 @@ namespace ERP.Application.Tests.Presenter
             // Arrange
             var mockView = new Mock<ITelemetryView>();
             var mockView2 = new Mock<IDatabaseService>();
-            var messageHandler = new AppMessageHandler();
+            var messageHandler = new AppStatusNotifier();
             var presenter = new TelemetryPresenter(mockView.Object, mockView2.Object, messageHandler);
 
             string sender = "Database";
             string message = "Connected";
             string status = "OK";
 
-            // Act (Llamamos al método real de AppMessageHandler)
-            messageHandler.updateStatus(sender, message, status);
+            // Act (Llamar al metodo real de AppMessageHandler)
+            messageHandler.NotifyStatus(sender, message, status);
 
             // Assert (Verificamos el formato exacto sin depender del milisegundo exacto de DateTime.Now)
             mockView.Verify(

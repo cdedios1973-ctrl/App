@@ -9,33 +9,42 @@ namespace ERP.Views.Presenter.Telemetry;
 
 internal sealed class TelemetryPresenter
 {
-    private readonly ITelemetryView     _telemetry;
-    private readonly IDatabaseService   _databaseService;
-    private readonly IAppMessageHandler _appMessageHandler;
-    private bool                        _databaseExists;
+    private readonly ITelemetryView _telemetry;
+    private readonly IDatabaseService _databaseService;
+    private readonly IAppStatusNotifier _statusNotifier;
+    private bool _databaseExists;
 
     private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
+    public Task<bool> ApplicationIsReady() => _readyTcs.Task;
 
-    public TelemetryPresenter(ITelemetryView telemetryView, 
-        IDatabaseService databaseService, 
-        IAppMessageHandler appMessageHandler) 
+    public TelemetryPresenter(ITelemetryView telemetryView, IDatabaseService databaseService, IAppStatusNotifier statusNotifier) 
     {
         this._telemetry = telemetryView;
         this._databaseService = databaseService;
+        this._statusNotifier = statusNotifier;
 
-        this._telemetry.CloseButtonClick += (s, e) =>
-        {
-            _readyTcs.TrySetResult(false); // Avisar a Main() que no siga
-            telemetryView.CloseApplication();
-        };
-
+        this._telemetry.ViewClosed += OnViewClosed;
+        this._telemetry.CloseButtonClick += OnCloseButtonClick;
         this._telemetry.CommandKeyPressed += OnCommandKeyPressed;
-
-        this._appMessageHandler = appMessageHandler;
-        this._appMessageHandler.UpdateStatus += OnAppStatusUpdated;
+        this._statusNotifier.StatusNotified += OnStatusNotified;
     }
 
-    public Task<bool> ApplicationIsReady() => _readyTcs.Task;
+    private void OnCloseButtonClick(object? sender, EventArgs e)
+    {
+        this._readyTcs.TrySetResult(false);
+        this._telemetry.CloseApplication();
+    }
+
+    public void Initialize(bool databaseExists)
+    {
+        _databaseExists = databaseExists;
+
+        if (!_databaseExists)
+        {
+            this._statusNotifier.NotifyStatus("Config  :", "DBFind Error: No se encuentra la base de datos", "ERROR");
+            this._statusNotifier.NotifyStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
+        }
+    }
 
     private void OnCommandKeyPressed(object? sender, string keyData)
     {
@@ -55,27 +64,15 @@ internal sealed class TelemetryPresenter
             _readyTcs.TrySetResult(true);
     }
 
-    private void OnAppStatusUpdated(object? sender, UpdateStatusEventArgs args)
+    private void OnStatusNotified(object? sender, StatusNotifiedEventArgs args)
     {
         if (string.IsNullOrWhiteSpace(args.Sender) && string.IsNullOrWhiteSpace(args.Message))
         {
             this._telemetry.ShowMessage(string.Empty);
             return;
         }
-
         string msg = $"[{args.TimeReached}] {args.Sender} {args.Message} : [{args.Status}]";
         this._telemetry.ShowMessage(msg);
-    }
-
-    public void Initialize(bool databaseExists)
-    {
-        _databaseExists = databaseExists;
-
-        if (!_databaseExists)
-        {
-            this._appMessageHandler.updateStatus("Config  :", "DBFind Error: No se encuentra la base de datos", "ERROR");
-            this._appMessageHandler.updateStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
-        }
     }
 
     private async void InitializeDemoDatabase()
@@ -84,22 +81,33 @@ internal sealed class TelemetryPresenter
         {
             try
             {
-                // Ejecuta la creación síncrona en segundo plano sin congelar la ventana
+                // Llamada sincrona en segundo plano
                 this._databaseExists = await Task.Run(() => this._databaseService.DatabaseCreate());
 
                 if (this._databaseExists)
                 {
-                    this._appMessageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
-                    this._appMessageHandler.updateStatus("", "", "");
-                    this._appMessageHandler.updateStatus("Proceso", " [F2] Iniciar el Login    [F3] Salir", "Waiting");
+                    this._statusNotifier.NotifyStatus("", "", "");
+                    this._statusNotifier.NotifyStatus("Proceso : ", "[F2] Iniciar el Login    [F3] Salir", "Waiting");
                 }
             }
             catch (BusinessRuleException exception)
             {
-                this._appMessageHandler.updateStatus("SQLite", exception.Message, "ERROR");
-                this._appMessageHandler.updateStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
+                this._statusNotifier.NotifyStatus("SQLite  : ", exception.Message, "ERROR");
+                this._statusNotifier.NotifyStatus("Options : ", "[F2] Instalar base de datos    [F3] Salir", "Waiting");
+            }
+            catch (Exception ex)
+            {
+                throw;
             }
         }
+    }
+
+    private void OnViewClosed(object? sender, EventArgs e)
+    {
+        this._statusNotifier.StatusNotified -= OnStatusNotified;
+        this._telemetry.CommandKeyPressed -= OnCommandKeyPressed;
+        this._telemetry.CloseButtonClick -= OnCloseButtonClick;
+        this._telemetry.ViewClosed -= OnViewClosed;
     }
 
     /*
