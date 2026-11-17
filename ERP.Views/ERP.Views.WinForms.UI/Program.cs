@@ -62,7 +62,7 @@ internal static class Program
             // Main vuelve a ser síncrono normal: static void Main()
             var context = new ApplicationContext();
 
-            _ = IniciarFlujoAplicacionAsync(serviceProvider, context);
+            _ = StartMonitorAsync(serviceProvider, context);
 
             // Arranca el motor de Windows Forms
             System.Windows.Forms.Application.Run(context);
@@ -74,13 +74,16 @@ internal static class Program
         }
     }
 
-    private static async Task IniciarFlujoAplicacionAsync(IServiceProvider serviceProvider, ApplicationContext context)
+    private static async Task StartMonitorAsync(IServiceProvider serviceProvider, ApplicationContext context)
     {
         try
         {
+            var filePath = serviceProvider.GetRequiredService<IFilePathResolver>();
             var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
             var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-            bool exist = fileChecker.FileExists(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
+            
+            string file = filePath.ResolveFilePath(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
+            bool exist = fileChecker.FileExists(file);
 
             var frmTelemetry = serviceProvider.GetRequiredService<FrmTelemetryService>();
             var telemetryPresenter = serviceProvider.GetRequiredService<TelemetryPresenter>();

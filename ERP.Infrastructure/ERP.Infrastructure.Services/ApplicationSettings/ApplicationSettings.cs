@@ -5,14 +5,12 @@ using Microsoft.Extensions.Configuration;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Interfaces.Security;
 using ERP.Domain.Interfaces.Files;
-//using ERP.Infrastructure.Services.Files;
-//using ERP.Infrastructure.Services.Interfaces;
 
 namespace ERP.Infrastructure.Services;
 
 internal sealed class ApplicationSettings
 {
-    private readonly string _appPath = Path.Combine(AppContext.BaseDirectory); //, "config");
+    private readonly string _appPath = AppContext.BaseDirectory;
     private readonly IFileSystemChecker _fileSystemChecker;
 
     public ApplicationSettings(IEnvironmentContext environmentContext, IFileSystemChecker fileSystemChecker)
@@ -23,14 +21,14 @@ internal sealed class ApplicationSettings
         if(string.IsNullOrEmpty(environmentContext.GetCurrentUserIdentity()))
             throw new UnauthorizedAccessException("Current user has no permission to lauch application");
 
-        _fileSystemChecker = fileSystemChecker ?? throw new ArgumentNullException(nameof(fileSystemChecker));
-
+        this._fileSystemChecker = fileSystemChecker ?? throw new ArgumentNullException(nameof(fileSystemChecker));
     }
 
     internal AppConfigEntity GetValues()
     {
-        if (!_fileSystemChecker.FileExists(_appPath, "appsettings.json"))
-            throw new FileNotFoundException("No se encontró el archivo de configuración.", Path.Combine(_appPath, "appsettings.json"));
+        string filepath = Path.Combine(this._appPath, "appsettings.json");
+        if (!_fileSystemChecker.FileExists(filepath))
+            throw new FileNotFoundException("No se encontró el archivo de configuración.", filepath);
 
         IConfiguration config = new ConfigurationBuilder()
             .SetBasePath(_appPath)

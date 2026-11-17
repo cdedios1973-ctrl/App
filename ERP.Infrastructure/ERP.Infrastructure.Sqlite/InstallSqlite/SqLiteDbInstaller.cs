@@ -1,7 +1,6 @@
 ﻿using ERP.Application.Interfaces.Persistence;
 using ERP.Domain.Entity.AppConfig;
-using ERP.Domain.Interfaces.Config;
-using ERP.Domain.Interfaces.Files;
+using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Security;
 using Microsoft.Data.Sqlite;
 using System;
@@ -14,9 +13,11 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
     private const string CREATE_DDBB_ERROR = "<-  ->";
     private readonly IDatabaseConfig _databaseConfig;
     private readonly IEnvironmentContext _environmentContext;
-    private readonly IFileSystemChecker _fileSystemChecker;
+    private AppMessageHandler _messageHandler;
 
     /*
+    private readonly IFileSystemChecker _fileSystemChecker;
+
     public SqLiteDbInstaller(IConnectionStringService connectionString, IEnvironmentContext environmentContext, IFileSystemChecker fileSystemChecker) 
     {
         ArgumentNullException.ThrowIfNull(connectionString);
@@ -28,57 +29,50 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
         this._fileSystemChecker = fileSystemChecker;
     }
     */
+
     //(1)Conecction string, (2)Security, (3)path to scripts, (4)messagehandler
-    public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IFileSystemChecker fileSystemChecker)
+    public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, AppMessageHandler messageHandler)
     {
         ArgumentNullException.ThrowIfNull(databaseConfig);
         ArgumentNullException.ThrowIfNull(environmentContext);
-        ArgumentNullException.ThrowIfNull(fileSystemChecker);
 
         this._databaseConfig = databaseConfig;
         this._environmentContext = environmentContext;
-        this._fileSystemChecker = fileSystemChecker;
+        this._messageHandler = messageHandler;
     }
 
-    public bool SQLiteCreate()
+    public bool SQLiteCreate(string fullPath)
     {
+
         if (string.IsNullOrEmpty(this._environmentContext.GetMachineIdentity()))
             throw new UnauthorizedAccessException(nameof(this._environmentContext));
 
-        bool ok = true;
-        //SqliteConnection conn = new SqliteConnection();
+        ArgumentException.ThrowIfNullOrWhiteSpace(fullPath);
+
+        //this._messageHandler.UpdateStatus("SETUP", "Creando archivo SQLite...", "OK");
+        // TODO : Abrir los scripts con reader...
         try
         {
-            // Rompo SOLID. : Preguntar al Servicio si existe la base de datos.
-            if (!this._fileSystemChecker.FileExists(this._databaseConfig.LocalDatabasePath, this._databaseConfig.DatabaseName))
+            var builder = new SqliteConnectionStringBuilder(this._databaseConfig.ConnectionStrings.SqliteConnectionString)
             {
-                File.WriteAllBytes(this._databaseConfig.DatabaseName, new byte[0]);
-                //conn.ConnectionString = this._connectionString.GetConnectionString();  //_appDDBBConfig.GetConnectionString; // already got service for cnnstring...
-                //conn.Open();
-                using var connection = new SqliteConnection(this._databaseConfig.ConnectionStrings.SqliteConnectionString);
-                connection.Open();
+                DataSource = fullPath,
+                Mode = SqliteOpenMode.ReadWriteCreate
+            };
 
-                // Aqui puedo crear las tablas y las semillas.
+            using var connection = new SqliteConnection(builder.ConnectionString);
+            connection.Open();
 
-                connection.Close();
-            }
+            // TODO : Tablas y semillas (Transaccion)
+
+            return true;
         }
-        catch
+        catch (Exception ex)
         {
-            ok = false;
+            throw new InvalidOperationException($"{CREATE_DDBB_ERROR} Error al crear la base de datos en '{fullPath}'.", ex);
         }
-        finally
-        {
-            //if (conn.State != ConnectionState.Closed)
-            //    conn.Close();
-            if (ok == false)
-                throw new Exception(CREATE_DDBB_ERROR + " AppDb"); // create const
-        }
-        return ok;
     }
 
     /*
-
     internal bool SQLiteCreateTables()
     {
         bool ok = true;

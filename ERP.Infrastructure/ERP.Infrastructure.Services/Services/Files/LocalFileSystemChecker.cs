@@ -5,17 +5,27 @@ using ERP.Domain.Interfaces.Files;
 
 namespace ERP.Infrastructure.Services.Files;
 
-internal sealed class LocalFileSystemChecker : IFileSystemChecker
+internal sealed class LocalFileSystemChecker : IFileSystemChecker, IFileSystemCreator, IFilePathResolver
 {
-    public bool FileExists(string path)
+    // IFileSystemChecker
+    public bool FileExists(string fileName)
     {
-        if (string.IsNullOrWhiteSpace(path))
-            throw new ArgumentException("La ruta del archivo no puede estar vacía.", nameof(path));
+        if (string.IsNullOrWhiteSpace(fileName))
+            throw new ArgumentException("La ruta del archivo no puede estar vacía.", nameof(fileName));
 
-        return File.Exists(path);
+        return File.Exists(fileName);
     }
 
-    public bool FileExists(string directory, string fileName)
+    public bool DirectoryExists(string directoryName)
+    {
+        if (string.IsNullOrWhiteSpace(directoryName))
+            throw new ArgumentException("La ruta del directorio no puede estar vacía.", nameof(directoryName));
+
+        return Directory.Exists(directoryName);
+    }
+
+    // IFilePathResolver
+    public string ResolveFilePath(string directory, string fileName)
     {
         if (string.IsNullOrWhiteSpace(directory))
             throw new ArgumentException("El directorio no puede estar vacío.", nameof(directory));
@@ -23,15 +33,19 @@ internal sealed class LocalFileSystemChecker : IFileSystemChecker
         if (string.IsNullOrWhiteSpace(fileName))
             throw new ArgumentException("El nombre del archivo no puede estar vacío.", nameof(fileName));
 
-        return FileExists(Path.Combine(directory, fileName));
+        return Path.Combine(AppContext.BaseDirectory, directory, fileName);
+
     }
 
-    public bool DirectoryExists(string path)
+    // IFileSystemCreator
+    public bool DirectoryCreate(string directoryName)
     {
-        if (string.IsNullOrWhiteSpace(path))
-            throw new ArgumentException("La ruta del directorio no puede estar vacía.", nameof(path));
-
-        return Directory.Exists(path);
+        if (!this.DirectoryExists(directoryName))
+        {
+            Directory.CreateDirectory(directoryName);
+            return true;
+        }
+        return false;
     }
 }
 

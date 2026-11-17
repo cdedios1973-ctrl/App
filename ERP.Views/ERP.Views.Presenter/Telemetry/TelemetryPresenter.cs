@@ -27,7 +27,6 @@ internal sealed class TelemetryPresenter
             telemetryView.CloseApplication();
         };
 
-        //this._telemetry.CloseButtonClick += (s, e) => telemetryView.CloseApplication();
         this._telemetry.CommandKeyPressed += OnCommandKeyPressed;
 
         this._appMessageHandler = appMessageHandler;
@@ -79,8 +78,7 @@ internal sealed class TelemetryPresenter
         {
             try
             {
-                // TODO : Servicio de creación/migración de SQLite <- Voy a procesarlo a traves de logica la creacion de la db.
-                // dbInitializer.InitializeDatabase(); // -> servicio de creacion....
+                // TODO : eventos.
                 this._databaseExists = this._databaseService.DatabaseCreate();
                 if (this._databaseExists == true)
                 {
@@ -92,12 +90,11 @@ internal sealed class TelemetryPresenter
                     await Task.Delay(600);
                     this._appMessageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
                     await Task.Delay(600);
-                    await Task.Delay(600);
                     this._appMessageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
                     await Task.Delay(600);
                     this._appMessageHandler.updateStatus("", "", "");
                     await Task.Delay(600);
-                    this._appMessageHandler.updateStatus("Proceso", $"Pulse [F2] para iniciar el Login", "Waiting");
+                    this._appMessageHandler.updateStatus("Proceso", $" [F2] Iniciar el Login    [F3] Salir", "Waiting");
                 }
             }
             catch (BusinessRuleException exception)
