@@ -1,5 +1,5 @@
 ﻿using System;
-
+using System.Threading.Tasks;
 using ERP.Application.Services;
 using ERP.Application.Services.Database;
 using ERP.Domain.Events;
@@ -31,8 +31,7 @@ internal sealed class TelemetryPresenter
 
     private void OnCloseButtonClick(object? sender, EventArgs e)
     {
-        this._readyTcs.TrySetResult(false);
-        this._telemetry.CloseApplication();
+        ManejarSalidaSolicitada();
     }
 
     public void Initialize(bool databaseExists)
@@ -53,15 +52,27 @@ internal sealed class TelemetryPresenter
             InitializeDemoDatabase();
             return;
         }
+
         if (keyData == "F3" || keyData == "Escape")
         {
-            _readyTcs.TrySetResult(false); // Avisar a Main() , abortando
-            _telemetry.CloseApplication();
+            ManejarSalidaSolicitada();
             return;
         }
 
         if ((keyData == "F2" || keyData == "Enter") && this._databaseExists)
-            _readyTcs.TrySetResult(true);
+        {
+            _telemetry.Ocultar();
+            _readyTcs.TrySetResult(true); // Desbloquea el Main
+        }
+    }
+
+    private void ManejarSalidaSolicitada()
+    {
+        if (_telemetry.SolicitarConfirmacion("¿Seguro que desea finalizar la aplicación?", "Finalizar"))
+        {
+            _telemetry.Cerrar();
+            _readyTcs.TrySetResult(false);
+        }
     }
 
     private void OnStatusNotified(object? sender, StatusNotifiedEventArgs args)
@@ -81,7 +92,6 @@ internal sealed class TelemetryPresenter
         {
             try
             {
-                // Llamada sincrona en segundo plano
                 this._databaseExists = await Task.Run(() => this._databaseService.DatabaseCreate());
 
                 if (this._databaseExists)
@@ -109,36 +119,4 @@ internal sealed class TelemetryPresenter
         this._telemetry.CloseButtonClick -= OnCloseButtonClick;
         this._telemetry.ViewClosed -= OnViewClosed;
     }
-
-    /*
-    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-    {
-        // F2: Lanzar instalación (solo si no se está ejecutando ni ha terminado ya)
-        if (keyData == Keys.F2 &&) // !_instalando && !_instalacionCompletada && AccionInstalacion != null)
-        {
-            //_instalando = true;
-            EscribirLog("");
-            //AccionInstalacion.Invoke();
-            //_instalando = false;
-            return true;
-        }
-
-        // ENTER: Solo deja continuar si la instalación ya terminó
-        if (keyData == Keys.Enter) // && _instalacionCompletada)
-        {
-            this.DialogResult = DialogResult.OK;
-            return true;
-        }
-
-        // F3 o ESC: Abortar y salir
-        if (keyData == Keys.F3 || keyData == Keys.Escape)
-        {
-            this.DialogResult = DialogResult.Cancel;
-            return true;
-        }
-
-        return base.ProcessCmdKey(ref msg, keyData);
-    }
-    */
-
 }

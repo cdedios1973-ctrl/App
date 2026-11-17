@@ -4,13 +4,15 @@ namespace ERP.Views.Presenter.Interfaces;
 
 public interface ITelemetryView
 {
-    // Eventos: Vista -> a Presenter
+    // Eventos Vista -> Presenter
     event EventHandler? CloseButtonClick;
     event EventHandler<string>? CommandKeyPressed;
     event EventHandler? ViewClosed;
 
-    // Metodos: Presenter -> a Vista
+    // Metodos semanticos: Presenter -> Vista
     void ShowMessage(string message);
-    void CloseApplication();
+    bool SolicitarConfirmacion(string mensaje, string titulo);
+    void Ocultar();
+    void Cerrar();
 
 }

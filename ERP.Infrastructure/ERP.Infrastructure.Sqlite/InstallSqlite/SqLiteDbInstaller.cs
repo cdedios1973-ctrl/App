@@ -16,21 +16,6 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
     private readonly IEnvironmentContext _environmentContext;
     private IAppStatusNotifier _statusNotifier;
 
-    /*
-    private readonly IFileSystemChecker _fileSystemChecker;
-
-    public SqLiteDbInstaller(IConnectionStringService connectionString, IEnvironmentContext environmentContext, IFileSystemChecker fileSystemChecker) 
-    {
-        ArgumentNullException.ThrowIfNull(connectionString);
-        ArgumentNullException.ThrowIfNull(environmentContext);
-        ArgumentNullException.ThrowIfNull(fileSystemChecker);
-
-        this._connectionString = connectionString;
-        this._environmentContext = environmentContext;
-        this._fileSystemChecker = fileSystemChecker;
-    }
-    */
-
     //(1)Conecction string, (2)Security, (3)path to scripts, (4)messagehandler
     public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IAppStatusNotifier statusNotifier)
     {
