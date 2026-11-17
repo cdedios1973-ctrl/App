@@ -13,7 +13,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
     private const string CREATE_DDBB_ERROR = "<-  ->";
     private readonly IDatabaseConfig _databaseConfig;
     private readonly IEnvironmentContext _environmentContext;
-    private AppMessageHandler _messageHandler;
+    private IAppMessageHandler _messageHandler;
 
     /*
     private readonly IFileSystemChecker _fileSystemChecker;
@@ -31,10 +31,11 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
     */
 
     //(1)Conecction string, (2)Security, (3)path to scripts, (4)messagehandler
-    public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, AppMessageHandler messageHandler)
+    public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IAppMessageHandler messageHandler)
     {
         ArgumentNullException.ThrowIfNull(databaseConfig);
         ArgumentNullException.ThrowIfNull(environmentContext);
+        ArgumentNullException.ThrowIfNull(messageHandler);
 
         this._databaseConfig = databaseConfig;
         this._environmentContext = environmentContext;
@@ -43,6 +44,8 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 
     public bool SQLiteCreate(string fullPath)
     {
+
+        this._messageHandler.updateStatus("SQLite", "Comprobacion inicial de parametros", "OK");
 
         if (string.IsNullOrEmpty(this._environmentContext.GetMachineIdentity()))
             throw new UnauthorizedAccessException(nameof(this._environmentContext));
@@ -60,9 +63,16 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
             };
 
             using var connection = new SqliteConnection(builder.ConnectionString);
+
+            this._messageHandler.updateStatus("SQLite", "Base de datos creada, comprobando conexión...", "OK");
+
             connection.Open();
 
             // TODO : Tablas y semillas (Transaccion)
+
+
+
+            this._messageHandler.updateStatus("SQLite", "Comprobacion finalizada...", "OK");
 
             return true;
         }

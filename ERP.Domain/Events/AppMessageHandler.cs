@@ -2,7 +2,7 @@
 
 namespace ERP.Domain.Events;
 
-public class AppMessageHandler
+public class AppMessageHandler : IAppMessageHandler
 {
     public event EventHandler<UpdateStatusEventArgs>? UpdateStatus;
     //public delegate void UpdateStatusEventHandler(object sender, UpdateStatusEventArgs e);

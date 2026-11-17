@@ -65,6 +65,12 @@ public partial class FrmTelemetryService : Form , ITelemetryView
 
     public void ShowMessage(string message)
     {
+        if (txtTelemetry.InvokeRequired)
+        {
+            txtTelemetry.Invoke(() => ShowMessage(message));
+            return;
+        }
+
         txtTelemetry.AppendText(message + Environment.NewLine);
         txtTelemetry.Refresh();
     }

@@ -35,7 +35,9 @@ internal sealed class ApplicationStart
         this._services.AddSingleton<IFilePathResolver, LocalFileSystemChecker>();
         this._services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
         this._services.AddSingleton<ISessionContext, SessionContext>();
-        this._services.AddSingleton<AppMessageHandler>();
+        //this._services.AddSingleton<AppMessageHandler>();
+        this._services.AddSingleton<IAppMessageHandler, AppMessageHandler>();
+
 
         // 2. Configuración
         this._services.AddSingleton<ApplicationSettings>();

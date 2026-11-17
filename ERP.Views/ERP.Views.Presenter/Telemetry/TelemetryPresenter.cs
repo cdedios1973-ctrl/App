@@ -11,12 +11,14 @@ internal sealed class TelemetryPresenter
 {
     private readonly ITelemetryView     _telemetry;
     private readonly IDatabaseService   _databaseService;
-    private AppMessageHandler           _appMessageHandler;
+    private readonly IAppMessageHandler _appMessageHandler;
     private bool                        _databaseExists;
 
     private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
 
-    public TelemetryPresenter(ITelemetryView telemetryView, IDatabaseService databaseService, AppMessageHandler appMessageHandler) 
+    public TelemetryPresenter(ITelemetryView telemetryView, 
+        IDatabaseService databaseService, 
+        IAppMessageHandler appMessageHandler) 
     {
         this._telemetry = telemetryView;
         this._databaseService = databaseService;
@@ -53,11 +55,15 @@ internal sealed class TelemetryPresenter
             _readyTcs.TrySetResult(true);
     }
 
-    private void OnAppStatusUpdated(object? sender, EventArgs e)
+    private void OnAppStatusUpdated(object? sender, UpdateStatusEventArgs args)
     {
-        if (e is not UpdateStatusEventArgs args) return;
+        if (string.IsNullOrWhiteSpace(args.Sender) && string.IsNullOrWhiteSpace(args.Message))
+        {
+            this._telemetry.ShowMessage(string.Empty);
+            return;
+        }
 
-        string msg = $"[{ args.TimeReached }] { args.Sender } { args.Message } : [{ args.Status }]";
+        string msg = $"[{args.TimeReached}] {args.Sender} {args.Message} : [{args.Status}]";
         this._telemetry.ShowMessage(msg);
     }
 
@@ -78,23 +84,14 @@ internal sealed class TelemetryPresenter
         {
             try
             {
-                // TODO : eventos.
-                this._databaseExists = this._databaseService.DatabaseCreate();
-                if (this._databaseExists == true)
+                // Ejecuta la creación síncrona en segundo plano sin congelar la ventana
+                this._databaseExists = await Task.Run(() => this._databaseService.DatabaseCreate());
+
+                if (this._databaseExists)
                 {
-                    this._appMessageHandler.updateStatus("SETUP", "Creando archivo SQLite...", "OK");
-                    await Task.Delay(600);
-                    this._appMessageHandler.updateStatus("SQLite", "Generando tabla Usuarios...", "OK");
-                    await Task.Delay(600);
-                    this._appMessageHandler.updateStatus("SQLite", "Generando tabla Configuracion...", "OK");
-                    await Task.Delay(600);
-                    this._appMessageHandler.updateStatus("SEED", "Creando usuario ADMIN por defecto...", "OK");
-                    await Task.Delay(600);
                     this._appMessageHandler.updateStatus("SETUP", "Base de datos lista.", "DONE", confirmation: true);
-                    await Task.Delay(600);
                     this._appMessageHandler.updateStatus("", "", "");
-                    await Task.Delay(600);
-                    this._appMessageHandler.updateStatus("Proceso", $" [F2] Iniciar el Login    [F3] Salir", "Waiting");
+                    this._appMessageHandler.updateStatus("Proceso", " [F2] Iniciar el Login    [F3] Salir", "Waiting");
                 }
             }
             catch (BusinessRuleException exception)
@@ -102,12 +99,9 @@ internal sealed class TelemetryPresenter
                 this._appMessageHandler.updateStatus("SQLite", exception.Message, "ERROR");
                 this._appMessageHandler.updateStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
             }
-            finally
-            {
-                //_isInstalling = false;
-            }
         }
     }
+
     /*
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {

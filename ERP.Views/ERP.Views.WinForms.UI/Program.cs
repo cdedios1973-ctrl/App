@@ -57,7 +57,7 @@ internal static class Program
             //using var serviceProvider = services.BuildServiceProvider();
             var serviceProvider = services.BuildServiceProvider();
 
-            var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
+            //var messageHandler = serviceProvider.GetRequiredService<AppMessageHandler>();
 
             // Main vuelve a ser síncrono normal: static void Main()
             var context = new ApplicationContext();
