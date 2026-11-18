@@ -1,75 +1,116 @@
-﻿using System;
-using System.Threading.Tasks;
-using ERP.Application.Services;
+﻿using ERP.Application.Services;
 using ERP.Application.Services.Database;
+using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;
+using ERP.Domain.Interfaces.Files;
 using ERP.Views.Presenter.Interfaces;
+using System;
+using System.Threading.Tasks;
 
-namespace ERP.Views.Presenter.Telemetry;
+namespace ERP.Views.Presenter.SystemMonitor;
 
 internal sealed class SystemMonitorPresenter
 {
-    private readonly ISystemMonitorView _telemetry;
+    private readonly ISystemMonitorView _systemMonitor;
+    private readonly IFilePathResolver _filePathResolver;
+    private readonly IFileSystemChecker _fileSystemChecker;
+    private readonly IDatabaseConfig _databaseConfig;
     private readonly IDatabaseService _databaseService;
     private readonly IAppStatusNotifier _statusNotifier;
-    private bool _databaseExists;
+    private bool _repositoryExists;
 
-    private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
-    public Task<bool> ApplicationIsReady() => _readyTcs.Task;
-
-    public SystemMonitorPresenter(ISystemMonitorView telemetryView, IDatabaseService databaseService, IAppStatusNotifier statusNotifier) 
+    public SystemMonitorPresenter(ISystemMonitorView systemMonitor,
+        IFilePathResolver filePathResolver, IFileSystemChecker fileSystemChecker,
+        IDatabaseConfig databaseConfig, IDatabaseService databaseService, 
+        IAppStatusNotifier statusNotifier)
     {
-        this._telemetry = telemetryView;
+        this._systemMonitor = systemMonitor;
+        this._filePathResolver = filePathResolver;
+        this._fileSystemChecker = fileSystemChecker;
+        this._databaseConfig = databaseConfig;
         this._databaseService = databaseService;
         this._statusNotifier = statusNotifier;
 
-        this._telemetry.ViewClosed += OnViewClosed;
-        this._telemetry.CloseButtonClick += OnCloseButtonClick;
-        this._telemetry.CommandKeyPressed += OnCommandKeyPressed;
+        //this._systemMonitor.ViewClosed += OnViewClosed;
+        this._systemMonitor.CloseButtonClick += OnCloseButtonClick;
+        this._systemMonitor.CommandKeyPress += OnCommandKeyPress;
         this._statusNotifier.StatusNotified += OnStatusNotified;
+
+        this.Initialize();
     }
 
-    private void OnCloseButtonClick(object? sender, EventArgs e)
+    private void Initialize()
     {
-        ManejarSalidaSolicitada();
-    }
+        this._statusNotifier.NotifyStatus("Start...  :", " Inicializando la aplicación... ", "Starting");
+        this._statusNotifier.NotifyStatus("", " ", "");
+        string file = this._filePathResolver.ResolveFilePath(this._databaseConfig.LocalDatabasePath, this._databaseConfig.DatabaseName);
+        
+        this._repositoryExists = this._fileSystemChecker.FileExists(file);
 
-    public void Initialize(bool databaseExists)
-    {
-        _databaseExists = databaseExists;
-        if (!_databaseExists)
-            this._statusNotifier.NotifyStatus("Config  :", "DBFind Error: No se encuentra la base de datos", "ERROR");
-
-        this._statusNotifier.NotifyStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
-    }
-
-    private void OnCommandKeyPressed(object? sender, string keyData)
-    {
-        if (keyData == "F2" && !this._databaseExists)
+        if (!this._repositoryExists)
         {
-            InitializeDemoDatabase();
+            this._statusNotifier.NotifyStatus("Config.  :", " No se encuentra la base de datos. ", "ERROR");
+            this._statusNotifier.NotifyStatus("Opciones :", " [F2] Instalar base de datos    [F3] Salir", "Waiting");
+        }
+        else 
+        {
+            this._statusNotifier.NotifyStatus("Starting :", "  Todos los parámetros de inicio correctos. ", "OK");
+            this._statusNotifier.NotifyStatus("Opciones :", "  [F3] Iniciar Sesión           [F3] Salir", "Waiting");
+        }
+    }
+
+    private async void InitializeDemoDatabase()
+    {
+        if (!this._repositoryExists)
+        {
+            string msg = "";
+            try
+            {
+                this._repositoryExists = await Task.Run(() => this._databaseService.DatabaseCreate());
+            }
+            catch (BusinessRuleException exception)
+            {
+                msg = exception.Message;
+            }
+            catch (Exception ex)
+            {
+                msg= ex.Message;
+            }
+            this._statusNotifier.NotifyStatus("SQLite  : ", msg, "ERROR");
+            this._statusNotifier.NotifyStatus("Opciones :", " [F2] Instalar base de datos    [F3] Salir", "Waiting");
+        }
+    }
+
+    // TODO : Revisar...
+    private void OnCommandKeyPress(object? sender, string keyData)
+    {
+        if (keyData == "F2" && !this._repositoryExists)
+        {
+            this.InitializeDemoDatabase();
             return;
         }
-
-        if (keyData == "F3" || keyData == "Escape")
-        {
-            ManejarSalidaSolicitada();
-            return;
-        }
-
-        if ((keyData == "F2" || keyData == "Enter") && this._databaseExists)
+        if ((keyData == "F2" || keyData == "Enter") && this._repositoryExists)
         {
             //_telemetry.Ocultar();
-            _readyTcs.TrySetResult(true); // Desbloquea el Main
+            //_readyTcs.TrySetResult(true); // Desbloquea el Main
+        }
+        if (keyData == "F3" || keyData == "Escape")
+        {
+            this.CloseFormValidator();
+            return;
         }
     }
-
-    private void ManejarSalidaSolicitada()
+    private void OnCloseButtonClick(object? sender, EventArgs e)
     {
-        if (_telemetry.SolicitarConfirmacion("¿Seguro que desea finalizar la aplicación?", "Finalizar"))
+        this.CloseFormValidator();
+    }
+
+    private void CloseFormValidator()
+    {
+        if (this._systemMonitor.CloseFormConfirmation("¿Seguro que desea finalizar la aplicación?", "Finalizar"))
         {
-            _telemetry.Cerrar();
-            _readyTcs.TrySetResult(false);
+            this._systemMonitor.CloseFormInstance();
+            //this._systemMonitor.TrySetResult(false);
         }
     }
 
@@ -77,44 +118,18 @@ internal sealed class SystemMonitorPresenter
     {
         if (string.IsNullOrWhiteSpace(args.Sender) && string.IsNullOrWhiteSpace(args.Message))
         {
-            this._telemetry.ShowMessage(string.Empty);
+            this._systemMonitor.ShowMessage(string.Empty);
             return;
         }
         string msg = $"[{args.TimeReached}] {args.Sender} {args.Message} : [{args.Status}]";
-        this._telemetry.ShowMessage(msg);
-    }
-
-    private async void InitializeDemoDatabase()
-    {
-        if (!this._databaseExists)
-        {
-            try
-            {
-                this._databaseExists = await Task.Run(() => this._databaseService.DatabaseCreate());
-
-                if (this._databaseExists)
-                {
-                    this._statusNotifier.NotifyStatus("", "", "");
-                    this._statusNotifier.NotifyStatus("Proceso : ", "[F2] Iniciar el Login    [F3] Salir", "Waiting");
-                }
-            }
-            catch (BusinessRuleException exception)
-            {
-                this._statusNotifier.NotifyStatus("SQLite  : ", exception.Message, "ERROR");
-                this._statusNotifier.NotifyStatus("Options : ", "[F2] Instalar base de datos    [F3] Salir", "Waiting");
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
-        }
+        this._systemMonitor.ShowMessage(msg);
     }
 
     private void OnViewClosed(object? sender, EventArgs e)
     {
         this._statusNotifier.StatusNotified -= OnStatusNotified;
-        this._telemetry.CommandKeyPressed -= OnCommandKeyPressed;
-        this._telemetry.CloseButtonClick -= OnCloseButtonClick;
-        this._telemetry.ViewClosed -= OnViewClosed;
+        this._systemMonitor.CommandKeyPress -= OnCommandKeyPress;
+        this._systemMonitor.CloseButtonClick -= OnCloseButtonClick;
+        //this._systemMonitory.ViewClosed -= OnViewClosed;
     }
 }

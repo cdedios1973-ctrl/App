@@ -2,14 +2,15 @@
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
-using ERP.Domain.Entity.AppConfig; //
+using ERP.Domain.Entity.AppConfig; // <-
 using ERP.Domain.Interfaces.Files;
 using ERP.Infrastructure.Common.Start;
 using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Login;
-using ERP.Views.Presenter.Telemetry;
+using ERP.Views.Presenter.SystemMonitor;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Telemetry;
+using System.Runtime.CompilerServices;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -19,8 +20,6 @@ internal static class Program
     static void Main()
     {
         ApplicationConfiguration.Initialize();
-        //System.Windows.Forms.Application.EnableVisualStyles();
-        //System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
 
         // Configuración de servicios, BuildServiceProvider() y Application.Run(mainForm)
         try
@@ -53,7 +52,7 @@ internal static class Program
             //_ = StartMonitorAsync(serviceProvider, context);
 
             // Arranca el motor de Windows Forms
-            System.Windows.Forms.Application.Run(new ERPManager());
+            System.Windows.Forms.Application.Run(new ERPManager(serviceProvider));
             //System.Windows.Forms.Application.Run(context);
         }
         catch (Exception ex)
@@ -63,24 +62,30 @@ internal static class Program
         }
     }
 
+    private static string GetDatabasePath(IServiceProvider serviceProvider)
+    {
+        var filePath = serviceProvider.GetRequiredService<IFilePathResolver>();
+        var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
+        var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
+        return filePath.ResolveFilePath(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
+    }
+
+    /*
     private static async Task StartMonitorAsync(IServiceProvider serviceProvider, ApplicationContext context)
     {
         try
         {
-            // TODO : Puedo mover esto a la ventana
             var filePath = serviceProvider.GetRequiredService<IFilePathResolver>();
             var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
             var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-            
             string file = filePath.ResolveFilePath(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
-            
             
             // Mover este a la ventana
             bool exist = fileChecker.FileExists(file);
 
             var frmTelemetry = serviceProvider.GetRequiredService<FrmSystemMonitor>();
             var telemetryPresenter = serviceProvider.GetRequiredService<SystemMonitorPresenter>();
-            telemetryPresenter.Initialize(exist);
+            //telemetryPresenter.Initialize(exist);
             frmTelemetry.Show();
 
             //if (!exist)
@@ -111,4 +116,5 @@ internal static class Program
             Environment.Exit(1);
         }
     }
+    */
 }
