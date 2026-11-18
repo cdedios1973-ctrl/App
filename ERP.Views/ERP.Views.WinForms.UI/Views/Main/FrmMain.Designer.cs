@@ -33,10 +33,9 @@
             btnClose = new Button();
             mnuMain = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
-            closeToolStripMenuItem = new ToolStripMenuItem();
+            tsmClose = new ToolStripMenuItem();
             statusBar = new StatusStrip();
             panel1 = new Panel();
-            pnlDetail = new Panel();
             flowLayoutPanel1 = new FlowLayoutPanel();
             itemCardControl1 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             itemCardControl2 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
@@ -44,7 +43,7 @@
             lblModulePath = new Label();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
-            pnlDetail.SuspendLayout();
+            panel1.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             pnlHeaderModule.SuspendLayout();
             SuspendLayout();
@@ -57,7 +56,7 @@
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(638, 30);
+            pnlTitle.Size = new Size(1027, 30);
             pnlTitle.TabIndex = 0;
             // 
             // btnMinimize
@@ -66,7 +65,7 @@
             btnMinimize.FlatAppearance.BorderSize = 0;
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F, FontStyle.Bold);
-            btnMinimize.Location = new Point(592, 0);
+            btnMinimize.Location = new Point(981, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(23, 30);
@@ -80,7 +79,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Bold);
-            btnClose.Location = new Point(615, 0);
+            btnClose.Location = new Point(1004, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 30);
@@ -93,60 +92,51 @@
             mnuMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
             mnuMain.Location = new Point(0, 30);
             mnuMain.Name = "mnuMain";
-            mnuMain.Size = new Size(638, 24);
+            mnuMain.Size = new Size(1027, 24);
             mnuMain.TabIndex = 1;
             mnuMain.Text = "menuStrip1";
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { closeToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { tsmClose });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(80, 20);
             fileToolStripMenuItem.Text = "&Application";
             // 
-            // closeToolStripMenuItem
+            // tsmClose
             // 
-            closeToolStripMenuItem.Name = "closeToolStripMenuItem";
-            closeToolStripMenuItem.Size = new Size(103, 22);
-            closeToolStripMenuItem.Text = "&Close";
+            tsmClose.Name = "tsmClose";
+            tsmClose.Size = new Size(180, 22);
+            tsmClose.Text = "&Close";
             // 
             // statusBar
             // 
-            statusBar.Location = new Point(0, 394);
+            statusBar.Location = new Point(0, 746);
             statusBar.Name = "statusBar";
-            statusBar.Size = new Size(638, 22);
+            statusBar.Size = new Size(1027, 22);
             statusBar.TabIndex = 2;
             statusBar.Text = "statusStrip1";
             // 
             // panel1
             // 
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(flowLayoutPanel1);
             panel1.Dock = DockStyle.Left;
             panel1.Location = new Point(0, 84);
             panel1.Name = "panel1";
-            panel1.Size = new Size(206, 310);
+            panel1.Size = new Size(206, 662);
             panel1.TabIndex = 3;
-            // 
-            // pnlDetail
-            // 
-            pnlDetail.Controls.Add(flowLayoutPanel1);
-            pnlDetail.Dock = DockStyle.Fill;
-            pnlDetail.Location = new Point(206, 84);
-            pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(432, 310);
-            pnlDetail.TabIndex = 4;
             // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
             flowLayoutPanel1.Controls.Add(itemCardControl1);
             flowLayoutPanel1.Controls.Add(itemCardControl2);
             flowLayoutPanel1.Dock = DockStyle.Fill;
             flowLayoutPanel1.Location = new Point(0, 0);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(12);
-            flowLayoutPanel1.Size = new Size(432, 310);
+            flowLayoutPanel1.Size = new Size(204, 660);
             flowLayoutPanel1.TabIndex = 0;
             // 
             // itemCardControl1
@@ -159,7 +149,7 @@
             // 
             // itemCardControl2
             // 
-            itemCardControl2.Location = new Point(113, 20);
+            itemCardControl2.Location = new Point(20, 146);
             itemCardControl2.Margin = new Padding(8);
             itemCardControl2.Name = "itemCardControl2";
             itemCardControl2.Size = new Size(77, 110);
@@ -174,13 +164,13 @@
             pnlHeaderModule.Dock = DockStyle.Top;
             pnlHeaderModule.Location = new Point(0, 54);
             pnlHeaderModule.Name = "pnlHeaderModule";
-            pnlHeaderModule.Size = new Size(638, 30);
+            pnlHeaderModule.Size = new Size(1027, 30);
             pnlHeaderModule.TabIndex = 0;
             // 
             // lblModulePath
             // 
+            lblModulePath.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lblModulePath.AutoSize = true;
-            lblModulePath.Dock = DockStyle.Left;
             lblModulePath.Font = new Font("Segoe UI Light", 12F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblModulePath.Location = new Point(0, 0);
             lblModulePath.Margin = new Padding(4);
@@ -196,21 +186,22 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(638, 416);
-            Controls.Add(pnlDetail);
+            ClientSize = new Size(1027, 768);
             Controls.Add(panel1);
             Controls.Add(statusBar);
             Controls.Add(pnlHeaderModule);
             Controls.Add(mnuMain);
             Controls.Add(pnlTitle);
             FormBorderStyle = FormBorderStyle.None;
+            IsMdiContainer = true;
             MainMenuStrip = mnuMain;
             Name = "FrmMain";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu principal";
             pnlTitle.ResumeLayout(false);
             mnuMain.ResumeLayout(false);
             mnuMain.PerformLayout();
-            pnlDetail.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             flowLayoutPanel1.ResumeLayout(false);
             pnlHeaderModule.ResumeLayout(false);
             pnlHeaderModule.PerformLayout();
@@ -225,10 +216,9 @@
         private Button btnMinimize;
         private MenuStrip mnuMain;
         private ToolStripMenuItem fileToolStripMenuItem;
-        private ToolStripMenuItem closeToolStripMenuItem;
+        private ToolStripMenuItem tsmClose;
         private StatusStrip statusBar;
         private Panel panel1;
-        private Panel pnlDetail;
         private Panel pnlHeaderModule;
         private Label lblModulePath;
         private FlowLayoutPanel flowLayoutPanel1;
