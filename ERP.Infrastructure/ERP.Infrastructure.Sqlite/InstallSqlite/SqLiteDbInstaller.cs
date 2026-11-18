@@ -1,22 +1,19 @@
-﻿using System;
-using System.Data;
-
-using ERP.Application.Interfaces.Persistence;
+﻿using ERP.Application.Interfaces.Persistence;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Security;
 using Microsoft.Data.Sqlite;
+using System;
+using System.Data;
 
 namespace ERP.Infrastructure.Sqlite.Installation;
 
 internal sealed class SqLiteDbInstaller : ICreateRepository
 {
-    private const string CREATE_DDBB_ERROR = "<-  ->";
     private readonly IDatabaseConfig _databaseConfig;
     private readonly IEnvironmentContext _environmentContext;
     private IAppStatusNotifier _statusNotifier;
 
-    //(1)Conecction string, (2)Security, (3)path to scripts, (4)messagehandler
     public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IAppStatusNotifier statusNotifier)
     {
         ArgumentNullException.ThrowIfNull(databaseConfig);
@@ -36,7 +33,6 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 
         ArgumentException.ThrowIfNullOrWhiteSpace(fullPath);
 
-        // TODO : Abrir los scripts con reader...
         try
         {
             var builder = new SqliteConnectionStringBuilder(this._databaseConfig.ConnectionStrings.SqliteConnectionString)
@@ -46,61 +42,69 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
             };
 
             using var connection = new SqliteConnection(builder.ConnectionString);
-            this._statusNotifier.NotifyStatus("SQLite", "Base de datos creada, comprobando conexión...", "OK");
+            this._statusNotifier.NotifyStatus("SQLite", "Base de datos creada", "OK");
             connection.Open();
 
-            // TODO : Tablas y semillas (Transaccion)
+            using var transaction = connection.BeginTransaction();
+
+            var schemas = new List<(string Nombre, string Sql)>
+            {
+                ("User", ReadResourceScript("001_Table_User.sql")),
+                ("Task", ReadResourceScript("002_Table_Task.sql")),
+                ("UserLogin", ReadResourceScript("003_Table_UserLogin.sql")),
+                ("UserTasks", ReadResourceScript("004_Table_UserTasks.sql"))
+            };
+            
+            this.Populate(schemas,"Table",connection, transaction);
+
+            var tableData = new List<(string Nombre, string Sql)>
+            {
+                ("SeedUsers", ReadResourceScript("101_User_Seed.sql")),
+                ("SeedUserLogin", ReadResourceScript("103_UserLogin_Seed.sql"))
+            };
+
+            this.Populate(tableData, "Seed", connection, transaction);
+
+            transaction.Commit();
+
+            this._statusNotifier.NotifyStatus("SQLite", "Estructura y semillas instaladas con éxito.", "OK");
             return true;
+
         }
         catch (Exception ex)
         {
-            throw new InvalidOperationException($"{CREATE_DDBB_ERROR} Error al crear la base de datos en '{fullPath}'.", ex);
+            //throw new InvalidOperationException($"{CREATE_DDBB_ERROR} Error al crear la base de datos en '{fullPath}'.", ex);
+            this._statusNotifier.NotifyStatus("SQLite", ex.Message, "ERROR");
+            throw;
         }
     }
 
-    /*
-    internal bool SQLiteCreateTables()
+    private string ReadResourceScript(string resource)
     {
-        bool ok = true;
-        try
-        {
-            List<(string, string)> schemas = _appDBSchema.GetTableSchemas(DataBaseType.SqLite);
-            List<(string, string)> tableData = _appDBSchema.GetTableData();
+        var assembly = typeof(SqLiteDbInstaller).Assembly;
 
-            setInitData(schemas, "Creating");
-            setInitData(tableData, "Populating");
-        }
-        catch (Exception ex)
-        {
-            ok = false;
-            throw new Exception(_dbName + " error: " + ex.Message);
-        }
-        return ok;
+        string? fullResource = Array.Find(assembly.GetManifestResourceNames(),
+            name => name.EndsWith(resource, StringComparison.OrdinalIgnoreCase));
+
+        if (fullResource == null)
+            throw new FileNotFoundException($"No se pudo encontrar el recurso embebido del script SQL: '{resource}'.");
+
+        using var stream = assembly.GetManifestResourceStream(fullResource);
+        if (stream == null) throw new InvalidOperationException($"No se pudo abrir el flujo del recurso: {fullResource}");
+
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 
-    private void setInitData(List<(string, string)> data, string title)
+    private void Populate(List<(string, string)> data, string title, SqliteConnection connection, SqliteTransaction transaction)
     {
         if (data.Count > 0)
         {
-            SqliteCommand SqLitecmd;
-            using (SqliteConnection SqLiteconn = new SqliteConnection(_appDDBBConfig.GetConnectionString))
+            foreach ((string, string) dat in data)
             {
-                try
-                {
-                    SqLiteconn.Open();
-                    foreach ((string, string) dat in data)
-                    {
-                        SqLitecmd = new SqliteCommand(dat.Item2, SqLiteconn);
-                        SqLitecmd.ExecuteNonQuery();
-                        messageHandler.updateStatus(MESSAGE_SENDER, title + " table [" + dat.Item1 + "]", "done");
-                    }
-                }
-                finally
-                {
-                    SqLiteconn.Close();
-                }
+                var command = new SqliteCommand(dat.Item2, connection, transaction);
+                command.ExecuteNonQuery();
             }
         }
     }
-    */
 }

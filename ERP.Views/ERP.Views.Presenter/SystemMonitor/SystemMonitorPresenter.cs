@@ -7,9 +7,9 @@ using ERP.Views.Presenter.Interfaces;
 
 namespace ERP.Views.Presenter.Telemetry;
 
-internal sealed class TelemetryPresenter
+internal sealed class SystemMonitorPresenter
 {
-    private readonly ITelemetryView _telemetry;
+    private readonly ISystemMonitorView _telemetry;
     private readonly IDatabaseService _databaseService;
     private readonly IAppStatusNotifier _statusNotifier;
     private bool _databaseExists;
@@ -17,7 +17,7 @@ internal sealed class TelemetryPresenter
     private readonly TaskCompletionSource<bool> _readyTcs = new TaskCompletionSource<bool>();
     public Task<bool> ApplicationIsReady() => _readyTcs.Task;
 
-    public TelemetryPresenter(ITelemetryView telemetryView, IDatabaseService databaseService, IAppStatusNotifier statusNotifier) 
+    public SystemMonitorPresenter(ISystemMonitorView telemetryView, IDatabaseService databaseService, IAppStatusNotifier statusNotifier) 
     {
         this._telemetry = telemetryView;
         this._databaseService = databaseService;
@@ -37,12 +37,10 @@ internal sealed class TelemetryPresenter
     public void Initialize(bool databaseExists)
     {
         _databaseExists = databaseExists;
-
         if (!_databaseExists)
-        {
             this._statusNotifier.NotifyStatus("Config  :", "DBFind Error: No se encuentra la base de datos", "ERROR");
-            this._statusNotifier.NotifyStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
-        }
+
+        this._statusNotifier.NotifyStatus("Options :", "  [F2] Instalar base de datos    [F3] Salir", "Waiting");
     }
 
     private void OnCommandKeyPressed(object? sender, string keyData)
@@ -61,7 +59,7 @@ internal sealed class TelemetryPresenter
 
         if ((keyData == "F2" || keyData == "Enter") && this._databaseExists)
         {
-            _telemetry.Ocultar();
+            //_telemetry.Ocultar();
             _readyTcs.TrySetResult(true); // Desbloquea el Main
         }
     }

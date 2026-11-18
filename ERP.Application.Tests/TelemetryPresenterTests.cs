@@ -15,10 +15,10 @@ namespace ERP.Application.Tests.Presenter
         public void CloseButtonClick_ShouldCloseViewAndSetAppNotReady()
         {
             // Arrange (Preparar)
-            var mockView = new Mock<ITelemetryView>();
+            var mockView = new Mock<ISystemMonitorView>();
             var mockDatabase = new Mock<IDatabaseService>();
             var statusNotifier = new AppStatusNotifier();
-            var presenter = new TelemetryPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
+            var presenter = new SystemMonitorPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
 
             // Obtenemos la tarea que monitorea si la aplicación está lista
             Task<bool> appIsReadyTask = presenter.ApplicationIsReady();
@@ -43,10 +43,10 @@ namespace ERP.Application.Tests.Presenter
         public void UpdateStatus_WhenTriggered_ShouldShowFormattedMessageOnView()
         {
             // Arrange
-            var mockView = new Mock<ITelemetryView>();
+            var mockView = new Mock<ISystemMonitorView>();
             var mockDatabase = new Mock<IDatabaseService>();
             var statusNotifier = new AppStatusNotifier();
-            var presenter = new TelemetryPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
+            var presenter = new SystemMonitorPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
 
             string sender = "Database";
             string message = "Connected";
@@ -69,10 +69,10 @@ namespace ERP.Application.Tests.Presenter
         public void CommandKeyPressed_WhenF3PressedAndConfirmed_ShouldCloseViewAndSetAppNotReady()
         {
             // 1. ARRANGE (Preparación)
-            var mockView = new Mock<ITelemetryView>();
+            var mockView = new Mock<ISystemMonitorView>();
             var mockDatabase = new Mock<IDatabaseService>();
             var statusNotifier = new AppStatusNotifier();
-            var presenter = new TelemetryPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
+            var presenter = new SystemMonitorPresenter(mockView.Object, mockDatabase.Object, statusNotifier);
 
             Task<bool> appIsReadyTask = presenter.ApplicationIsReady();
 

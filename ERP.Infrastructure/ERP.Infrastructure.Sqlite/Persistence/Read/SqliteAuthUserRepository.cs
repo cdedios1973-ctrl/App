@@ -35,8 +35,8 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
         ArgumentNullException.ThrowIfNull(userToLogin);
         ArgumentException.ThrowIfNullOrWhiteSpace(userToLogin.UserName);
 
-        const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Password], [User].[MachineName] " +
-        "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[ID] " +
+        const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [UserLogin].[MachineName], [UserLogin].[Password] " +
+        "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[Id] " +
         "WHERE [User].[Active] = 1 " +
         "AND [UserLogin].[UserName] = @UserName;";
 

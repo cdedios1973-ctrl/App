@@ -12,9 +12,9 @@ using System.Runtime.InteropServices;
 
 namespace ERP.Views.WinForms.UI.Views.Main;
 
-public partial class FrmERPMain : Form
+public partial class FrmMain : Form
 {
-    public FrmERPMain()
+    public FrmMain()
     {
         InitializeComponent();
     }

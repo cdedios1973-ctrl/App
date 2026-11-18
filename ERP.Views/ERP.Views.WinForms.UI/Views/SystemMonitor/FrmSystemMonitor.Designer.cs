@@ -1,6 +1,6 @@
 ﻿namespace ERP.Views.WinForms.UI.Views.Telemetry
 {
-    partial class FrmTelemetryService
+    partial class FrmSystemMonitor
     {
         /// <summary>
         /// Required designer variable.
@@ -31,7 +31,7 @@
             pnlTitle = new Panel();
             lblTitle = new Label();
             btnClose = new Button();
-            txtTelemetry = new TextBox();
+            txtSystenMonitor = new TextBox();
             pnlMainContainer = new Panel();
             pnlTextBoxContainer = new Panel();
             pnlTitle.SuspendLayout();
@@ -49,7 +49,7 @@
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Margin = new Padding(4, 3, 4, 3);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(745, 26);
+            pnlTitle.Size = new Size(536, 26);
             pnlTitle.TabIndex = 3;
             // 
             // lblTitle
@@ -68,7 +68,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 9F, FontStyle.Bold, GraphicsUnit.Point, 2);
-            btnClose.Location = new Point(719, 3);
+            btnClose.Location = new Point(510, 3);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 23);
@@ -76,22 +76,22 @@
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
             // 
-            // txtTelemetry
+            // txtSystenMonitor
             // 
-            txtTelemetry.BackColor = Color.FromArgb(0, 0, 170);
-            txtTelemetry.BorderStyle = BorderStyle.None;
-            txtTelemetry.Dock = DockStyle.Fill;
-            txtTelemetry.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtTelemetry.ForeColor = Color.FromArgb(170, 170, 170);
-            txtTelemetry.Location = new Point(8, 8);
-            txtTelemetry.Multiline = true;
-            txtTelemetry.Name = "txtTelemetry";
-            txtTelemetry.ReadOnly = true;
-            txtTelemetry.ScrollBars = ScrollBars.Vertical;
-            txtTelemetry.Size = new Size(729, 131);
-            txtTelemetry.TabIndex = 4;
-            txtTelemetry.TabStop = false;
-            txtTelemetry.WordWrap = false;
+            txtSystenMonitor.BackColor = Color.FromArgb(0, 0, 170);
+            txtSystenMonitor.BorderStyle = BorderStyle.None;
+            txtSystenMonitor.Dock = DockStyle.Fill;
+            txtSystenMonitor.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSystenMonitor.ForeColor = Color.FromArgb(170, 170, 170);
+            txtSystenMonitor.Location = new Point(8, 8);
+            txtSystenMonitor.Multiline = true;
+            txtSystenMonitor.Name = "txtSystenMonitor";
+            txtSystenMonitor.ReadOnly = true;
+            txtSystenMonitor.ScrollBars = ScrollBars.Vertical;
+            txtSystenMonitor.Size = new Size(520, 133);
+            txtSystenMonitor.TabIndex = 4;
+            txtSystenMonitor.TabStop = false;
+            txtSystenMonitor.WordWrap = false;
             // 
             // pnlMainContainer
             // 
@@ -102,30 +102,30 @@
             pnlMainContainer.Dock = DockStyle.Fill;
             pnlMainContainer.Location = new Point(0, 0);
             pnlMainContainer.Name = "pnlMainContainer";
-            pnlMainContainer.Size = new Size(747, 175);
+            pnlMainContainer.Size = new Size(538, 177);
             pnlMainContainer.TabIndex = 5;
             // 
             // pnlTextBoxContainer
             // 
             pnlTextBoxContainer.BackColor = Color.FromArgb(0, 0, 170);
-            pnlTextBoxContainer.Controls.Add(txtTelemetry);
+            pnlTextBoxContainer.Controls.Add(txtSystenMonitor);
             pnlTextBoxContainer.Dock = DockStyle.Fill;
             pnlTextBoxContainer.Location = new Point(0, 26);
             pnlTextBoxContainer.Name = "pnlTextBoxContainer";
             pnlTextBoxContainer.Padding = new Padding(8);
-            pnlTextBoxContainer.Size = new Size(745, 147);
+            pnlTextBoxContainer.Size = new Size(536, 149);
             pnlTextBoxContainer.TabIndex = 6;
             // 
-            // FrmTelemetryService
+            // FrmSystemMonitor
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(747, 175);
+            ClientSize = new Size(538, 177);
             ControlBox = false;
             Controls.Add(pnlMainContainer);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "FrmTelemetryService";
+            Name = "FrmSystemMonitor";
             StartPosition = FormStartPosition.Manual;
             Text = "FrmTelemetryService";
             pnlTitle.ResumeLayout(false);
@@ -140,7 +140,7 @@
 
         private Panel pnlTitle;
         private Button btnClose;
-        private TextBox txtTelemetry;
+        private TextBox txtSystenMonitor;
         private Panel pnlMainContainer;
         private Label lblTitle;
         private Panel pnlTextBoxContainer;

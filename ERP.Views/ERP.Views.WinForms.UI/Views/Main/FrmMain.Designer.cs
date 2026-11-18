@@ -1,6 +1,6 @@
 ﻿namespace ERP.Views.WinForms.UI.Views.Main
 {
-    partial class FrmERPMain
+    partial class FrmMain
     {
         /// <summary>
         /// Required designer variable.
@@ -57,7 +57,7 @@
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(800, 30);
+            pnlTitle.Size = new Size(638, 30);
             pnlTitle.TabIndex = 0;
             // 
             // btnMinimize
@@ -66,7 +66,7 @@
             btnMinimize.FlatAppearance.BorderSize = 0;
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F, FontStyle.Bold);
-            btnMinimize.Location = new Point(754, 0);
+            btnMinimize.Location = new Point(592, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(23, 30);
@@ -80,7 +80,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Bold);
-            btnClose.Location = new Point(777, 0);
+            btnClose.Location = new Point(615, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 30);
@@ -93,7 +93,7 @@
             mnuMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
             mnuMain.Location = new Point(0, 30);
             mnuMain.Name = "mnuMain";
-            mnuMain.Size = new Size(800, 24);
+            mnuMain.Size = new Size(638, 24);
             mnuMain.TabIndex = 1;
             mnuMain.Text = "menuStrip1";
             // 
@@ -112,9 +112,9 @@
             // 
             // statusBar
             // 
-            statusBar.Location = new Point(0, 428);
+            statusBar.Location = new Point(0, 394);
             statusBar.Name = "statusBar";
-            statusBar.Size = new Size(800, 22);
+            statusBar.Size = new Size(638, 22);
             statusBar.TabIndex = 2;
             statusBar.Text = "statusStrip1";
             // 
@@ -124,7 +124,7 @@
             panel1.Dock = DockStyle.Left;
             panel1.Location = new Point(0, 84);
             panel1.Name = "panel1";
-            panel1.Size = new Size(206, 344);
+            panel1.Size = new Size(206, 310);
             panel1.TabIndex = 3;
             // 
             // pnlDetail
@@ -133,7 +133,7 @@
             pnlDetail.Dock = DockStyle.Fill;
             pnlDetail.Location = new Point(206, 84);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(594, 344);
+            pnlDetail.Size = new Size(432, 310);
             pnlDetail.TabIndex = 4;
             // 
             // flowLayoutPanel1
@@ -146,7 +146,7 @@
             flowLayoutPanel1.Location = new Point(0, 0);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(12);
-            flowLayoutPanel1.Size = new Size(594, 344);
+            flowLayoutPanel1.Size = new Size(432, 310);
             flowLayoutPanel1.TabIndex = 0;
             // 
             // itemCardControl1
@@ -174,7 +174,7 @@
             pnlHeaderModule.Dock = DockStyle.Top;
             pnlHeaderModule.Location = new Point(0, 54);
             pnlHeaderModule.Name = "pnlHeaderModule";
-            pnlHeaderModule.Size = new Size(800, 30);
+            pnlHeaderModule.Size = new Size(638, 30);
             pnlHeaderModule.TabIndex = 0;
             // 
             // lblModulePath
@@ -191,12 +191,12 @@
             lblModulePath.Text = "Home";
             lblModulePath.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // FrmERPMain
+            // FrmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(638, 416);
             Controls.Add(pnlDetail);
             Controls.Add(panel1);
             Controls.Add(statusBar);
@@ -205,8 +205,8 @@
             Controls.Add(pnlTitle);
             FormBorderStyle = FormBorderStyle.None;
             MainMenuStrip = mnuMain;
-            Name = "FrmERPMain";
-            Text = "FrmERPMain";
+            Name = "FrmMain";
+            Text = "Menu principal";
             pnlTitle.ResumeLayout(false);
             mnuMain.ResumeLayout(false);
             mnuMain.PerformLayout();

@@ -7,6 +7,22 @@
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="InstallSqlite\SqLiteIniScripts\001_Table_User.sql" />
+    <None Remove="InstallSqlite\SqLiteIniScripts\002_Table_Task.sql" />
+    <None Remove="InstallSqlite\SqLiteIniScripts\003_Table_UserLogin.sql" />
+    <None Remove="InstallSqlite\SqLiteIniScripts\004_Table_UserTasks.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\103_UserLogin_Seed.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\101_User_Seed.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\001_Table_User.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\002_Table_Task.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\003_Table_UserLogin.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\004_Table_UserTasks.sql" />
+  </ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.3" />
 	</ItemGroup>

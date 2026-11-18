@@ -6,18 +6,18 @@ using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
 
-public partial class FrmTelemetryService : Form , ITelemetryView
+public partial class FrmSystemMonitor : Form , ISystemMonitorView
 {
     public event EventHandler? ViewClosed;
     public event EventHandler? CloseButtonClick;
     public event EventHandler<string>? CommandKeyPressed;
 
-    public FrmTelemetryService()
+    public FrmSystemMonitor()
     {
         InitializeComponent();
 
-        txtTelemetry.ReadOnly = true;
-        txtTelemetry.Enabled = true;
+        txtSystenMonitor.ReadOnly = true;
+        txtSystenMonitor.Enabled = true;
 
         this.KeyPreview = true;
         this.btnClose.Click += BtnClose_Click;
@@ -55,14 +55,14 @@ public partial class FrmTelemetryService : Form , ITelemetryView
 
     public void ShowMessage(string message)
     {
-        if (txtTelemetry.InvokeRequired)
+        if (txtSystenMonitor.InvokeRequired)
         {
-            txtTelemetry.Invoke(() => ShowMessage(message));
+            txtSystenMonitor.Invoke(() => ShowMessage(message));
             return;
         }
-        txtTelemetry.AppendText(message + Environment.NewLine);
-        txtTelemetry.SelectionStart = txtTelemetry.TextLength;
-        txtTelemetry.ScrollToCaret();
+        txtSystenMonitor.AppendText(message + Environment.NewLine);
+        txtSystenMonitor.SelectionStart = txtSystenMonitor.TextLength;
+        txtSystenMonitor.ScrollToCaret();
     }
 
     public bool SolicitarConfirmacion(string mensaje, string titulo)
@@ -70,7 +70,7 @@ public partial class FrmTelemetryService : Form , ITelemetryView
         return MessageBox.Show(this, mensaje, titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
-    public void Ocultar() => this.Hide();
+    //public void Ocultar() => this.Hide();
     public void Cerrar() => this.Close();
 
 }

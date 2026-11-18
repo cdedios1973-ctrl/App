@@ -2,7 +2,7 @@
 
 namespace ERP.Views.Presenter.Interfaces;
 
-public interface ITelemetryView
+public interface ISystemMonitorView
 {
     // Eventos Vista -> Presenter
     event EventHandler? CloseButtonClick;
@@ -12,7 +12,7 @@ public interface ITelemetryView
     // Metodos semanticos: Presenter -> Vista
     void ShowMessage(string message);
     bool SolicitarConfirmacion(string mensaje, string titulo);
-    void Ocultar();
+    //void Ocultar();
     void Cerrar();
 
 }

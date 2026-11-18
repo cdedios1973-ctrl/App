@@ -13,14 +13,16 @@ namespace ERP.Application.Tests.Services
     public class LoginServiceTests
     {
         private readonly Mock<IAuthUserReadRepository> _mockAuthRepository;
+        private readonly Mock<IEnvironmentContext> _mockenvironmentContext;
         private readonly Mock<ISessionContext> _mockSessionContext;
         private readonly LoginService _loginService;
 
         public LoginServiceTests()
         {
             _mockAuthRepository = new Mock<IAuthUserReadRepository>();
+            _mockenvironmentContext = new Mock<IEnvironmentContext>();
             _mockSessionContext = new Mock<ISessionContext>();
-            _loginService = new LoginService(_mockAuthRepository.Object, _mockSessionContext.Object);
+            _loginService = new LoginService(_mockAuthRepository.Object, _mockSessionContext.Object, _mockenvironmentContext.Object);
         }
 
         [Fact]
