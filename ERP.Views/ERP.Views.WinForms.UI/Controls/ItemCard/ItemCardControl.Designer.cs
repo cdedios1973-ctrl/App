@@ -39,7 +39,7 @@
             // 
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(0, 70);
+            lblTitle.Location = new Point(0, 53);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(77, 15);
             lblTitle.TabIndex = 1;
@@ -51,7 +51,7 @@
             lblSubtitle.Dock = DockStyle.Bottom;
             lblSubtitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblSubtitle.ForeColor = Color.Gray;
-            lblSubtitle.Location = new Point(0, 95);
+            lblSubtitle.Location = new Point(0, 74);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(77, 15);
             lblSubtitle.TabIndex = 2;
@@ -66,7 +66,7 @@
             picIcon.Location = new Point(0, 0);
             picIcon.Name = "picIcon";
             picIcon.Padding = new Padding(8);
-            picIcon.Size = new Size(77, 70);
+            picIcon.Size = new Size(77, 53);
             picIcon.SizeMode = PictureBoxSizeMode.Zoom;
             picIcon.TabIndex = 0;
             picIcon.TabStop = false;
@@ -80,7 +80,7 @@
             Controls.Add(picIcon);
             Margin = new Padding(8);
             Name = "ItemCardControl";
-            Size = new Size(77, 110);
+            Size = new Size(77, 89);
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
             ResumeLayout(false);
         }

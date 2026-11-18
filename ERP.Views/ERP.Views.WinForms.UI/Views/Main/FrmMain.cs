@@ -21,8 +21,6 @@ public partial class FrmMain : Form
     {
         InitializeComponent();
 
-        this.RefreshHeaderModule("Home", "");
-
         this.pnlTitle.MouseDown += pnlTitle_MouseDown;
         this.pnlTitle.MouseMove += pnlTitle_MouseMove;
         this.pnlTitle.MouseUp += pnlTitle_MouseUp;
@@ -31,6 +29,8 @@ public partial class FrmMain : Form
         this.tsmClose.Click += ApplicationClosePetition;
         this.btnClose.Click += ApplicationClosePetition;
         this.btnMinimize.Click += Btn_MinimizeClick;
+
+        this.RefreshHeaderModule("Inicio", "Dashboard");
     }
 
     private void ApplicationClosePetition(object? sender, EventArgs e)
@@ -87,6 +87,5 @@ public partial class FrmMain : Form
     {
         this._moving = false;
     }
-
 }
 
