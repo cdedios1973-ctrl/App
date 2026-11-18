@@ -10,17 +10,22 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
 {
     public event EventHandler? ViewClosed;
     public event EventHandler? CloseButtonClick;
-    public event EventHandler<string>? CommandKeyPressed;
+    public event EventHandler<string>? CommandKeyPress;
 
     public FrmSystemMonitor()
     {
         InitializeComponent();
 
-        txtSystenMonitor.ReadOnly = true;
-        txtSystenMonitor.Enabled = true;
-
         this.KeyPreview = true;
         this.btnClose.Click += BtnClose_Click;
+
+        this.ApplyStyle();
+    }
+
+    private void ApplyStyle()
+    {
+        txtSystemMonitor.ReadOnly = true;
+        txtSystemMonitor.Enabled = true;
 
         this.StartPosition = FormStartPosition.Manual;
         Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
@@ -28,14 +33,13 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
         int posX = workingArea.Right - this.Width - margin;
         int posY = workingArea.Bottom - this.Height - margin;
         this.Location = new Point(posX, posY);
-
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
-        if (keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter || keyData == Keys.Escape)
+        if (keyData == Keys.F1 || keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter || keyData == Keys.Escape)
         {
-            CommandKeyPressed?.Invoke(this, keyData.ToString());
+            CommandKeyPress?.Invoke(this, keyData.ToString());
             return true;
         }
         return base.ProcessCmdKey(ref msg, keyData);
@@ -55,22 +59,23 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
 
     public void ShowMessage(string message)
     {
-        if (txtSystenMonitor.InvokeRequired)
+        if (txtSystemMonitor.InvokeRequired)
         {
-            txtSystenMonitor.Invoke(() => ShowMessage(message));
+            txtSystemMonitor.Invoke(() => ShowMessage(message));
             return;
         }
-        txtSystenMonitor.AppendText(message + Environment.NewLine);
-        txtSystenMonitor.SelectionStart = txtSystenMonitor.TextLength;
-        txtSystenMonitor.ScrollToCaret();
+        txtSystemMonitor.AppendText(message + Environment.NewLine);
+        txtSystemMonitor.SelectionStart = txtSystemMonitor.TextLength;
+        txtSystemMonitor.ScrollToCaret();
     }
 
-    public bool SolicitarConfirmacion(string mensaje, string titulo)
+    public bool CloseFormConfirmation(string mensaje, string titulo)
     {
         return MessageBox.Show(this, mensaje, titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
-    //public void Ocultar() => this.Hide();
-    public void Cerrar() => this.Close();
-
+    public void CloseFormInstance()
+    {
+        this.Close(); // Cierra la ventana; ERPManager escuchará el cierre para matar el hilo
+    }
 }

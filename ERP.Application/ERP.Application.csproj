@@ -12,17 +12,14 @@
     <Compile Remove="Deprecated\**" />
     <Compile Remove="Entity\**" />
     <Compile Remove="Events\**" />
-    <Compile Remove="Predicates\**" />
     <EmbeddedResource Remove="DDBB\**" />
     <EmbeddedResource Remove="Deprecated\**" />
     <EmbeddedResource Remove="Entity\**" />
     <EmbeddedResource Remove="Events\**" />
-    <EmbeddedResource Remove="Predicates\**" />
     <None Remove="DDBB\**" />
     <None Remove="Deprecated\**" />
     <None Remove="Entity\**" />
     <None Remove="Events\**" />
-    <None Remove="Predicates\**" />
   </ItemGroup>
 
   <ItemGroup>

@@ -9,8 +9,10 @@ using System.Threading.Tasks;
 
 namespace ERP.Views.Presenter.SystemMonitor;
 
-internal sealed class SystemMonitorPresenter
+public sealed class SystemMonitorPresenter
 {
+    public event EventHandler? ReadyForLogin;
+
     private readonly ISystemMonitorView _systemMonitor;
     private readonly IFilePathResolver _filePathResolver;
     private readonly IFileSystemChecker _fileSystemChecker;
@@ -50,12 +52,12 @@ internal sealed class SystemMonitorPresenter
         if (!this._repositoryExists)
         {
             this._statusNotifier.NotifyStatus("Config.  :", " No se encuentra la base de datos. ", "ERROR");
-            this._statusNotifier.NotifyStatus("Opciones :", " [F2] Instalar base de datos    [F3] Salir", "Waiting");
+            this._statusNotifier.NotifyStatus("Opciones :", " [F1] Instalar base de datos    [F3] Salir", "Waiting");
         }
         else 
         {
             this._statusNotifier.NotifyStatus("Starting :", "  Todos los parámetros de inicio correctos. ", "OK");
-            this._statusNotifier.NotifyStatus("Opciones :", "  [F3] Iniciar Sesión           [F3] Salir", "Waiting");
+            this._statusNotifier.NotifyStatus("Opciones :", "  [F2] Iniciar Sesión           [F3] Salir", "Waiting");
         }
     }
 
@@ -63,36 +65,33 @@ internal sealed class SystemMonitorPresenter
     {
         if (!this._repositoryExists)
         {
-            string msg = "";
             try
             {
                 this._repositoryExists = await Task.Run(() => this._databaseService.DatabaseCreate());
+                if (this._repositoryExists)
+                {
+                    this._statusNotifier.NotifyStatus("SQLite  : ", "Base de datos instalada correctamente.", "OK");
+                    this._statusNotifier.NotifyStatus("Opciones :", "  [F2] Iniciar Sesión           [F3] Salir", "Waiting");
+                }
             }
-            catch (BusinessRuleException exception)
+            catch (Exception ex) // Captura BusinessRuleException y Exception
             {
-                msg = exception.Message;
+                this._statusNotifier.NotifyStatus("SQLite  : ", ex.Message, "ERROR");
+                this._statusNotifier.NotifyStatus("Opciones :", " [F1] Instalar base de datos    [F3] Salir", "Waiting");
             }
-            catch (Exception ex)
-            {
-                msg= ex.Message;
-            }
-            this._statusNotifier.NotifyStatus("SQLite  : ", msg, "ERROR");
-            this._statusNotifier.NotifyStatus("Opciones :", " [F2] Instalar base de datos    [F3] Salir", "Waiting");
         }
     }
 
-    // TODO : Revisar...
     private void OnCommandKeyPress(object? sender, string keyData)
     {
-        if (keyData == "F2" && !this._repositoryExists)
+        if (keyData == "F1")
         {
             this.InitializeDemoDatabase();
             return;
         }
         if ((keyData == "F2" || keyData == "Enter") && this._repositoryExists)
         {
-            //_telemetry.Ocultar();
-            //_readyTcs.TrySetResult(true); // Desbloquea el Main
+            ReadyForLogin?.Invoke(this, EventArgs.Empty); // No cierra el monitor, solo avisa
         }
         if (keyData == "F3" || keyData == "Escape")
         {

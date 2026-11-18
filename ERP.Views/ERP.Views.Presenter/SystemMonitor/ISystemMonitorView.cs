@@ -13,8 +13,6 @@ public interface ISystemMonitorView
     // Metodos semanticos: Presenter -> Vista
     void ShowMessage(string message);
 
-    void CommandKeyPressed(string keyPressed);
-
     bool CloseFormConfirmation(string message, string title);
 
     void CloseFormInstance();

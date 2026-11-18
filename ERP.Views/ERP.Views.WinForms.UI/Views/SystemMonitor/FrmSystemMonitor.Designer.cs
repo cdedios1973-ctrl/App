@@ -31,7 +31,7 @@
             pnlTitle = new Panel();
             lblTitle = new Label();
             btnClose = new Button();
-            txtSystenMonitor = new TextBox();
+            txtSystemMonitor = new TextBox();
             pnlMainContainer = new Panel();
             pnlTextBoxContainer = new Panel();
             pnlTitle.SuspendLayout();
@@ -76,22 +76,22 @@
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
             // 
-            // txtSystenMonitor
+            // txtSystemMonitor
             // 
-            txtSystenMonitor.BackColor = Color.FromArgb(0, 0, 170);
-            txtSystenMonitor.BorderStyle = BorderStyle.None;
-            txtSystenMonitor.Dock = DockStyle.Fill;
-            txtSystenMonitor.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSystenMonitor.ForeColor = Color.FromArgb(170, 170, 170);
-            txtSystenMonitor.Location = new Point(8, 8);
-            txtSystenMonitor.Multiline = true;
-            txtSystenMonitor.Name = "txtSystenMonitor";
-            txtSystenMonitor.ReadOnly = true;
-            txtSystenMonitor.ScrollBars = ScrollBars.Vertical;
-            txtSystenMonitor.Size = new Size(520, 133);
-            txtSystenMonitor.TabIndex = 4;
-            txtSystenMonitor.TabStop = false;
-            txtSystenMonitor.WordWrap = false;
+            txtSystemMonitor.BackColor = Color.FromArgb(0, 0, 170);
+            txtSystemMonitor.BorderStyle = BorderStyle.None;
+            txtSystemMonitor.Dock = DockStyle.Fill;
+            txtSystemMonitor.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSystemMonitor.ForeColor = Color.FromArgb(170, 170, 170);
+            txtSystemMonitor.Location = new Point(8, 8);
+            txtSystemMonitor.Multiline = true;
+            txtSystemMonitor.Name = "txtSystemMonitor";
+            txtSystemMonitor.ReadOnly = true;
+            txtSystemMonitor.ScrollBars = ScrollBars.Vertical;
+            txtSystemMonitor.Size = new Size(520, 133);
+            txtSystemMonitor.TabIndex = 4;
+            txtSystemMonitor.TabStop = false;
+            txtSystemMonitor.WordWrap = false;
             // 
             // pnlMainContainer
             // 
@@ -108,7 +108,7 @@
             // pnlTextBoxContainer
             // 
             pnlTextBoxContainer.BackColor = Color.FromArgb(0, 0, 170);
-            pnlTextBoxContainer.Controls.Add(txtSystenMonitor);
+            pnlTextBoxContainer.Controls.Add(txtSystemMonitor);
             pnlTextBoxContainer.Dock = DockStyle.Fill;
             pnlTextBoxContainer.Location = new Point(0, 26);
             pnlTextBoxContainer.Name = "pnlTextBoxContainer";
@@ -140,7 +140,7 @@
 
         private Panel pnlTitle;
         private Button btnClose;
-        private TextBox txtSystenMonitor;
+        private TextBox txtSystemMonitor;
         private Panel pnlMainContainer;
         private Label lblTitle;
         private Panel pnlTextBoxContainer;

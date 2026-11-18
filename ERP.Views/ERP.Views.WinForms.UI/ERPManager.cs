@@ -23,14 +23,18 @@ namespace ERP.Views.WinForms.UI
             var frmMonitor = this._serviceProvider.GetRequiredService<FrmSystemMonitor>();
             var monitorPresenter = this._serviceProvider.GetRequiredService<SystemMonitorPresenter>();
 
-            // TODO : cambiar este evento por el del presenter para que le de el OK.
+            // Caso 1: Todo OK -> Abre el Login manteniendo el Monitor visible
+            monitorPresenter.ReadyForLogin += (s, args) =>
+            {
+                this.ShowLogin();
+            };
+
+            // Caso 2: El usuario cerró el Monitor (F3, Escape o botón X) -> Cierra toda la app
             frmMonitor.FormClosed += (s, args) =>
             {
-                if (frmMonitor.VerifyInstallation)
-                    this.ShowLogin();
-                else
-                    ExitThread();
+                ExitThread();
             };
+
             frmMonitor.Show();
         }
 
@@ -39,10 +43,10 @@ namespace ERP.Views.WinForms.UI
             var login = new FrmLoginService();
             login.FormClosed += (s, args) =>
             {
-                if (login.LoginSuccess)
+                //if (login.LoginSuccess)
                     this.ShowMain();
-                else
-                    ExitThread();
+                //else
+                //    ExitThread();
             };
             login.Show();
         }

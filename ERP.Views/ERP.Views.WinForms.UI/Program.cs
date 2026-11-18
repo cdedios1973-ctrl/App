@@ -46,9 +46,8 @@ internal static class Program
             // Construir el proveedor
             var serviceProvider = services.BuildServiceProvider();
 
-            // Main vuelve a ser síncrono normal: static void Main()
+            // Main vuelve a ser síncrono
             //var context = new ApplicationContext();
-
             //_ = StartMonitorAsync(serviceProvider, context);
 
             // Arranca el motor de Windows Forms
@@ -61,60 +60,4 @@ internal static class Program
                 "Error de sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
-
-    private static string GetDatabasePath(IServiceProvider serviceProvider)
-    {
-        var filePath = serviceProvider.GetRequiredService<IFilePathResolver>();
-        var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
-        var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-        return filePath.ResolveFilePath(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
-    }
-
-    /*
-    private static async Task StartMonitorAsync(IServiceProvider serviceProvider, ApplicationContext context)
-    {
-        try
-        {
-            var filePath = serviceProvider.GetRequiredService<IFilePathResolver>();
-            var fileChecker = serviceProvider.GetRequiredService<IFileSystemChecker>();
-            var dbConfig = serviceProvider.GetRequiredService<IDatabaseConfig>();
-            string file = filePath.ResolveFilePath(dbConfig.LocalDatabasePath, dbConfig.DatabaseName);
-            
-            // Mover este a la ventana
-            bool exist = fileChecker.FileExists(file);
-
-            var frmTelemetry = serviceProvider.GetRequiredService<FrmSystemMonitor>();
-            var telemetryPresenter = serviceProvider.GetRequiredService<SystemMonitorPresenter>();
-            //telemetryPresenter.Initialize(exist);
-            frmTelemetry.Show();
-
-            //if (!exist)
-            //{
-                bool appReady = await telemetryPresenter.ApplicationIsReady();
-                if (!appReady)
-                {
-                    System.Windows.Forms.Application.Exit();
-                    return;
-                }
-            //}
-
-            var frmLogin = serviceProvider.GetRequiredService<FrmLoginService>();
-            var loginPresenter = serviceProvider.GetRequiredService<LoginPresenter>();
-
-            if (frmLogin.ShowDialog() == DialogResult.OK)
-            {
-                var frmMain = serviceProvider.GetRequiredService<FrmMain>();
-                context.MainForm = frmMain;
-                frmMain.Show();
-            }
-            else
-                System.Windows.Forms.Application.Exit();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error crítico al iniciar:\n{ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            Environment.Exit(1);
-        }
-    }
-    */
 }
