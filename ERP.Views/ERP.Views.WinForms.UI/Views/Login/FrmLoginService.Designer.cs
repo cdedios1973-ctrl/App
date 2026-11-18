@@ -33,7 +33,7 @@
             txtUser = new TextBox();
             lblPassword = new Label();
             lblUser = new Label();
-            btnAccept = new Button();
+            btnLogin = new Button();
             pnlTitle = new Panel();
             lblTitle = new Label();
             btnClose = new Button();
@@ -99,20 +99,20 @@
             lblUser.TabIndex = 0;
             lblUser.Text = "Usuario:";
             // 
-            // btnAccept
+            // btnLogin
             // 
-            btnAccept.BackColor = Color.FromArgb(15, 76, 129);
-            btnAccept.FlatAppearance.BorderSize = 0;
-            btnAccept.FlatStyle = FlatStyle.Flat;
-            btnAccept.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAccept.ForeColor = Color.White;
-            btnAccept.Location = new Point(263, 256);
-            btnAccept.Margin = new Padding(4, 3, 4, 3);
-            btnAccept.Name = "btnAccept";
-            btnAccept.Size = new Size(126, 35);
-            btnAccept.TabIndex = 0;
-            btnAccept.Text = "&Login";
-            btnAccept.UseVisualStyleBackColor = false;
+            btnLogin.BackColor = Color.FromArgb(15, 76, 129);
+            btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatStyle = FlatStyle.Flat;
+            btnLogin.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnLogin.ForeColor = Color.White;
+            btnLogin.Location = new Point(263, 256);
+            btnLogin.Margin = new Padding(4, 3, 4, 3);
+            btnLogin.Name = "btnLogin";
+            btnLogin.Size = new Size(126, 35);
+            btnLogin.TabIndex = 0;
+            btnLogin.Text = "&Login";
+            btnLogin.UseVisualStyleBackColor = false;
             // 
             // pnlTitle
             // 
@@ -223,7 +223,7 @@
             pnlBody.Controls.Add(txtPass);
             pnlBody.Controls.Add(lblPassword);
             pnlBody.Controls.Add(btnCancel);
-            pnlBody.Controls.Add(btnAccept);
+            pnlBody.Controls.Add(btnLogin);
             pnlBody.Location = new Point(267, 92);
             pnlBody.Name = "pnlBody";
             pnlBody.Size = new Size(492, 337);
@@ -243,7 +243,7 @@
             // 
             // FrmLoginService
             // 
-            AcceptButton = btnAccept;
+            AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
@@ -272,7 +272,7 @@
         #endregion
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.Label lblUser;
-        private System.Windows.Forms.Button btnAccept;
+        private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.TextBox txtPass;
         private System.Windows.Forms.TextBox txtUser;
         private System.Windows.Forms.Panel pnlTitle;

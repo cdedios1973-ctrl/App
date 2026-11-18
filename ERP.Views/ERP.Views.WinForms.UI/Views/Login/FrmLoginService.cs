@@ -7,10 +7,11 @@ using ERP.Views.Presenter.Interfaces;
 
 namespace ERP.Views.WinForms.UI;
 
-public partial class FrmLoginService : Form, ILoginView
+public partial class FrmLoginService : Form, ILoginServiceView
 {
-    public event EventHandler? LoginClick;
-    public event EventHandler? CloseClick;
+    public event EventHandler? LoginButtonClick;
+    public event EventHandler? CloseButtonClick;
+    public event EventHandler? ViewClosed;
 
     public string User => txtUser.Text;
     public string Pass => txtPass.Text;
@@ -21,8 +22,10 @@ public partial class FrmLoginService : Form, ILoginView
     public FrmLoginService()
     {
         InitializeComponent();
-        btnClose.Click += (s, e) => CloseClick?.Invoke(this, EventArgs.Empty);
-        btnAccept.Click += (s, e) => LoginClick?.Invoke(this, EventArgs.Empty);
+
+        this.btnClose.Click += BtnClose_Click;
+        this.btnLogin.Click += (s, e) => LoginButtonClick?.Invoke(this, EventArgs.Empty);
+        this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
 
         this.pnlTitle.MouseDown += pnlTitle_MouseDown;
         this.pnlTitle.MouseMove += pnlTitle_MouseMove;
@@ -42,8 +45,8 @@ public partial class FrmLoginService : Form, ILoginView
     {
         if (this._moving)
         {
-            Point posicionPantalla = PointToScreen(e.Location);
-            this.Location = new Point(posicionPantalla.X - this._initialPos.X, posicionPantalla.Y - this._initialPos.Y);
+            Point windowsPos = PointToScreen(e.Location);
+            this.Location = new Point(windowsPos.X - this._initialPos.X, windowsPos.Y - this._initialPos.Y);
         }
     }
     private void pnlTitle_MouseUp(object? sender, MouseEventArgs e)
@@ -51,14 +54,9 @@ public partial class FrmLoginService : Form, ILoginView
         this._moving = false;
     }
 
-    private void FrmLoginService_FormClosing(object sender, FormClosingEventArgs e)
+    private void BtnClose_Click(object? sender, EventArgs e)
     {
-        if (this.DialogResult == DialogResult.OK || e.Cancel) return;
-        DialogResult resultado = MessageBox.Show("¿Estás seguro de que deseas salir de la aplicación?",
-            "Confirmar cierre", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-        if (resultado == DialogResult.No)
-            e.Cancel = true;
+        CloseButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
     public void DisplayErrors(List<string> errores)
@@ -66,27 +64,19 @@ public partial class FrmLoginService : Form, ILoginView
         MessageBox.Show(string.Join("\n", errores), "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
-    public void CloseWindow()
-    {
-        this.DialogResult = DialogResult.OK;
-        this.Close();
-    }
-
     public void Login()
     {
-        LoginClick?.Invoke(this, EventArgs.Empty);
+        LoginButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
-    protected override void OnPaint(PaintEventArgs e)
+    public bool CloseFormConfirmation(string mensaje, string titulo)
     {
-        base.OnPaint(e);
-
-        // Dibuja un borde gris suave de 1 píxel alrededor de todo el formulario
-        using (Pen borderPen = new Pen(Color.FromArgb(200, 200, 200), 1))
-        {
-            e.Graphics.DrawRectangle(borderPen, 0, 0, this.Width - 1, this.Height - 1);
-        }
+        return MessageBox.Show(this, mensaje, titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
+    public void CloseForm()
+    {
+        this.Close();
+    }
 
 }

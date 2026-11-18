@@ -2,8 +2,6 @@
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
-using ERP.Domain.Entity.AppConfig; // <-
-using ERP.Domain.Interfaces.Files;
 using ERP.Infrastructure.Common.Start;
 using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Login;
@@ -30,29 +28,24 @@ internal static class Program
             new ApplicationStart(services).Initialize();
 
             // Formulario : Login
-            services.AddTransient<LoginPresenter>();
-            services.AddSingleton<FrmLoginService>();
-            services.AddSingleton<ILoginView>(provider => provider.GetRequiredService<FrmLoginService>());
+            services.AddScoped<FrmLoginService>();
+            services.AddScoped<ILoginServiceView>(provider => provider.GetRequiredService<FrmLoginService>());
+            services.AddTransient<LoginServicePresenter>();
 
             // Formulario : Monitor del sistema
-            services.AddSingleton<FrmSystemMonitor>();
-            services.AddSingleton<SystemMonitorPresenter>();
-            services.AddSingleton<ISystemMonitorView>(provider => provider.GetRequiredService<FrmSystemMonitor>());
+            services.AddScoped<FrmSystemMonitor>();
+            services.AddScoped<ISystemMonitorView>(provider => provider.GetRequiredService<FrmSystemMonitor>());
+            services.AddTransient<SystemMonitorPresenter>();
 
             // TODO : falta el presenter / interfaz
-            // Formulario : Formulario principal de la aplicacion
-            services.AddSingleton<FrmMain>();
+            // Formulario : Principal
+            services.AddTransient<FrmMain>();
 
             // Construir el proveedor
             var serviceProvider = services.BuildServiceProvider();
 
-            // Main vuelve a ser síncrono
-            //var context = new ApplicationContext();
-            //_ = StartMonitorAsync(serviceProvider, context);
-
             // Arranca el motor de Windows Forms
             System.Windows.Forms.Application.Run(new ERPManager(serviceProvider));
-            //System.Windows.Forms.Application.Run(context);
         }
         catch (Exception ex)
         {

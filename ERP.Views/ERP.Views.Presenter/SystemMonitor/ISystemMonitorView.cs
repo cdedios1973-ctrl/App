@@ -7,14 +7,13 @@ public interface ISystemMonitorView
     // Eventos Vista -> Presenter
     event EventHandler? CloseButtonClick;
     event EventHandler<string>? CommandKeyPress;
-    //event EventHandler? ViewClosed;
-    //public event EventHandler<string> VerifyInstallation;
+    event EventHandler? ViewClosed;
 
     // Metodos semanticos: Presenter -> Vista
     void ShowMessage(string message);
 
     bool CloseFormConfirmation(string message, string title);
 
-    void CloseFormInstance();
+    void CloseForm();
 
 }

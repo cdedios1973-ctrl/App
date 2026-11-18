@@ -49,7 +49,7 @@
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Margin = new Padding(4, 3, 4, 3);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(536, 26);
+            pnlTitle.Size = new Size(659, 26);
             pnlTitle.TabIndex = 3;
             // 
             // lblTitle
@@ -68,7 +68,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 9F, FontStyle.Bold, GraphicsUnit.Point, 2);
-            btnClose.Location = new Point(510, 3);
+            btnClose.Location = new Point(633, 3);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 23);
@@ -81,14 +81,14 @@
             txtSystemMonitor.BackColor = Color.FromArgb(0, 0, 170);
             txtSystemMonitor.BorderStyle = BorderStyle.None;
             txtSystemMonitor.Dock = DockStyle.Fill;
-            txtSystemMonitor.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSystemMonitor.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSystemMonitor.ForeColor = Color.FromArgb(170, 170, 170);
             txtSystemMonitor.Location = new Point(8, 8);
             txtSystemMonitor.Multiline = true;
             txtSystemMonitor.Name = "txtSystemMonitor";
             txtSystemMonitor.ReadOnly = true;
             txtSystemMonitor.ScrollBars = ScrollBars.Vertical;
-            txtSystemMonitor.Size = new Size(520, 133);
+            txtSystemMonitor.Size = new Size(643, 291);
             txtSystemMonitor.TabIndex = 4;
             txtSystemMonitor.TabStop = false;
             txtSystemMonitor.WordWrap = false;
@@ -102,7 +102,7 @@
             pnlMainContainer.Dock = DockStyle.Fill;
             pnlMainContainer.Location = new Point(0, 0);
             pnlMainContainer.Name = "pnlMainContainer";
-            pnlMainContainer.Size = new Size(538, 177);
+            pnlMainContainer.Size = new Size(661, 335);
             pnlMainContainer.TabIndex = 5;
             // 
             // pnlTextBoxContainer
@@ -113,7 +113,7 @@
             pnlTextBoxContainer.Location = new Point(0, 26);
             pnlTextBoxContainer.Name = "pnlTextBoxContainer";
             pnlTextBoxContainer.Padding = new Padding(8);
-            pnlTextBoxContainer.Size = new Size(536, 149);
+            pnlTextBoxContainer.Size = new Size(659, 307);
             pnlTextBoxContainer.TabIndex = 6;
             // 
             // FrmSystemMonitor
@@ -121,13 +121,13 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
-            ClientSize = new Size(538, 177);
+            ClientSize = new Size(661, 335);
             ControlBox = false;
             Controls.Add(pnlMainContainer);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FrmSystemMonitor";
-            StartPosition = FormStartPosition.Manual;
-            Text = "FrmTelemetryService";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Monitor del Sistema";
             pnlTitle.ResumeLayout(false);
             pnlTitle.PerformLayout();
             pnlMainContainer.ResumeLayout(false);

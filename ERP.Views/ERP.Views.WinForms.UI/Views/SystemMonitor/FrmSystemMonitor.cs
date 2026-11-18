@@ -6,7 +6,7 @@ using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Telemetry;
 
-public partial class FrmSystemMonitor : Form , ISystemMonitorView
+public partial class FrmSystemMonitor : Form, ISystemMonitorView
 {
     public event EventHandler? ViewClosed;
     public event EventHandler? CloseButtonClick;
@@ -18,14 +18,14 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
 
         this.KeyPreview = true;
         this.btnClose.Click += BtnClose_Click;
-
-        this.ApplyStyle();
+        this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
+        txtSystemMonitor.ReadOnly = true;
+        txtSystemMonitor.Enabled = true;
     }
 
     private void ApplyStyle()
     {
-        txtSystemMonitor.ReadOnly = true;
-        txtSystemMonitor.Enabled = true;
+
 
         this.StartPosition = FormStartPosition.Manual;
         Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
@@ -50,13 +50,6 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
         CloseButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
-    protected override void OnFormClosed(FormClosedEventArgs e)
-    {
-        this.btnClose.Click -= BtnClose_Click;
-        ViewClosed?.Invoke(this, EventArgs.Empty);
-        base.OnFormClosed(e);
-    }
-
     public void ShowMessage(string message)
     {
         if (txtSystemMonitor.InvokeRequired)
@@ -74,8 +67,9 @@ public partial class FrmSystemMonitor : Form , ISystemMonitorView
         return MessageBox.Show(this, mensaje, titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
-    public void CloseFormInstance()
-    {
-        this.Close(); // Cierra la ventana; ERPManager escuchará el cierre para matar el hilo
+    public void CloseForm()
+    { 
+        this.Close();
     }
+
 }

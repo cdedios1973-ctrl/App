@@ -1,17 +1,17 @@
-﻿using ERP.Application.Services;
+﻿using System;
+using System.Threading.Tasks;
+
 using ERP.Application.Services.Database;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;
 using ERP.Domain.Interfaces.Files;
 using ERP.Views.Presenter.Interfaces;
-using System;
-using System.Threading.Tasks;
 
 namespace ERP.Views.Presenter.SystemMonitor;
 
 public sealed class SystemMonitorPresenter
 {
-    public event EventHandler? ReadyForLogin;
+    public event EventHandler? SystemCheckCompleted;
 
     private readonly ISystemMonitorView _systemMonitor;
     private readonly IFilePathResolver _filePathResolver;
@@ -33,9 +33,9 @@ public sealed class SystemMonitorPresenter
         this._databaseService = databaseService;
         this._statusNotifier = statusNotifier;
 
-        //this._systemMonitor.ViewClosed += OnViewClosed;
         this._systemMonitor.CloseButtonClick += OnCloseButtonClick;
         this._systemMonitor.CommandKeyPress += OnCommandKeyPress;
+        this._systemMonitor.ViewClosed += OnViewClosed;
         this._statusNotifier.StatusNotified += OnStatusNotified;
 
         this.Initialize();
@@ -51,12 +51,12 @@ public sealed class SystemMonitorPresenter
 
         if (!this._repositoryExists)
         {
-            this._statusNotifier.NotifyStatus("Config.  :", " No se encuentra la base de datos. ", "ERROR");
+            this._statusNotifier.NotifyStatus("Config.  :", " No se encuentra la base de datos... ", "ERROR");
             this._statusNotifier.NotifyStatus("Opciones :", " [F1] Instalar base de datos    [F3] Salir", "Waiting");
         }
         else 
         {
-            this._statusNotifier.NotifyStatus("Starting :", "  Todos los parámetros de inicio correctos. ", "OK");
+            this._statusNotifier.NotifyStatus("Starting :", " Comprobación de parámetros de inicio...", "OK");
             this._statusNotifier.NotifyStatus("Opciones :", "  [F2] Iniciar Sesión           [F3] Salir", "Waiting");
         }
     }
@@ -70,13 +70,13 @@ public sealed class SystemMonitorPresenter
                 this._repositoryExists = await Task.Run(() => this._databaseService.DatabaseCreate());
                 if (this._repositoryExists)
                 {
-                    this._statusNotifier.NotifyStatus("SQLite  : ", "Base de datos instalada correctamente.", "OK");
+                    this._statusNotifier.NotifyStatus("SQLite   :", " Base de datos instalada correctamente.", "OK");
                     this._statusNotifier.NotifyStatus("Opciones :", "  [F2] Iniciar Sesión           [F3] Salir", "Waiting");
                 }
             }
-            catch (Exception ex) // Captura BusinessRuleException y Exception
+            catch (Exception ex) // Exceptiones: BusinessRuleException y Exception
             {
-                this._statusNotifier.NotifyStatus("SQLite  : ", ex.Message, "ERROR");
+                this._statusNotifier.NotifyStatus("SQLite   : ", ex.Message, "ERROR");
                 this._statusNotifier.NotifyStatus("Opciones :", " [F1] Instalar base de datos    [F3] Salir", "Waiting");
             }
         }
@@ -91,26 +91,18 @@ public sealed class SystemMonitorPresenter
         }
         if ((keyData == "F2" || keyData == "Enter") && this._repositoryExists)
         {
-            ReadyForLogin?.Invoke(this, EventArgs.Empty); // No cierra el monitor, solo avisa
+            SystemCheckCompleted?.Invoke(this, EventArgs.Empty);
         }
         if (keyData == "F3" || keyData == "Escape")
         {
-            this.CloseFormValidator();
+            this._systemMonitor.CloseForm();
             return;
         }
     }
     private void OnCloseButtonClick(object? sender, EventArgs e)
     {
-        this.CloseFormValidator();
-    }
-
-    private void CloseFormValidator()
-    {
         if (this._systemMonitor.CloseFormConfirmation("¿Seguro que desea finalizar la aplicación?", "Finalizar"))
-        {
-            this._systemMonitor.CloseFormInstance();
-            //this._systemMonitor.TrySetResult(false);
-        }
+            this._systemMonitor.CloseForm();
     }
 
     private void OnStatusNotified(object? sender, StatusNotifiedEventArgs args)
@@ -126,9 +118,9 @@ public sealed class SystemMonitorPresenter
 
     private void OnViewClosed(object? sender, EventArgs e)
     {
-        this._statusNotifier.StatusNotified -= OnStatusNotified;
-        this._systemMonitor.CommandKeyPress -= OnCommandKeyPress;
         this._systemMonitor.CloseButtonClick -= OnCloseButtonClick;
-        //this._systemMonitory.ViewClosed -= OnViewClosed;
+        this._systemMonitor.CommandKeyPress -= OnCommandKeyPress;
+        this._systemMonitor.ViewClosed -= OnViewClosed;
+        this._statusNotifier.StatusNotified -= OnStatusNotified;
     }
 }

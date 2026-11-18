@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ERP.Application.Interfaces.LoginService;
+using ERP.Domain.Interfaces.Security;
 using ERP.Domain.Queries;
 using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Login;
@@ -12,15 +13,17 @@ namespace ERP.Application.Tests.Presenter
 {
     public class LoginPresenterTests
     {
-        private readonly Mock<ILoginView> _mockView;
+        private readonly Mock<IEnvironmentContext> _mockEnviroment;
+        private readonly Mock<ILoginServiceView> _mockView;
         private readonly Mock<ILoginService> _mockLoginService;
-        private readonly LoginPresenter _presenter;
+        private readonly LoginServicePresenter _presenter;
 
         public LoginPresenterTests()
         {
-            this._mockView = new Mock<ILoginView>();
+            this._mockEnviroment = new Mock<IEnvironmentContext>();
+            this._mockView = new Mock<ILoginServiceView>();
             this._mockLoginService = new Mock<ILoginService>();
-            this._presenter = new LoginPresenter(_mockView.Object, _mockLoginService.Object);
+            this._presenter = new LoginServicePresenter(_mockEnviroment.Object, _mockView.Object, _mockLoginService.Object);
         }
 
         [Fact]
@@ -31,7 +34,7 @@ namespace ERP.Application.Tests.Presenter
             this._mockView.Setup(v => v.Pass).Returns("secreto123");
 
             // Act (Simulamos el clic en Entrar)
-            this._mockView.Raise(v => v.LoginClick += null, EventArgs.Empty);
+            this._mockView.Raise(v => v.LoginButtonClick += null, EventArgs.Empty);
 
             // Assert (Comprobamos que el servicio recibió exactamente esos datos)
             this._mockLoginService.Verify(
@@ -54,7 +57,7 @@ namespace ERP.Application.Tests.Presenter
                 .Throws(new Exception("Fallo de conexión"));
 
             // Act
-            this._mockView.Raise(v => v.LoginClick += null, EventArgs.Empty);
+            this._mockView.Raise(v => v.LoginButtonClick += null, EventArgs.Empty);
 
             // Assert
             this._mockView.Verify(
