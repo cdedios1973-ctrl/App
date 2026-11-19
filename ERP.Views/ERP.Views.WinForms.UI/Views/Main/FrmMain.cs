@@ -87,5 +87,10 @@ public partial class FrmMain : Form
     {
         this._moving = false;
     }
+
+    private void FrmMain_MdiChildActivate(object sender, EventArgs e)
+    {
+        this.flpDashBoard.Visible = (this.MdiChildren.Length == 0 || this.MdiChildren.All(f => f.WindowState == FormWindowState.Minimized));
+    }
 }
 
