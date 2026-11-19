@@ -15,6 +15,8 @@ namespace ERP.Views.WinForms.UI.CardsControls
         public ItemCardControl()
         {
             InitializeComponent();
+
+            this.DoubleBuffered = true;
         }
     }
 }

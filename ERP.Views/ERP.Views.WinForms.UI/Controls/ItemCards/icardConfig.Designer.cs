@@ -1,0 +1,95 @@
+﻿namespace ERP.Views.WinForms.UI.Controls.ItemCards
+{
+    partial class icardConfig
+    {
+        /// <summary> 
+        /// Variable del diseñador necesaria.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary> 
+        /// Limpiar los recursos que se estén usando.
+        /// </summary>
+        /// <param name="disposing">true si los recursos administrados se deben desechar; false en caso contrario.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Código generado por el Diseñador de componentes
+
+        /// <summary> 
+        /// Método necesario para admitir el Diseñador. No se puede modificar
+        /// el contenido de este método con el editor de código.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(icardConfig));
+            lblSubtitle = new Label();
+            lblTitle = new Label();
+            picIcon = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)picIcon).BeginInit();
+            SuspendLayout();
+            // 
+            // lblSubtitle
+            // 
+            lblSubtitle.BackColor = Color.FromArgb(224, 224, 224);
+            lblSubtitle.Dock = DockStyle.Bottom;
+            lblSubtitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblSubtitle.ForeColor = Color.Gray;
+            lblSubtitle.Location = new Point(0, 97);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(104, 25);
+            lblSubtitle.TabIndex = 5;
+            lblSubtitle.Text = "Configuración";
+            lblSubtitle.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblTitle
+            // 
+            lblTitle.Dock = DockStyle.Top;
+            lblTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTitle.Location = new Point(0, 68);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Padding = new Padding(0, 2, 0, 0);
+            lblTitle.Size = new Size(104, 25);
+            lblTitle.TabIndex = 4;
+            lblTitle.Text = "ERP";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // picIcon
+            // 
+            picIcon.BackColor = Color.White;
+            picIcon.Dock = DockStyle.Top;
+            picIcon.Image = (Image)resources.GetObject("picIcon.Image");
+            picIcon.Location = new Point(0, 0);
+            picIcon.Name = "picIcon";
+            picIcon.Padding = new Padding(8);
+            picIcon.Size = new Size(104, 68);
+            picIcon.SizeMode = PictureBoxSizeMode.Zoom;
+            picIcon.TabIndex = 3;
+            picIcon.TabStop = false;
+            // 
+            // ItemCardDashboard
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(lblSubtitle);
+            Controls.Add(lblTitle);
+            Controls.Add(picIcon);
+            Name = "ItemCardDashboard";
+            Size = new Size(104, 122);
+            ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Label lblSubtitle;
+        private Label lblTitle;
+        private PictureBox picIcon;
+    }
+}

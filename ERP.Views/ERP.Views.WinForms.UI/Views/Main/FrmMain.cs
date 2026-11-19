@@ -66,6 +66,8 @@ public partial class FrmMain : Form
             lblModulePath.Text = $"ERP  ➔  {module}  ➔  {subWindow}";
     }
 
+    #region Form Move
+
     private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Left)
@@ -88,9 +90,12 @@ public partial class FrmMain : Form
         this._moving = false;
     }
 
+    #endregion
+
     private void FrmMain_MdiChildActivate(object sender, EventArgs e)
     {
-        this.flpDashBoard.Visible = (this.MdiChildren.Length == 0 || this.MdiChildren.All(f => f.WindowState == FormWindowState.Minimized));
+        this.pnlDashboard.Visible = (this.MdiChildren.Length == 0 || this.MdiChildren.All(f => f.WindowState == FormWindowState.Minimized));
     }
+
 }
 

@@ -9,6 +9,16 @@
 		<Nullable>enable</Nullable>
 		<UseWindowsForms>true</UseWindowsForms>
 		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Empaqueta todo en un solo .exe -->
+		<PublishSingleFile>true</PublishSingleFile>
+		<!-- Incluye el runtime de .NET para no instalar nada -->
+		<SelfContained>true</SelfContained>
+		<!-- Plataforma de destino (Windows 64 bits) -->
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<!-- Precompila el código para un arranque ultrarrápido -->
+		<PublishReadyToRun>true</PublishReadyToRun>
+		<!-- Mete la librería nativa e_sqlite3.dll dentro del .exe -->
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	</PropertyGroup>
 
 	<ItemGroup>

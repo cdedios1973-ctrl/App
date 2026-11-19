@@ -25,6 +25,7 @@ namespace ERP.Views.WinForms.UI.Controls.Breads
             btnRoles.Click += (s, e) => RolesClick?.Invoke(this, e);
             btnCompany.Click += (s, e) => CompanyClick?.Invoke(this, e);
 
+            this.DoubleBuffered = true;
         }
     }
 }
