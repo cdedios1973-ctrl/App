@@ -73,14 +73,15 @@
             picIcon.TabIndex = 3;
             picIcon.TabStop = false;
             // 
-            // ItemCardDashboard
+            // icardConfig
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(lblSubtitle);
             Controls.Add(lblTitle);
             Controls.Add(picIcon);
-            Name = "ItemCardDashboard";
+            Margin = new Padding(0, 0, 20, 15);
+            Name = "icardConfig";
             Size = new Size(104, 122);
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
             ResumeLayout(false);

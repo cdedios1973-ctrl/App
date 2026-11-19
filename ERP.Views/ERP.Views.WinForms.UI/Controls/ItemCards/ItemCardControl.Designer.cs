@@ -78,7 +78,7 @@
             Controls.Add(lblSubtitle);
             Controls.Add(lblTitle);
             Controls.Add(picIcon);
-            Margin = new Padding(8);
+            Margin = new Padding(0, 0, 20, 15);
             Name = "ItemCardControl";
             Size = new Size(77, 89);
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();

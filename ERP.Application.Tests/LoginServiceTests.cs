@@ -99,6 +99,9 @@ namespace ERP.Application.Tests.Services
             var query = new UserLoginQueryDto("carlos", plainPassword);
             var storedUser = new AuthUserDto(42, "carlos", hashedPassword, "PC-MALAGA");
 
+            // ✨ CORRECCIÓN: Simulamos que la máquina actual desde la que se ejecuta es PC-MALAGA
+            _mockenvironmentContext.Setup(e => e.GetMachineIdentity()).Returns("PC-MALAGA");
+
             _mockAuthRepository.Setup(r => r.Find(query)).Returns(storedUser);
 
             // Act
@@ -107,5 +110,6 @@ namespace ERP.Application.Tests.Services
             // Assert
             _mockSessionContext.Verify(s => s.SetUser(42, "carlos", "PC-MALAGA"), Times.Once);
         }
+
     }
 }
