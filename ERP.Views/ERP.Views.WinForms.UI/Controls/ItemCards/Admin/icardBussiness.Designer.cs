@@ -46,7 +46,7 @@
             label1.Name = "label1";
             label1.Size = new Size(49, 35);
             label1.TabIndex = 13;
-            label1.Text = "🏢";
+            label1.Text = "";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblSubtitle
@@ -71,7 +71,7 @@
             lblTitle.Padding = new Padding(0, 2, 0, 0);
             lblTitle.Size = new Size(104, 25);
             lblTitle.TabIndex = 11;
-            lblTitle.Text = "Usuarios";
+            lblTitle.Text = "Empresa";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // picIcon

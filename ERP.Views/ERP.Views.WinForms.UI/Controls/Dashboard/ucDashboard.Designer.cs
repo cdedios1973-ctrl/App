@@ -39,11 +39,11 @@
             icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
             icardBussiness1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardBussiness();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            icardConfig7 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardConfig8 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
+            icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
+            icardDeliveryNote1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardDeliveryNote();
             flowLayoutPanel2 = new FlowLayoutPanel();
             icardConfig1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
+            icardBill1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardBill();
             flpAdmin.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             flowLayoutPanel2.SuspendLayout();
@@ -153,31 +153,29 @@
             // 
             flowLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             flowLayoutPanel1.Controls.Add(icardOrder1);
-            flowLayoutPanel1.Controls.Add(icardConfig7);
-            flowLayoutPanel1.Controls.Add(icardConfig8);
+            flowLayoutPanel1.Controls.Add(icardDeliveryNote1);
+            flowLayoutPanel1.Controls.Add(icardBill1);
             flowLayoutPanel1.Location = new Point(131, 219);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(15, 20, 5, 5);
             flowLayoutPanel1.Size = new Size(608, 153);
             flowLayoutPanel1.TabIndex = 11;
             // 
-            // icardConfig7
+            // icardOrder1
             // 
-            icardConfig7.Location = new Point(172, 20);
-            icardConfig7.Margin = new Padding(14, 0, 25, 15);
-            icardConfig7.Name = "icardConfig7";
-            icardConfig7.Padding = new Padding(2);
-            icardConfig7.Size = new Size(104, 122);
-            icardConfig7.TabIndex = 1;
+            icardOrder1.Location = new Point(29, 20);
+            icardOrder1.Margin = new Padding(14, 0, 25, 15);
+            icardOrder1.Name = "icardOrder1";
+            icardOrder1.Size = new Size(104, 122);
+            icardOrder1.TabIndex = 3;
             // 
-            // icardConfig8
+            // icardDeliveryNote1
             // 
-            icardConfig8.Location = new Point(315, 20);
-            icardConfig8.Margin = new Padding(14, 0, 25, 15);
-            icardConfig8.Name = "icardConfig8";
-            icardConfig8.Padding = new Padding(2);
-            icardConfig8.Size = new Size(104, 122);
-            icardConfig8.TabIndex = 2;
+            icardDeliveryNote1.Location = new Point(172, 20);
+            icardDeliveryNote1.Margin = new Padding(14, 0, 25, 15);
+            icardDeliveryNote1.Name = "icardDeliveryNote1";
+            icardDeliveryNote1.Size = new Size(104, 122);
+            icardDeliveryNote1.TabIndex = 4;
             // 
             // flowLayoutPanel2
             // 
@@ -198,13 +196,13 @@
             icardConfig1.Size = new Size(104, 122);
             icardConfig1.TabIndex = 1;
             // 
-            // icardOrder1
+            // icardBill1
             // 
-            icardOrder1.Location = new Point(29, 20);
-            icardOrder1.Margin = new Padding(14, 0, 25, 15);
-            icardOrder1.Name = "icardOrder1";
-            icardOrder1.Size = new Size(104, 122);
-            icardOrder1.TabIndex = 3;
+            icardBill1.Location = new Point(315, 20);
+            icardBill1.Margin = new Padding(14, 0, 25, 15);
+            icardBill1.Name = "icardBill1";
+            icardBill1.Size = new Size(104, 122);
+            icardBill1.TabIndex = 5;
             // 
             // ucDashboard
             // 
@@ -238,13 +236,13 @@
         private Label lbl003;
         private FlowLayoutPanel flpAdmin;
         private FlowLayoutPanel flowLayoutPanel1;
-        private ItemCards.icardConfig icardConfig7;
-        private ItemCards.icardConfig icardConfig8;
         private FlowLayoutPanel flowLayoutPanel2;
         private ItemCards.icardConfig icardConfig1;
         private ItemCards.icardUser icardUser1;
         private ItemCards.Admin.icardRoles icardRoles1;
         private ItemCards.Admin.icardBussiness icardBussiness1;
         private ItemCards.Billing.icardOrder icardOrder1;
+        private ItemCards.Billing.icardDeliveryNote icardDeliveryNote1;
+        private ItemCards.Billing.icardBill icardBill1;
     }
 }

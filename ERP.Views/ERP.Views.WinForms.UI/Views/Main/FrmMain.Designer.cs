@@ -314,23 +314,23 @@
             lblWindow001.FlatStyle = FlatStyle.Flat;
             lblWindow001.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
             lblWindow001.ForeColor = Color.FromArgb(64, 64, 64);
-            lblWindow001.Location = new Point(114, 435);
+            lblWindow001.Location = new Point(68, 419);
             lblWindow001.Name = "lblWindow001";
-            lblWindow001.Padding = new Padding(13, 0, 0, 0);
             lblWindow001.Size = new Size(85, 23);
             lblWindow001.TabIndex = 9;
-            lblWindow001.Text = "🏚 Inicio";
+            lblWindow001.Text = "⊞ Inicio";
             lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
             lblWindow001.Visible = false;
             // 
             // label7
             // 
             label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label7.BackColor = Color.FromArgb(230, 230, 230);
             label7.Font = new Font("Segoe UI", 11.25F);
             label7.ForeColor = Color.FromArgb(64, 64, 64);
-            label7.Location = new Point(7, 458);
+            label7.Location = new Point(0, 459);
             label7.Name = "label7";
-            label7.Size = new Size(196, 23);
+            label7.Size = new Size(203, 23);
             label7.TabIndex = 7;
             label7.Text = "📁 Documentos";
             label7.TextAlign = ContentAlignment.MiddleCenter;
