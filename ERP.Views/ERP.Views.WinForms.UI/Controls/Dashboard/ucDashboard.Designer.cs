@@ -35,16 +35,15 @@
             lblSep003 = new Label();
             lbl003 = new Label();
             flpAdmin = new FlowLayoutPanel();
-            icardConfig2 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardConfig3 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardConfig4 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            btnClose = new Button();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
+            icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
+            icardBussiness1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardBussiness();
             flowLayoutPanel1 = new FlowLayoutPanel();
             icardConfig7 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
             icardConfig8 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardConfig9 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
             flowLayoutPanel2 = new FlowLayoutPanel();
             icardConfig1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
+            icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
             flpAdmin.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             flowLayoutPanel2.SuspendLayout();
@@ -117,61 +116,45 @@
             // flpAdmin
             // 
             flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            flpAdmin.Controls.Add(icardConfig2);
-            flpAdmin.Controls.Add(icardConfig3);
-            flpAdmin.Controls.Add(icardConfig4);
+            flpAdmin.Controls.Add(icardUser1);
+            flpAdmin.Controls.Add(icardRoles1);
+            flpAdmin.Controls.Add(icardBussiness1);
             flpAdmin.Location = new Point(132, 53);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
             flpAdmin.Size = new Size(608, 153);
             flpAdmin.TabIndex = 9;
             // 
-            // icardConfig2
+            // icardUser1
             // 
-            icardConfig2.Location = new Point(29, 20);
-            icardConfig2.Margin = new Padding(14, 0, 25, 15);
-            icardConfig2.Name = "icardConfig2";
-            icardConfig2.Size = new Size(104, 122);
-            icardConfig2.TabIndex = 0;
+            icardUser1.Location = new Point(29, 20);
+            icardUser1.Margin = new Padding(14, 0, 25, 15);
+            icardUser1.Name = "icardUser1";
+            icardUser1.Size = new Size(104, 122);
+            icardUser1.TabIndex = 3;
             // 
-            // icardConfig3
+            // icardRoles1
             // 
-            icardConfig3.Location = new Point(172, 20);
-            icardConfig3.Margin = new Padding(14, 0, 25, 15);
-            icardConfig3.Name = "icardConfig3";
-            icardConfig3.Size = new Size(104, 122);
-            icardConfig3.TabIndex = 1;
+            icardRoles1.Location = new Point(172, 20);
+            icardRoles1.Margin = new Padding(14, 0, 25, 15);
+            icardRoles1.Name = "icardRoles1";
+            icardRoles1.Size = new Size(104, 122);
+            icardRoles1.TabIndex = 4;
             // 
-            // icardConfig4
+            // icardBussiness1
             // 
-            icardConfig4.Location = new Point(315, 20);
-            icardConfig4.Margin = new Padding(14, 0, 25, 15);
-            icardConfig4.Name = "icardConfig4";
-            icardConfig4.Size = new Size(104, 122);
-            icardConfig4.TabIndex = 2;
-            // 
-            // btnClose
-            // 
-            btnClose.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnClose.FlatAppearance.BorderSize = 0;
-            btnClose.FlatStyle = FlatStyle.Flat;
-            btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
-            btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(716, 4);
-            btnClose.Margin = new Padding(4, 3, 4, 3);
-            btnClose.Name = "btnClose";
-            btnClose.Size = new Size(23, 27);
-            btnClose.TabIndex = 10;
-            btnClose.Text = "r";
-            btnClose.UseVisualStyleBackColor = true;
-            btnClose.Visible = false;
+            icardBussiness1.Location = new Point(315, 20);
+            icardBussiness1.Margin = new Padding(14, 0, 25, 15);
+            icardBussiness1.Name = "icardBussiness1";
+            icardBussiness1.Size = new Size(104, 122);
+            icardBussiness1.TabIndex = 5;
             // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            flowLayoutPanel1.Controls.Add(icardOrder1);
             flowLayoutPanel1.Controls.Add(icardConfig7);
             flowLayoutPanel1.Controls.Add(icardConfig8);
-            flowLayoutPanel1.Controls.Add(icardConfig9);
             flowLayoutPanel1.Location = new Point(131, 219);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(15, 20, 5, 5);
@@ -180,7 +163,7 @@
             // 
             // icardConfig7
             // 
-            icardConfig7.Location = new Point(29, 20);
+            icardConfig7.Location = new Point(172, 20);
             icardConfig7.Margin = new Padding(14, 0, 25, 15);
             icardConfig7.Name = "icardConfig7";
             icardConfig7.Padding = new Padding(2);
@@ -189,21 +172,12 @@
             // 
             // icardConfig8
             // 
-            icardConfig8.Location = new Point(172, 20);
+            icardConfig8.Location = new Point(315, 20);
             icardConfig8.Margin = new Padding(14, 0, 25, 15);
             icardConfig8.Name = "icardConfig8";
             icardConfig8.Padding = new Padding(2);
             icardConfig8.Size = new Size(104, 122);
             icardConfig8.TabIndex = 2;
-            // 
-            // icardConfig9
-            // 
-            icardConfig9.Location = new Point(315, 20);
-            icardConfig9.Margin = new Padding(14, 0, 25, 15);
-            icardConfig9.Name = "icardConfig9";
-            icardConfig9.Padding = new Padding(2);
-            icardConfig9.Size = new Size(104, 122);
-            icardConfig9.TabIndex = 0;
             // 
             // flowLayoutPanel2
             // 
@@ -224,6 +198,14 @@
             icardConfig1.Size = new Size(104, 122);
             icardConfig1.TabIndex = 1;
             // 
+            // icardOrder1
+            // 
+            icardOrder1.Location = new Point(29, 20);
+            icardOrder1.Margin = new Padding(14, 0, 25, 15);
+            icardOrder1.Name = "icardOrder1";
+            icardOrder1.Size = new Size(104, 122);
+            icardOrder1.TabIndex = 3;
+            // 
             // ucDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -231,7 +213,6 @@
             BackColor = Color.White;
             Controls.Add(flowLayoutPanel2);
             Controls.Add(flowLayoutPanel1);
-            Controls.Add(btnClose);
             Controls.Add(flpAdmin);
             Controls.Add(lblSep003);
             Controls.Add(lbl003);
@@ -256,15 +237,14 @@
         private Label lblSep003;
         private Label lbl003;
         private FlowLayoutPanel flpAdmin;
-        private Button btnClose;
         private FlowLayoutPanel flowLayoutPanel1;
         private ItemCards.icardConfig icardConfig7;
         private ItemCards.icardConfig icardConfig8;
-        private ItemCards.icardConfig icardConfig9;
         private FlowLayoutPanel flowLayoutPanel2;
         private ItemCards.icardConfig icardConfig1;
-        private ItemCards.icardConfig icardConfig2;
-        private ItemCards.icardConfig icardConfig3;
-        private ItemCards.icardConfig icardConfig4;
+        private ItemCards.icardUser icardUser1;
+        private ItemCards.Admin.icardRoles icardRoles1;
+        private ItemCards.Admin.icardBussiness icardBussiness1;
+        private ItemCards.Billing.icardOrder icardOrder1;
     }
 }

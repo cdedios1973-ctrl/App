@@ -32,6 +32,7 @@
             lblSubtitle = new Label();
             lblTitle = new Label();
             picIcon = new PictureBox();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)picIcon).BeginInit();
             SuspendLayout();
             // 
@@ -73,10 +74,24 @@
             picIcon.TabIndex = 3;
             picIcon.TabStop = false;
             // 
+            // label1
+            // 
+            label1.BackColor = Color.FromArgb(164, 202, 238);
+            label1.FlatStyle = FlatStyle.Flat;
+            label1.Font = new Font("Segoe MDL2 Assets", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(26, 23);
+            label1.Name = "label1";
+            label1.Size = new Size(49, 35);
+            label1.TabIndex = 10;
+            label1.Text = "";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // icardConfig
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(label1);
             Controls.Add(lblSubtitle);
             Controls.Add(lblTitle);
             Controls.Add(picIcon);
@@ -92,5 +107,6 @@
         private Label lblSubtitle;
         private Label lblTitle;
         private PictureBox picIcon;
+        private Label label1;
     }
 }

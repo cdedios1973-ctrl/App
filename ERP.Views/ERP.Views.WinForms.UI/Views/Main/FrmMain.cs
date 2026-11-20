@@ -36,6 +36,7 @@ public partial class FrmMain : Form
         this.btnClose.Click += ApplicationClosePetition;
         this.btnMinimize.Click += Btn_MinimizeClick;
 
+        this.btnDashboard.Click += btnForms_Click;
         this.btnCompany.Click += btnForms_Click;
         this.btnRoles.Click += btnForms_Click;
         this.btnUsers.Click += btnForms_Click;
@@ -69,10 +70,10 @@ public partial class FrmMain : Form
             pnlDashboard.Controls.Add(vista);
 
             // Creamos su Label de navegación abajo
-            CrearPestanaInferior(vista, tituloPestana);
+            CreateNavigationButton(vista, tituloPestana);
         }
 
-        ActivarVista(vista);
+        this.ActivarVista(vista);
     }
 
     // 2. OCULTA LA VISTA ACTUAL Y MUESTRA LA SELECCIONADA
@@ -85,20 +86,26 @@ public partial class FrmMain : Form
         {
             _vistaActual.Hide();
         }
-
         _vistaActual = vistaAactivar;
         _vistaActual.Show();
         _vistaActual.BringToFront();
 
         // Actualizamos el estilo visual de los Labels inferiores
-        ActualizarEstiloPestanas();
+        //this.ActualizarEstiloPestanas();
+        foreach (Label lbl in flpNavigation.Controls.OfType<Label>())
+        {
+            bool esActiva = (lbl.Tag == _vistaActual);
 
+            lbl.BackColor = esActiva ? Color.FromArgb(230, 230, 230) : Color.Transparent;
+            lbl.ForeColor = esActiva ? Color.Black : Color.DimGray;
+            lbl.Font = new Font("Segoe UI", 9F, esActiva ? FontStyle.Regular : FontStyle.Regular);
+        }
         // Opcional: Ocultar la 'X' superior derecha si estamos en el Dashboard
         //btnCerrarModulo.Visible = !(_vistaActual is ucDashboard);
     }
 
     // 3. CREA EL LABEL EN LA BARRA INFERIOR Y LO VINCULA AL USERCONTROL
-    private void CrearPestanaInferior(UserControl vista, string titulo)
+    private void CreateNavigationButton(UserControl vista, string titulo)
     {
         Label lbl = new Label
         {
@@ -123,6 +130,7 @@ public partial class FrmMain : Form
     }
 
     // 4. RESALTA LA PESTAÑA ACTIVA Y APAGA LAS DEMÁS
+    /*
     private void ActualizarEstiloPestanas()
     {
         foreach (Label lbl in flpNavigation.Controls.OfType<Label>())
@@ -134,10 +142,14 @@ public partial class FrmMain : Form
             lbl.Font = new Font("Segoe UI", 9F, esActiva ? FontStyle.Bold : FontStyle.Regular);
         }
     }
+    */
 
     // 5. LLAMAR A ESTE MÉTODO DESDE EL BOTÓN 'X' SUPERIOR DERECHA
     private void btnCerrarModulo_Click(object sender, EventArgs e)
     {
+        // TODO : Desuscribir eventos de botones creados
+
+
         // Nunca cerramos el Dashboard principal
         if (_vistaActual == null || _vistaActual is ucDashboard) return;
 
@@ -193,6 +205,7 @@ public partial class FrmMain : Form
         this.pnlTitle.MouseMove -= pnlTitle_MouseMove;
         this.pnlTitle.MouseUp -= pnlTitle_MouseUp;
 
+        this.btnDashboard.Click -= btnForms_Click;
         this.btnCompany.Click -= btnForms_Click;
         this.btnRoles.Click -= btnForms_Click;
         this.btnUsers.Click -= btnForms_Click;
@@ -251,12 +264,30 @@ public partial class FrmMain : Form
         //AbrirVista<ucFacturacion>("Facturación");
     }
 
+    // TODO : desuscribir los botones 
+    // TODO : cambiar los labels de navegacion por botones y hacerlos pasar por este metodo...
     private void btnForms_Click(object sender, EventArgs e)
     {
 
+        if (sender.GetType() == typeof(Button))
+        {
+            Button btn = (Button)sender;
+            switch (btn.Name.ToUpper())
+            {
+                case "BTNDASHBOARD":
+                    AbrirVista<ucDashboard>("Dashboard");
+                    this.RefreshHeaderModule("Inicio", "Dashboard");
+                    break;
+                case "BTNUSERS":
+                    AbrirVista<ucUsersMaintenance>("Usuarios");
+                    this.RefreshHeaderModule("Inicio", "Usuarios");
+                    break;
+                default:
+                    break;
+            };
 
-
-        AbrirVista<ucUsersMaintenance>("Usuarios");
+            
+        }
 
     }
 }
