@@ -1,15 +1,14 @@
-﻿using ERP.Views.WinForms.UI.Controls.Dashboard;
-using ERP.Views.WinForms.UI.Controls.Entity;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
+using ERP.Views.WinForms.UI.Controls.Dashboard;
+using ERP.Views.WinForms.UI.Controls.Entity;
 
 namespace ERP.Views.WinForms.UI.Views.Main;
 
@@ -36,6 +35,10 @@ public partial class FrmMain : Form
         this.tsmClose.Click += ApplicationClosePetition;
         this.btnClose.Click += ApplicationClosePetition;
         this.btnMinimize.Click += Btn_MinimizeClick;
+
+        this.btnCompany.Click += btnForms_Click;
+        this.btnRoles.Click += btnForms_Click;
+        this.btnUsers.Click += btnForms_Click;
 
         this.RefreshHeaderModule("Inicio", "Dashboard");
 
@@ -141,8 +144,7 @@ public partial class FrmMain : Form
         UserControl vistaACerrar = _vistaActual;
 
         // Buscamos y eliminamos su Label inferior
-        Label lblAsociado = flpNavigation.Controls.OfType<Label>()
-            .FirstOrDefault(l => l.Tag == vistaACerrar);
+        Label lblAsociado = flpNavigation.Controls.OfType<Label>().FirstOrDefault(l => l.Tag == vistaACerrar);
 
         if (lblAsociado != null)
         {
@@ -186,10 +188,17 @@ public partial class FrmMain : Form
         this.tsmClose.Click -= ApplicationClosePetition;
         this.btnClose.Click -= ApplicationClosePetition;
         this.btnMinimize.Click -= Btn_MinimizeClick;
+
         this.pnlTitle.MouseDown -= pnlTitle_MouseDown;
         this.pnlTitle.MouseMove -= pnlTitle_MouseMove;
         this.pnlTitle.MouseUp -= pnlTitle_MouseUp;
+
+        this.btnCompany.Click -= btnForms_Click;
+        this.btnRoles.Click -= btnForms_Click;
+        this.btnUsers.Click -= btnForms_Click;
+
         this.FormClosed -= FrmMain_FormClosed;
+
     }
 
     public void RefreshHeaderModule(string module, string subWindow = "")
@@ -233,16 +242,22 @@ public partial class FrmMain : Form
 
     private void mnuAdmin_Click(object sender, EventArgs e)
     {
-        // Desde el botón o carpeta de Usuarios:
-        AbrirVista<ucUsersMaintenance>("Usuarios");
         pnlSubAdmin.Visible = !pnlSubAdmin.Visible;
-
     }
 
     private void mnuBill_Click(object sender, EventArgs e)
     {
         // Desde el botón o carpeta de Facturación:
         //AbrirVista<ucFacturacion>("Facturación");
+    }
+
+    private void btnForms_Click(object sender, EventArgs e)
+    {
+
+
+
+        AbrirVista<ucUsersMaintenance>("Usuarios");
+
     }
 }
 

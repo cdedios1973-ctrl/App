@@ -24,6 +24,9 @@ public partial class FrmLoginService : Form, ILoginServiceView
         InitializeComponent();
 
         this.btnClose.Click += BtnClose_Click;
+        this.btnCancel.Click += BtnClose_Click;
+        this.FormClosed += FrmLoginService_FormClosing;
+
         this.btnLogin.Click += (s, e) => LoginButtonClick?.Invoke(this, EventArgs.Empty);
         this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
 
@@ -79,4 +82,10 @@ public partial class FrmLoginService : Form, ILoginServiceView
         this.Close();
     }
 
+    private void FrmLoginService_FormClosing(object? sender, FormClosedEventArgs e)
+    {
+        this.btnClose.Click -= BtnClose_Click;
+        this.btnCancel.Click -= BtnClose_Click;
+        this.FormClosed -= FrmLoginService_FormClosing;
+    }
 }

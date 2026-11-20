@@ -55,10 +55,9 @@
             itemCardControl1 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             itemCardControl2 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             pnlBreads = new Panel();
+            flpNavigation = new FlowLayoutPanel();
             btnDashBoard = new Button();
             pnlDashboard = new Panel();
-            ucDashboard1 = new ERP.Views.WinForms.UI.Controls.Dashboard.ucDashboard();
-            flpNavigation = new FlowLayoutPanel();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -66,7 +65,6 @@
             pnlSubAdmin.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             pnlBreads.SuspendLayout();
-            pnlDashboard.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTitle
@@ -391,6 +389,15 @@
             pnlBreads.Size = new Size(1027, 45);
             pnlBreads.TabIndex = 0;
             // 
+            // flpNavigation
+            // 
+            flpNavigation.Location = new Point(205, 5);
+            flpNavigation.Name = "flpNavigation";
+            flpNavigation.Padding = new Padding(5);
+            flpNavigation.Size = new Size(816, 34);
+            flpNavigation.TabIndex = 18;
+            flpNavigation.WrapContents = false;
+            // 
             // btnDashBoard
             // 
             btnDashBoard.BackColor = Color.LightGray;
@@ -408,31 +415,12 @@
             // 
             // pnlDashboard
             // 
-            pnlDashboard.Controls.Add(ucDashboard1);
             pnlDashboard.Dock = DockStyle.Fill;
             pnlDashboard.Location = new Point(206, 103);
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.Padding = new Padding(20);
             pnlDashboard.Size = new Size(821, 643);
             pnlDashboard.TabIndex = 16;
-            // 
-            // ucDashboard1
-            // 
-            ucDashboard1.BackColor = Color.White;
-            ucDashboard1.Dock = DockStyle.Fill;
-            ucDashboard1.Location = new Point(20, 20);
-            ucDashboard1.Name = "ucDashboard1";
-            ucDashboard1.Size = new Size(781, 603);
-            ucDashboard1.TabIndex = 0;
-            // 
-            // flpNavigation
-            // 
-            flpNavigation.Location = new Point(205, 5);
-            flpNavigation.Name = "flpNavigation";
-            flpNavigation.Padding = new Padding(5);
-            flpNavigation.Size = new Size(816, 34);
-            flpNavigation.TabIndex = 18;
-            flpNavigation.WrapContents = false;
             // 
             // FrmMain
             // 
@@ -465,7 +453,6 @@
             pnlSubAdmin.ResumeLayout(false);
             flowLayoutPanel1.ResumeLayout(false);
             pnlBreads.ResumeLayout(false);
-            pnlDashboard.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -492,7 +479,6 @@
         private Label lblWindow001;
         private Label label7;
         private Panel pnlDashboard;
-        private Controls.Dashboard.ucDashboard ucDashboard1;
         private FlowLayoutPanel flpNavigation;
         private FlowLayoutPanel flowLayoutPanel2;
         private Panel pnlSubAdmin;

@@ -55,15 +55,18 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
                 ("UserTasks", ReadResourceScript("004_Table_UserTasks.sql"))
             };
             
-            this.Populate(schemas,"Table",connection, transaction);
+            Populate(schemas,"Table",connection, transaction);
 
+            // TODO : Quitar 'machineId' y el replace (junto al sql seed) si se quiere hacer con un seed personalizado y seguro 
+            string machineId = this._environmentContext.GetMachineIdentity();
             var tableData = new List<(string Nombre, string Sql)>
             {
                 ("SeedUsers", ReadResourceScript("101_User_Seed.sql")),
-                ("SeedUserLogin", ReadResourceScript("103_UserLogin_Seed.sql"))
+                ("SeedUserLogin", ReadResourceScript("103_UserLogin_Seed.sql")
+                .Replace("{{CURRENT_MACHINE}}", machineId, StringComparison.Ordinal))
             };
 
-            this.Populate(tableData, "Seed", connection, transaction);
+            Populate(tableData, "Seed", connection, transaction);
 
             transaction.Commit();
 
@@ -73,13 +76,12 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
         }
         catch (Exception ex)
         {
-            //throw new InvalidOperationException($"{CREATE_DDBB_ERROR} Error al crear la base de datos en '{fullPath}'.", ex);
             this._statusNotifier.NotifyStatus("SQLite", ex.Message, "ERROR");
             throw;
         }
     }
 
-    private string ReadResourceScript(string resource)
+    private static string ReadResourceScript(string resource)
     {
         var assembly = typeof(SqLiteDbInstaller).Assembly;
 
@@ -96,7 +98,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
         return reader.ReadToEnd();
     }
 
-    private void Populate(List<(string, string)> data, string title, SqliteConnection connection, SqliteTransaction transaction)
+    private static void Populate(List<(string, string)> data, string title, SqliteConnection connection, SqliteTransaction transaction)
     {
         if (data.Count > 0)
         {

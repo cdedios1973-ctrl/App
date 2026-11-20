@@ -23,18 +23,6 @@ public partial class FrmSystemMonitor : Form, ISystemMonitorView
         txtSystemMonitor.Enabled = true;
     }
 
-    private void ApplyStyle()
-    {
-
-
-        this.StartPosition = FormStartPosition.Manual;
-        Rectangle workingArea = Screen.PrimaryScreen.WorkingArea;
-        int margin = 10;
-        int posX = workingArea.Right - this.Width - margin;
-        int posY = workingArea.Bottom - this.Height - margin;
-        this.Location = new Point(posX, posY);
-    }
-
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
         if (keyData == Keys.F1 || keyData == Keys.F2 || keyData == Keys.F3 || keyData == Keys.Enter || keyData == Keys.Escape)

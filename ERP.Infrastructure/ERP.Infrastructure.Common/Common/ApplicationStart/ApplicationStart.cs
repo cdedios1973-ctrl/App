@@ -30,14 +30,16 @@ internal sealed class ApplicationStart
     public void Initialize()
     {
         // 1. Herramientas básicas
-        this._services.AddSingleton<IFileSystemChecker, LocalFileSystemChecker>();
-        this._services.AddSingleton<IFileSystemCreator, LocalFileSystemChecker>();
-        this._services.AddSingleton<IFilePathResolver, LocalFileSystemChecker>();
-        this._services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
-        this._services.AddSingleton<ISessionContext, SessionContext>();
-        //this._services.AddSingleton<AppMessageHandler>();
+        this._services.AddSingleton<LocalFileSystemChecker>();
+        this._services.AddSingleton<IFileSystemChecker>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
+        this._services.AddSingleton<IFileSystemCreator>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
+        this._services.AddSingleton<IFilePathResolver>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
+
         this._services.AddSingleton<IAppStatusNotifier, AppStatusNotifier>();
 
+        // Seguridad
+        this._services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
+        this._services.AddSingleton<ISessionContext, SessionContext>();
 
         // 2. Configuración
         this._services.AddSingleton<ApplicationSettings>();

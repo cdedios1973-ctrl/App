@@ -61,7 +61,7 @@ internal class ERPManager : ApplicationContext
         frmLogin.FormClosed += (s, args) =>
         {
             scope.Dispose();
-            if (!loginOk) ExitThread(); // Si cierra el Login con la X, sale de la app
+            if (!loginOk) ExitThread(); // Si cierra el Login sale de la app
         };
 
         frmLogin.Show();
@@ -81,69 +81,3 @@ internal class ERPManager : ApplicationContext
         principal.Show();
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-internal class ERPManager : ApplicationContext
-{
-    private readonly IServiceProvider _serviceProvider;
-
-    // TODO : Lista con los formularios abiertos para controlar que nada mas haya uno abierto.
-    public ERPManager(IServiceProvider serviceProvider) 
-    {
-        this._serviceProvider = serviceProvider;
-        this.ShowSystemMonitor();
-    }
-
-    private void ShowSystemMonitor()
-    {
-        var frmMonitor = this._serviceProvider.GetRequiredService<FrmSystemMonitor>();
-        var monitorPresenter = this._serviceProvider.GetRequiredService<SystemMonitorPresenter>();
-
-        // Caso 1: Todo OK -> Mostrar el Login
-        monitorPresenter.SystemCheckCompleted += (s, args) =>
-        {
-            this.ShowLogin();
-        };
-
-        // Caso 2: F3, Escape o botón X -> Cierra toda la app
-        frmMonitor.FormClosed += (s, args) =>
-        {
-            ExitThread();
-        };
-        frmMonitor.Show();
-    }
-
-    private void ShowLogin()
-    {
-        var frmLogin = this._serviceProvider.GetRequiredService<FrmLoginService>();
-        var loginPresenter = this._serviceProvider.GetRequiredService<LoginServicePresenter>();
-
-        loginPresenter.SystemLoginSuccess += (s, args) =>
-        {
-            frmLogin.Close();
-            this.ShowMain();
-        };
-        frmLogin.Show();
-    }
-    private void ShowMain()
-    {
-        var principal = new FrmMain();
-        principal.FormClosed += (s, args) => ExitThread();
-        principal.Show();
-    }
-}
-*/
