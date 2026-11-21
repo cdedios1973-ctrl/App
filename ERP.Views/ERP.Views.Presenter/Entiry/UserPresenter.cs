@@ -5,11 +5,12 @@ using ERP.Application.Interfaces.EntityService;
 
 namespace ERP.UI.Presenters;
 
-public class UserFormPresenter
+public class UserPresenter
 {
     private readonly IUserService _userService;
+    // TODO : Interfaz para la vista IUserView -> CRUD + Cerrar.
 
-    public UserFormPresenter(IUserService userService)
+    public UserPresenter(IUserService userService)
     {
         if(userService == null)
             throw new ArgumentNullException(nameof(userService));

@@ -1,6 +1,6 @@
 ﻿using System;
 using ERP.Application.DTO;
-using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Entity;
 using ERP.Application.Services.Entities;
 using ERP.Domain.Entity;
 using Moq;

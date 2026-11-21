@@ -433,7 +433,6 @@
             Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu principal";
-            MdiChildActivate += FrmMain_MdiChildActivate;
             pnlTitle.ResumeLayout(false);
             pnlTitle.PerformLayout();
             mnuMain.ResumeLayout(false);

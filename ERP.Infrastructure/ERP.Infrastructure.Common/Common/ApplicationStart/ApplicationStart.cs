@@ -4,6 +4,7 @@ using ERP.Application.Interfaces.LoginService;
 using ERP.Application.Interfaces.Persistence;
 using ERP.Application.Services.Database;
 using ERP.Application.Services;
+using ERP.Application.Entity;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Interfaces.Files;
 using ERP.Domain.Events;

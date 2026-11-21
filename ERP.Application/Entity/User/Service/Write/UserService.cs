@@ -3,7 +3,7 @@ using System;
 using ERP.Domain.Entity;
 using ERP.Application.DTO;
 using ERP.Application.Interfaces.EntityService;
-using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Entity;
 
 // TODO : Aqui es donde debo implementar la seguridad
 // TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.

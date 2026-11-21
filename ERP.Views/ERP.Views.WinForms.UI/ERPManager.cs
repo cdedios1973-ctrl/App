@@ -17,7 +17,7 @@ internal class ERPManager : ApplicationContext
         this._serviceProvider = serviceProvider;
         this.ShowSystemMonitor();
     }
-
+    // System Startup Validator
     private void ShowSystemMonitor()
     {
         // Crear scope (Presenter + View) (instancia Transient)
@@ -42,7 +42,7 @@ internal class ERPManager : ApplicationContext
 
         frmMonitor.Show();
     }
-
+    // Login Service Form
     private void ShowLogin()
     {
         var scope = this._serviceProvider.CreateScope();
@@ -66,7 +66,7 @@ internal class ERPManager : ApplicationContext
 
         frmLogin.Show();
     }
-
+    // MDI Parente
     private void ShowMain()
     {
         var scope = this._serviceProvider.CreateScope();
@@ -80,4 +80,5 @@ internal class ERPManager : ApplicationContext
 
         principal.Show();
     }
+
 }

@@ -41,9 +41,9 @@
             flowLayoutPanel1 = new FlowLayoutPanel();
             icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
             icardDeliveryNote1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardDeliveryNote();
+            icardBill1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardBill();
             flowLayoutPanel2 = new FlowLayoutPanel();
             icardConfig1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
-            icardBill1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardBill();
             flpAdmin.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             flowLayoutPanel2.SuspendLayout();
@@ -135,6 +135,7 @@
             // 
             // icardRoles1
             // 
+            icardRoles1.Enabled = false;
             icardRoles1.Location = new Point(172, 20);
             icardRoles1.Margin = new Padding(14, 0, 25, 15);
             icardRoles1.Name = "icardRoles1";
@@ -143,6 +144,7 @@
             // 
             // icardBussiness1
             // 
+            icardBussiness1.Enabled = false;
             icardBussiness1.Location = new Point(315, 20);
             icardBussiness1.Margin = new Padding(14, 0, 25, 15);
             icardBussiness1.Name = "icardBussiness1";
@@ -163,6 +165,7 @@
             // 
             // icardOrder1
             // 
+            icardOrder1.Enabled = false;
             icardOrder1.Location = new Point(29, 20);
             icardOrder1.Margin = new Padding(14, 0, 25, 15);
             icardOrder1.Name = "icardOrder1";
@@ -171,11 +174,21 @@
             // 
             // icardDeliveryNote1
             // 
+            icardDeliveryNote1.Enabled = false;
             icardDeliveryNote1.Location = new Point(172, 20);
             icardDeliveryNote1.Margin = new Padding(14, 0, 25, 15);
             icardDeliveryNote1.Name = "icardDeliveryNote1";
             icardDeliveryNote1.Size = new Size(104, 122);
             icardDeliveryNote1.TabIndex = 4;
+            // 
+            // icardBill1
+            // 
+            icardBill1.Enabled = false;
+            icardBill1.Location = new Point(315, 20);
+            icardBill1.Margin = new Padding(14, 0, 25, 15);
+            icardBill1.Name = "icardBill1";
+            icardBill1.Size = new Size(104, 122);
+            icardBill1.TabIndex = 5;
             // 
             // flowLayoutPanel2
             // 
@@ -189,20 +202,13 @@
             // 
             // icardConfig1
             // 
+            icardConfig1.Enabled = false;
             icardConfig1.Location = new Point(29, 20);
             icardConfig1.Margin = new Padding(14, 0, 25, 15);
             icardConfig1.Name = "icardConfig1";
             icardConfig1.Padding = new Padding(2);
             icardConfig1.Size = new Size(104, 122);
             icardConfig1.TabIndex = 1;
-            // 
-            // icardBill1
-            // 
-            icardBill1.Location = new Point(315, 20);
-            icardBill1.Margin = new Padding(14, 0, 25, 15);
-            icardBill1.Name = "icardBill1";
-            icardBill1.Size = new Size(104, 122);
-            icardBill1.TabIndex = 5;
             // 
             // ucDashboard
             // 

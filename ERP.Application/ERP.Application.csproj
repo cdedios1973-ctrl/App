@@ -10,15 +10,12 @@
   <ItemGroup>
     <Compile Remove="DDBB\**" />
     <Compile Remove="Deprecated\**" />
-    <Compile Remove="Entity\**" />
     <Compile Remove="Events\**" />
     <EmbeddedResource Remove="DDBB\**" />
     <EmbeddedResource Remove="Deprecated\**" />
-    <EmbeddedResource Remove="Entity\**" />
     <EmbeddedResource Remove="Events\**" />
     <None Remove="DDBB\**" />
     <None Remove="Deprecated\**" />
-    <None Remove="Entity\**" />
     <None Remove="Events\**" />
   </ItemGroup>
 
@@ -35,8 +32,7 @@
 
   <ItemGroup>
     <Folder Include="bin\Debug\net8.0\" />
-    <Folder Include="Interfaces\Services\EntityService\Read\" />
-    <Folder Include="Services\Entities\Read\" />
+    <Folder Include="Entity\User\Service\Read\" />
   </ItemGroup>
 
 </Project>
