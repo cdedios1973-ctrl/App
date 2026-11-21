@@ -1,6 +1,6 @@
 ﻿namespace ERP.Views.WinForms.UI.Views.Users
 {
-    partial class FrmUsers
+    partial class FrmUser
     {
         /// <summary>
         /// Required designer variable.
@@ -30,14 +30,14 @@
         {
             SuspendLayout();
             // 
-            // FrmUsers
+            // FrmUser
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(224, 224, 224);
-            ClientSize = new Size(894, 535);
+            ClientSize = new Size(619, 432);
             FormBorderStyle = FormBorderStyle.None;
-            Name = "FrmUsers";
+            Name = "FrmUser";
             Text = "Mantenimiento de Usuari@s";
             ResumeLayout(false);
         }

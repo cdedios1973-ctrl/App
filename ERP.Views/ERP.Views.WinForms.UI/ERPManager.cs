@@ -66,7 +66,7 @@ internal class ERPManager : ApplicationContext
 
         frmLogin.Show();
     }
-    // MDI Parente
+    // MDI Parent
     private void ShowMain()
     {
         var scope = this._serviceProvider.CreateScope();

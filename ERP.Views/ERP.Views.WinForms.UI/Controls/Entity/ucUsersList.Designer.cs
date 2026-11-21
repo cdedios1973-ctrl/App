@@ -1,6 +1,6 @@
 ﻿namespace ERP.Views.WinForms.UI.Controls.Entity
 {
-    partial class ucUsersMaintenance
+    partial class ucUsersList
     {
         /// <summary> 
         /// Variable del diseñador necesaria.
@@ -31,11 +31,14 @@
             btnClose = new Button();
             flpAdmin = new FlowLayoutPanel();
             lblSep001 = new Label();
-            itemCardControl1 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
-            itemCardControl2 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             lblWindow001 = new Label();
             txtSearch = new TextBox();
             lblSearch = new Label();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
+            lblTitle = new Label();
+            chkActive = new CheckBox();
+            icardListUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
+            icardListUser2 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
             flpAdmin.SuspendLayout();
             SuspendLayout();
             // 
@@ -56,90 +59,131 @@
             // 
             // flpAdmin
             // 
-            flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            flpAdmin.Controls.Add(itemCardControl1);
-            flpAdmin.Controls.Add(itemCardControl2);
-            flpAdmin.Location = new Point(132, 53);
+            flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            flpAdmin.Controls.Add(icardListUser1);
+            flpAdmin.Controls.Add(icardListUser2);
+            flpAdmin.Location = new Point(132, 68);
+            flpAdmin.Margin = new Padding(0);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
-            flpAdmin.Size = new Size(608, 493);
+            flpAdmin.Size = new Size(608, 478);
             flpAdmin.TabIndex = 13;
             // 
             // lblSep001
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblSep001.BackColor = Color.DarkGray;
-            lblSep001.Location = new Point(24, 49);
+            lblSep001.BackColor = Color.Gray;
+            lblSep001.Location = new Point(25, 63);
             lblSep001.Name = "lblSep001";
-            lblSep001.Size = new Size(717, 1);
+            lblSep001.Size = new Size(716, 1);
             lblSep001.TabIndex = 12;
-            // 
-            // itemCardControl1
-            // 
-            itemCardControl1.Location = new Point(15, 20);
-            itemCardControl1.Margin = new Padding(0, 0, 20, 15);
-            itemCardControl1.Name = "itemCardControl1";
-            itemCardControl1.Size = new Size(77, 89);
-            itemCardControl1.TabIndex = 0;
-            // 
-            // itemCardControl2
-            // 
-            itemCardControl2.Location = new Point(112, 20);
-            itemCardControl2.Margin = new Padding(0, 0, 20, 15);
-            itemCardControl2.Name = "itemCardControl2";
-            itemCardControl2.Size = new Size(77, 89);
-            itemCardControl2.TabIndex = 1;
             // 
             // lblWindow001
             // 
-            lblWindow001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblWindow001.BackColor = Color.FromArgb(230, 230, 230);
             lblWindow001.Cursor = Cursors.Hand;
             lblWindow001.FlatStyle = FlatStyle.Flat;
             lblWindow001.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWindow001.ForeColor = Color.FromArgb(64, 64, 64);
-            lblWindow001.Location = new Point(44, 73);
+            lblWindow001.Location = new Point(25, 205);
             lblWindow001.Name = "lblWindow001";
             lblWindow001.Padding = new Padding(13, 0, 0, 0);
-            lblWindow001.Size = new Size(82, 23);
+            lblWindow001.Size = new Size(104, 23);
             lblWindow001.TabIndex = 15;
-            lblWindow001.Text = "Añadir +";
-            lblWindow001.TextAlign = ContentAlignment.MiddleLeft;
+            lblWindow001.Text = "Añadir ";
+            lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // txtSearch
             // 
-            txtSearch.BackColor = Color.Gainsboro;
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSearch.BackColor = Color.LightGray;
             txtSearch.BorderStyle = BorderStyle.None;
             txtSearch.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSearch.ForeColor = Color.FromArgb(64, 64, 64);
-            txtSearch.Location = new Point(143, 25);
+            txtSearch.Location = new Point(408, 40);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(248, 20);
+            txtSearch.Size = new Size(234, 20);
             txtSearch.TabIndex = 16;
             // 
             // lblSearch
             // 
+            lblSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSearch.BackColor = Color.Transparent;
             lblSearch.FlatStyle = FlatStyle.Flat;
-            lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSearch.ForeColor = Color.DimGray;
-            lblSearch.Location = new Point(9, 26);
+            lblSearch.Location = new Point(302, 41);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(123, 17);
+            lblSearch.Size = new Size(100, 17);
             lblSearch.TabIndex = 17;
-            lblSearch.Text = "🔍 buscar usuarios:";
+            lblSearch.Text = "🔍 buscar:";
             lblSearch.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // ucUsersMaintenance
+            // icardUser1
+            // 
+            icardUser1.Location = new Point(24, 68);
+            icardUser1.Margin = new Padding(14, 0, 25, 15);
+            icardUser1.Name = "icardUser1";
+            icardUser1.Size = new Size(104, 122);
+            icardUser1.TabIndex = 18;
+            // 
+            // lblTitle
+            // 
+            lblTitle.FlatStyle = FlatStyle.Flat;
+            lblTitle.ForeColor = Color.Black;
+            lblTitle.Location = new Point(24, 43);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(292, 15);
+            lblTitle.TabIndex = 19;
+            lblTitle.Text = "root@erp_system:~/erp/administracion/usuarios#";
+            // 
+            // chkActive
+            // 
+            chkActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkActive.BackColor = Color.Transparent;
+            chkActive.Checked = true;
+            chkActive.CheckState = CheckState.Checked;
+            chkActive.FlatStyle = FlatStyle.Flat;
+            chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkActive.Location = new Point(648, 39);
+            chkActive.Name = "chkActive";
+            chkActive.Size = new Size(88, 22);
+            chkActive.TabIndex = 21;
+            chkActive.Text = "¿ Activo ?";
+            chkActive.TextAlign = ContentAlignment.MiddleCenter;
+            chkActive.UseVisualStyleBackColor = false;
+            // 
+            // icardListUser1
+            // 
+            icardListUser1.BackColor = Color.White;
+            icardListUser1.Location = new Point(18, 23);
+            icardListUser1.Name = "icardListUser1";
+            icardListUser1.Size = new Size(69, 113);
+            icardListUser1.TabIndex = 0;
+            // 
+            // icardListUser2
+            // 
+            icardListUser2.BackColor = Color.White;
+            icardListUser2.Location = new Point(93, 23);
+            icardListUser2.Name = "icardListUser2";
+            icardListUser2.Size = new Size(69, 113);
+            icardListUser2.TabIndex = 1;
+            // 
+            // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            Controls.Add(chkActive);
+            Controls.Add(lblTitle);
+            Controls.Add(icardUser1);
             Controls.Add(txtSearch);
             Controls.Add(lblSearch);
             Controls.Add(lblWindow001);
             Controls.Add(btnClose);
             Controls.Add(flpAdmin);
             Controls.Add(lblSep001);
-            Name = "ucUsersMaintenance";
+            Name = "ucUsersList";
             Size = new Size(769, 562);
             flpAdmin.ResumeLayout(false);
             ResumeLayout(false);
@@ -151,10 +195,13 @@
         private Button btnClose;
         private FlowLayoutPanel flpAdmin;
         private Label lblSep001;
-        private CardsControls.ItemCardControl itemCardControl1;
-        private CardsControls.ItemCardControl itemCardControl2;
         private Label lblWindow001;
         private TextBox txtSearch;
         private Label lblSearch;
+        private ItemCards.icardUser icardUser1;
+        private Label lblTitle;
+        private CheckBox chkActive;
+        private ItemCards.Admin.icardListUser icardListUser1;
+        private ItemCards.Admin.icardListUser icardListUser2;
     }
 }

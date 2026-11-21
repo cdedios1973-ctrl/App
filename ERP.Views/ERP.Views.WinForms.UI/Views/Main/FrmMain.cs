@@ -250,7 +250,7 @@ public partial class FrmMain : Form
                     this.RefreshHeader("Inicio", "Dashboard");
                     break;
                 case "BTNUSERS":
-                    AbrirVista<ucUsersMaintenance>("Usuarios");
+                    AbrirVista<ucUsersList>("Usuarios");
                     this.RefreshHeader("Inicio", "Usuarios");
                     break;
                 default:

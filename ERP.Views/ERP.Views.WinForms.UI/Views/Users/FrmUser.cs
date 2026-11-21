@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ERP.Views.WinForms.UI.Controls.Entity
+namespace ERP.Views.WinForms.UI.Views.Users
 {
-    public partial class ucUsersMaintenance : UserControl
+    public partial class FrmUser : Form
     {
-        public ucUsersMaintenance()
+        public FrmUser()
         {
             InitializeComponent();
         }
