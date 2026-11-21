@@ -1,8 +1,7 @@
 ﻿using System;
 
-using ERP.Application.Interfaces.LoginService;
-using ERP.Application.Services;
-using ERP.Domain.Interfaces.Security;
+using ERP.Application.Authentication.LoginService;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
 using ERP.Views.Presenter.Interfaces;
 

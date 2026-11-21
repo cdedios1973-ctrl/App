@@ -1,11 +1,10 @@
 ﻿using System;
-using ERP.Application.Interfaces.LoginService;
-using ERP.Application.Interfaces.Persistence;
 using ERP.Application.Security;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
+using ERP.Application.Authentication.Repository;
 
-namespace ERP.Application.Services;
+namespace ERP.Application.Authentication.LoginService;
 
 // TODO : Crear carpeta Application/Exceptions // Excepción Personalizada de Negocio
 public class BusinessRuleException : Exception

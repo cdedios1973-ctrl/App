@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Auth;
-using ERP.Domain.Interfaces.Security;
+using ERP.Application.Authentication;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Infrastructure.Common.Security;
 using Microsoft.Extensions.DependencyInjection;
 

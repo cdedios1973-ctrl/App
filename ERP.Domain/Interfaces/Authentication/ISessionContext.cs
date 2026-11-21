@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Domain.Interfaces.Security;
+namespace ERP.Domain.Interfaces.Authentication;
 
 public interface ISessionContext
 {

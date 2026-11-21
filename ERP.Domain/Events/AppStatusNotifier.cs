@@ -14,8 +14,6 @@ public sealed class StatusNotifiedEventArgs : EventArgs
 public class AppStatusNotifier : IAppStatusNotifier
 {
     public event EventHandler<StatusNotifiedEventArgs>? StatusNotified;
-    //public delegate void UpdateStatusEventHandler(object sender, UpdateStatusEventArgs e);
-    //public event EventHandler? UpdateStatus;
 
     public void NotifyStatus(string sender, string message, string status, bool confirmation = false)
     {
@@ -34,13 +32,6 @@ public class AppStatusNotifier : IAppStatusNotifier
     {
         StatusNotified?.Invoke(this, e);
     }
-    /*
-    protected virtual void OnUpdateStatus(UpdateStatusEventArgs e)
-    {
-        EventHandler? handler = UpdateStatus;
-        handler?.Invoke(this, e);
-    }
-    */
 }
 
 

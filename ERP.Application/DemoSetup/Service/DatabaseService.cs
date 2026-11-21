@@ -1,10 +1,10 @@
-﻿using ERP.Application.Interfaces.Persistence;
+﻿using System;
 using ERP.Domain.Interfaces.Files;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Entity.AppConfig;
-using System;
+using ERP.Application.DemoSetup.Repository;
 
-namespace ERP.Application.Services.Database;
+namespace ERP.Application.DemoSetup.Service;
 
 public class DatabaseService : IDatabaseService
 {

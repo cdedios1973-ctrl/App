@@ -1,8 +1,8 @@
 ﻿using System;
 using ERP.Domain.Queries;
-using ERP.Application.DTO.Auth;
+using ERP.Application.Authentication.Dto;
 
-namespace ERP.Application.Interfaces.Persistence;
+namespace ERP.Application.Authentication.Repository;
 
 public interface IAuthUserReadRepository
 {

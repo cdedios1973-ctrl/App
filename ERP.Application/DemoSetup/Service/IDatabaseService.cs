@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Application.Services.Database;
+namespace ERP.Application.DemoSetup.Service;
 
 public interface IDatabaseService
 {

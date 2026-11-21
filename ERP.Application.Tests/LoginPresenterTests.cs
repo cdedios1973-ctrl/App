@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using ERP.Application.Interfaces.LoginService;
-using ERP.Domain.Interfaces.Security;
+using ERP.Application.Authentication.LoginService;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
 using ERP.Views.Presenter.Interfaces;
 using ERP.Views.Presenter.Login;

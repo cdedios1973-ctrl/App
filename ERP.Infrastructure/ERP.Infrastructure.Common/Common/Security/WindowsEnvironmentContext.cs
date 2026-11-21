@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Security.Principal;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Infrastructure.Common.Security;
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace App.Models.Events
+namespace ERP.Application.Messaging.Events
 {
     public sealed class MessageEvent
     {

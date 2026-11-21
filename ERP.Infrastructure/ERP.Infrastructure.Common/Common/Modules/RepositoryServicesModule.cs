@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using ERP.Application.Entity;
-using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Authentication.Repository;
+using ERP.Application.DemoSetup.Repository;
 using ERP.Infrastructure.Sqlite;
 using ERP.Infrastructure.Sqlite.Installation;
 using Microsoft.Extensions.DependencyInjection;

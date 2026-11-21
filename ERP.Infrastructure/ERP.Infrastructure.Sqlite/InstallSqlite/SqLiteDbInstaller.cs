@@ -1,10 +1,11 @@
-﻿using ERP.Application.Interfaces.Persistence;
+﻿using System;
+using System.Data;
+using Microsoft.Data.Sqlite;
+
+using ERP.Application.DemoSetup.Repository;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;
-using ERP.Domain.Interfaces.Security;
-using Microsoft.Data.Sqlite;
-using System;
-using System.Data;
+using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Infrastructure.Sqlite.Installation;
 

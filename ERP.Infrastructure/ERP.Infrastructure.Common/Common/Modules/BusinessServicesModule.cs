@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Interfaces.LoginService;
-using ERP.Application.Services;
-using ERP.Application.Services.Database;
+using ERP.Application.Authentication.LoginService;
+using ERP.Application.DemoSetup.Service;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ERP.Infrastructure.Common.Start.Modules;

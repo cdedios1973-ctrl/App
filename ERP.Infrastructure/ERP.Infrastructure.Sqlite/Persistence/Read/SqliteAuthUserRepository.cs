@@ -1,9 +1,9 @@
 ﻿using System;
 
-using ERP.Application.DTO.Auth;
-using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Authentication.Dto;
+using ERP.Application.Authentication.Repository;
 using ERP.Domain.Interfaces.Config;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
 using Microsoft.Data.Sqlite;
 

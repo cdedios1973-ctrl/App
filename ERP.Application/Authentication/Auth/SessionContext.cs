@@ -1,7 +1,7 @@
 ﻿using System;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 
-namespace ERP.Application.Auth;
+namespace ERP.Application.Authentication;
 
 public sealed class SessionContext : ISessionContext
 {

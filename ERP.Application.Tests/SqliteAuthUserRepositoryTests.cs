@@ -1,7 +1,7 @@
 ﻿using ERP.Application.DTO; // Ajusta el namespace si tus DTOs están en otra carpeta
 using ERP.Application.Interfaces; // Ajusta según la ubicación de tus interfaces
 using ERP.Domain.Interfaces.Config;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
 using ERP.Infrastructure.Sqlite; // Ajusta según tu namespace real
 using Moq;

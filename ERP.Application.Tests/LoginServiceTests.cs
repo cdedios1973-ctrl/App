@@ -1,9 +1,9 @@
 ﻿using System;
-using ERP.Application.DTO.Auth; // Ajusta el namespace si AuthUserDto está en otra carpeta
-using ERP.Application.Interfaces.Persistence;
+using ERP.Application.Authentication.Dto; // Ajusta el namespace si AuthUserDto está en otra carpeta
+using ERP.Application.Authentication.Repository;
+using ERP.Application.Authentication.LoginService;
 using ERP.Application.Security;
-using ERP.Application.Services;
-using ERP.Domain.Interfaces.Security;
+using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
 using Moq;
 using Xunit;

@@ -1,7 +1,7 @@
 ﻿using System;
 using ERP.Domain.Queries;
 
-namespace ERP.Application.Interfaces.LoginService;
+namespace ERP.Application.Authentication.LoginService;
 
 public interface ILoginService
 {

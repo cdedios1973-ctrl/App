@@ -1,7 +1,7 @@
 ﻿using System;
 //using System.Text.Json.Serialization;
 
-namespace ERP.Application.DTO;
+namespace ERP.Application.Authentication.Dto;
 
 /// <summary>
 /// DTO de la tabla maestra 'UserLogin' (Vista).

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Application.Interfaces.Persistence;
+namespace ERP.Application.DemoSetup.Repository;
 
 /// <summary>
 /// Esta interfaz define la creacion de base de datos de ejemplo.

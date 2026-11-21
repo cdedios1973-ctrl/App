@@ -11,12 +11,15 @@
     <Compile Remove="DDBB\**" />
     <Compile Remove="Deprecated\**" />
     <Compile Remove="Events\**" />
+    <Compile Remove="Messaging\**" />
     <EmbeddedResource Remove="DDBB\**" />
     <EmbeddedResource Remove="Deprecated\**" />
     <EmbeddedResource Remove="Events\**" />
+    <EmbeddedResource Remove="Messaging\**" />
     <None Remove="DDBB\**" />
     <None Remove="Deprecated\**" />
     <None Remove="Events\**" />
+    <None Remove="Messaging\**" />
   </ItemGroup>
 
   <ItemGroup>
