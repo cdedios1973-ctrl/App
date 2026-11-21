@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using ERP.Application.Auth;
+using ERP.Domain.Interfaces.Security;
+using ERP.Infrastructure.Common.Security;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace ERP.Infrastructure.Common.Start.Modules;
+
+internal static class SecurityServicesModule
+{
+    public static IServiceCollection AddSecurity(this IServiceCollection services)
+    {
+        // 1. Seguridad 'WindowsEnvironmentContext' : contenedor de nombre de pc.
+        services.AddSingleton<IEnvironmentContext, WindowsEnvironmentContext>();
+        // 2. Seguridad 'SessionContext' : contenedor de sesion del usuario una vez validado en la base de datos.
+        services.AddSingleton<ISessionContext, SessionContext>();
+
+        return services;
+    }
+}

@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using ERP.Application.Entity;
+using ERP.Application.Interfaces.Persistence;
+using ERP.Infrastructure.Sqlite;
+using ERP.Infrastructure.Sqlite.Installation;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace ERP.Infrastructure.Common.Start.Modules;
+
+internal static class RepositoryServicesModule
+{
+    public static IServiceCollection AddRepositories(this IServiceCollection services)
+    {
+        // 1. 'SqLiteDbInstaller' : Instalador de la base de datos demo.
+        services.AddTransient<ICreateRepository, SqLiteDbInstaller>();
+        // 2. Repositorios R/W.
+        services.AddTransient<IAuthUserReadRepository, SqliteAuthUserRepository>();
+        services.AddTransient<IUserWriteRepository, SqliteUserWriteRepository>();
+
+        return services;
+    }
+}
