@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Views.Presenter.Interfaces;
+namespace ERP.Views.Presenter.Modules.SystemMonitor;
 
 public interface ISystemMonitorView
 {

@@ -1,11 +1,10 @@
 ﻿using System;
 using System.IO;
-
-using ERP.Domain.Interfaces.Files;
+using ERP.Application.Common.Interfaces;
 
 namespace ERP.Infrastructure.Services.Files;
 
-internal sealed class LocalFileSystemChecker : IFileSystemChecker, IFileSystemCreator, IFilePathResolver
+internal sealed class LocalFileSystemChecker : IFileSystemService
 {
     // IFileSystemChecker
     public bool FileExists(string fileName)

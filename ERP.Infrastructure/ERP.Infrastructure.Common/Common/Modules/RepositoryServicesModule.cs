@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Entity;
+using ERP.Application.Modules.Users.Repository;
 using ERP.Application.Authentication.Repository;
 using ERP.Application.DemoSetup.Repository;
 using ERP.Infrastructure.Sqlite;

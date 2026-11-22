@@ -1,7 +1,7 @@
 ﻿using System;
 
 using ERP.Domain.Entity.AppConfig;
-using ERP.Domain.Interfaces.Config;
+using ERP.Application.Common.Interfaces;
 
 namespace ERP.Infrastructure.Services;
 

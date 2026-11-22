@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ERP.Views.Presenter.Interfaces;
+namespace ERP.Views.Presenter.Modules.Login;
 
 public interface ILoginServiceView
 {

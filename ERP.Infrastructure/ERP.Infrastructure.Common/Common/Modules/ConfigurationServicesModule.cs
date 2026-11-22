@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using ERP.Application.Common.Interfaces;
 using ERP.Domain.Entity.AppConfig;
-using ERP.Domain.Interfaces.Config;
 using ERP.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 

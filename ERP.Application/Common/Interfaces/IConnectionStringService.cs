@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Domain.Interfaces.Config;
+namespace ERP.Application.Common.Interfaces;
 
 public interface IConnectionStringService
 {

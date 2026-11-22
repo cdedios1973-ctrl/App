@@ -2,8 +2,8 @@
 using Microsoft.Data.Sqlite;
 //using Microsoft.IdentityModel.Tokens;
 using ERP.Domain.Entity;
-using ERP.Domain.Interfaces.Config;
-using ERP.Application.Entity;
+using ERP.Application.Common.Interfaces;
+using ERP.Application.Modules.Users.Repository;
 
 // DONE : Crear la confianza de emsamblados entre Logica e Infraestructura. para poder poner esta clase internal
 // UPGRADE : Token permission, permission needed >= 2 (Search microsoft documentation security roles).

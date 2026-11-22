@@ -1,34 +1,31 @@
 ﻿using System;
-using System.Threading.Tasks;
 
 using ERP.Application.DemoSetup.Service;
+using ERP.Application.Common.Interfaces;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;
-using ERP.Domain.Interfaces.Files;
-using ERP.Views.Presenter.Interfaces;
 
-namespace ERP.Views.Presenter.SystemMonitor;
+namespace ERP.Views.Presenter.Modules.SystemMonitor;
 
 public sealed class SystemMonitorPresenter
 {
     public event EventHandler? SystemCheckCompleted;
 
     private readonly ISystemMonitorView _systemMonitor;
-    private readonly IFilePathResolver _filePathResolver;
-    private readonly IFileSystemChecker _fileSystemChecker;
+    private readonly IFileSystemService _fileSystemService;
     private readonly IDatabaseConfig _databaseConfig;
     private readonly IDatabaseService _databaseService;
     private readonly IAppStatusNotifier _statusNotifier;
     private bool _repositoryExists;
 
     public SystemMonitorPresenter(ISystemMonitorView systemMonitor,
-        IFilePathResolver filePathResolver, IFileSystemChecker fileSystemChecker,
-        IDatabaseConfig databaseConfig, IDatabaseService databaseService, 
+        IFileSystemService fileSystemService,
+        IDatabaseConfig databaseConfig,
+        IDatabaseService databaseService, 
         IAppStatusNotifier statusNotifier)
     {
         this._systemMonitor = systemMonitor;
-        this._filePathResolver = filePathResolver;
-        this._fileSystemChecker = fileSystemChecker;
+        this._fileSystemService = fileSystemService;
         this._databaseConfig = databaseConfig;
         this._databaseService = databaseService;
         this._statusNotifier = statusNotifier;
@@ -45,9 +42,9 @@ public sealed class SystemMonitorPresenter
     {
         this._statusNotifier.NotifyStatus("Start...  :", " Inicializando la aplicación... ", "Starting");
         this._statusNotifier.NotifyStatus("", " ", "");
-        string file = this._filePathResolver.ResolveFilePath(this._databaseConfig.LocalDatabasePath, this._databaseConfig.DatabaseName);
+        string file = this._fileSystemService.ResolveFilePath(this._databaseConfig.LocalDatabasePath, this._databaseConfig.DatabaseName);
         
-        this._repositoryExists = this._fileSystemChecker.FileExists(file);
+        this._repositoryExists = this._fileSystemService.FileExists(file);
 
         if (!this._repositoryExists)
         {

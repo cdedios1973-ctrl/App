@@ -1,12 +1,11 @@
 ﻿using System;
-using ERP.Application.DTO;
 
-namespace ERP.Application.Interfaces.EntityService;
+namespace ERP.Application.Modules.Users.Service;
 
 /// <summary>
 /// Define las operaciones de lógica de negocio para la gestión de usuarios.
 /// </summary>
-public interface IUserService
+public interface IUserWriteService
 {
     /// <summary>
     /// Registra un nuevo usuario en el sistema tras validar sus datos.

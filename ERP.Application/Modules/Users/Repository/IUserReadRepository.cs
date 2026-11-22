@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.DTO;
 
-namespace ERP.Application.Interfaces.Persistence;
+namespace ERP.Application.Modules.Users.Repository;
 
 /// <summary>
 /// Esta interfaz define la accion básica para leer datos de la tabla User en la base de datos.

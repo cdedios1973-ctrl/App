@@ -8,7 +8,7 @@
 /// [Serializable] obsoleto
 /// </summary>
 
-namespace ERP.Application.DTO;
+namespace ERP.Application.Modules.Users;
 
 //[Serializable()]
 public sealed class UserDto

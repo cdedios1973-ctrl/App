@@ -3,12 +3,10 @@ using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 
 using ERP.Infrastructure.Common.Start;
-using ERP.Views.Presenter.Interfaces;
-using ERP.Views.Presenter.Login;
-using ERP.Views.Presenter.SystemMonitor;
+using ERP.Views.Presenter.Modules.Login;
+using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.WinForms.UI.Views.Main;
-using ERP.Views.WinForms.UI.Views.Telemetry;
-using System.Runtime.CompilerServices;
+using ERP.Views.WinForms.UI.Views.SystemMonitor;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -24,8 +22,8 @@ internal static class Program
         {
             // --> Crear el contenedor de servicios <--
             var services = new ServiceCollection();
-
-            new ApplicationStart(services).Initialize();
+            
+            services.AddInfrastructure(); //new ApplicationStart(services).Initialize();
 
             // Formulario : Login
             services.AddScoped<FrmLoginService>();

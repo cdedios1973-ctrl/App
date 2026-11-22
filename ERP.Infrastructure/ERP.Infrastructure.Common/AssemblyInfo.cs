@@ -5,4 +5,4 @@
 
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("ERP.Views.WinForms.UI")]
+[assembly: InternalsVisibleTo("ERP.Application.Tests")]

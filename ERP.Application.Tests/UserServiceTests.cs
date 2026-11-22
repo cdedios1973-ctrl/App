@@ -1,7 +1,7 @@
 ﻿using System;
-using ERP.Application.DTO;
-using ERP.Application.Entity;
-using ERP.Application.Services.Entities;
+using ERP.Application.Modules.Users;
+using ERP.Application.Modules.Users.Repository;
+using ERP.Application.Modules.Users.Service;
 using ERP.Domain.Entity;
 using Moq;
 using Xunit;
@@ -11,18 +11,18 @@ namespace ERP.Application.Tests.Services
     public class UserServiceTests
     {
         private readonly Mock<IUserWriteRepository> _mockRepository;
-        private readonly UserService _userService;
+        private readonly UserWriteService _userService;
 
         public UserServiceTests()
         {
             _mockRepository = new Mock<IUserWriteRepository>();
-            _userService = new UserService(_mockRepository.Object);
+            _userService = new UserWriteService(_mockRepository.Object);
         }
 
         [Fact]
         public void Constructor_WhenRepositoryIsNull_ShouldThrowArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new UserService(null!));
+            Assert.Throws<ArgumentNullException>(() => new UserWriteService(null!));
         }
 
         [Fact]

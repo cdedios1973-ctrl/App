@@ -1,20 +1,19 @@
 ﻿//using Microsoft.IdentityModel.Tokens;
 using System;
 using ERP.Domain.Entity;
-using ERP.Application.DTO;
-using ERP.Application.Interfaces.EntityService;
-using ERP.Application.Entity;
+using ERP.Application.Modules.Users.Repository;
 
-// TODO : Aqui es donde debo implementar la seguridad
+
+// TODO : Aqui es donde implementar la seguridad
 // TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
-namespace ERP.Application.Services.Entities;
+namespace ERP.Application.Modules.Users.Service;
 
-public sealed class UserService : IUserService
+public sealed class UserWriteService : IUserWriteService
 {
     private const string INCORRECT_PARAM = "Parámetros incorrectos.";
     private readonly IUserWriteRepository _userRepository;
 
-    public UserService(IUserWriteRepository userReposity)
+    public UserWriteService(IUserWriteRepository userReposity)
     {
         if (userReposity == null)
             throw new ArgumentNullException(nameof(userReposity));
@@ -29,7 +28,7 @@ public sealed class UserService : IUserService
 
         // Si hubiese que realizar calculos seria aqui.
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-        return this._userRepository.Insert(userEntity);
+        return _userRepository.Insert(userEntity);
     }
 
     public bool UpdateUser(UserDto user)
@@ -40,7 +39,7 @@ public sealed class UserService : IUserService
         // TODO : Comprobar que campos son los obigatorios y cuales no se deben de cambiar, p.e. NIF o identificativo único
 
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-        return this._userRepository.Update(userEntity);
+        return _userRepository.Update(userEntity);
     }
 
     public bool DeleteUser(UserDto user)
@@ -52,7 +51,7 @@ public sealed class UserService : IUserService
         if (user.Id > 0)
         {
             User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-            isSuccess = this._userRepository.Delete(userEntity);
+            isSuccess = _userRepository.Delete(userEntity);
         }
         return isSuccess;
     }

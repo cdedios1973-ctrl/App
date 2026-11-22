@@ -1,10 +1,11 @@
-﻿using ERP.Views.Presenter.Interfaces;
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace ERP.Views.WinForms.UI.Views.Telemetry;
+using ERP.Views.Presenter.Modules.SystemMonitor;
+
+namespace ERP.Views.WinForms.UI.Views.SystemMonitor;
 
 public partial class FrmSystemMonitor : Form, ISystemMonitorView
 {

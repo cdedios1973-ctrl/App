@@ -4,8 +4,7 @@ using System.Linq;
 using ERP.Application.Authentication.LoginService;
 using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
-using ERP.Views.Presenter.Interfaces;
-using ERP.Views.Presenter.Login;
+using ERP.Views.Presenter.Modules.Login;
 using Moq;
 using Xunit;
 

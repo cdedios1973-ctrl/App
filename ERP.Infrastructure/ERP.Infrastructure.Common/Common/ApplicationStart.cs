@@ -4,18 +4,11 @@ using ERP.Infrastructure.Common.Start.Modules;
 
 namespace ERP.Infrastructure.Common.Start;
 
-internal sealed class ApplicationStart
+public static class ApplicationStart
 {
-    private readonly IServiceCollection _services;
-    
-    public ApplicationStart(IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
-        this._services = services;
-    }
-
-    public void Initialize()
-    {
-        this._services
+        return services
             .AddInternalTools()
             .AddSecurity()
             .AddConfiguration()

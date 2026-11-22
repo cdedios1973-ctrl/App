@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 using Microsoft.Data.Sqlite;
-
 using ERP.Application.DemoSetup.Repository;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Events;

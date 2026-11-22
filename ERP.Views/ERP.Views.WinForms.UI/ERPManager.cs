@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Threading.Tasks;
 
-using ERP.Views.Presenter.Login;
-using ERP.Views.Presenter.SystemMonitor;
+using ERP.Views.Presenter.Modules.Login;
+using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.WinForms.UI.Views.Main;
-using ERP.Views.WinForms.UI.Views.Telemetry;
+using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ERP.Views.WinForms.UI;

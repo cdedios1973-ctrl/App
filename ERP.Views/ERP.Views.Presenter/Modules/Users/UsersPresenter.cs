@@ -1,21 +1,19 @@
 ﻿using System;
+using ERP.Application.Modules.Users;
+using ERP.Application.Modules.Users.Service;
 
-using ERP.Application.DTO;
-using ERP.Application.Interfaces.EntityService;
-
-namespace ERP.UI.Presenters;
-
-public class UserPresenter
+namespace ERP.Views.Presenter.Modules.Users;
+public class UsersPresenter
 {
-    private readonly IUserService _userService;
+    private readonly IUserWriteService _userService;
     // TODO : Interfaz para la vista IUserView -> CRUD + Cerrar.
 
-    public UserPresenter(IUserService userService)
+    public UsersPresenter(IUserWriteService userService)
     {
         if(userService == null)
             throw new ArgumentNullException(nameof(userService));
 
-        this._userService = userService;
+        _userService = userService;
     }
 
     // TODO : Mover la validacion a Application.

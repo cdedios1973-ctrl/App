@@ -3,12 +3,11 @@
 using ERP.Application.Authentication.LoginService;
 using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
-using ERP.Views.Presenter.Interfaces;
 
 /// <summary>
 /// Presnter: Layer responsible for communicating view requests to Application calls
 /// </summary>
-namespace ERP.Views.Presenter.Login;
+namespace ERP.Views.Presenter.Modules.Login;
 
 internal sealed class LoginServicePresenter
 {

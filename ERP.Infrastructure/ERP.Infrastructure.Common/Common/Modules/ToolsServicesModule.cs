@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using ERP.Application.Common.Interfaces;
 using ERP.Domain.Events;
-using ERP.Domain.Interfaces.Files;
 using ERP.Infrastructure.Services.Files;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -13,9 +13,7 @@ internal static class ToolsServicesModule
     {
         // 1. LocalFileSystemChecker : Encargado de buscar rutas, y crear directorio inicial
         services.AddSingleton<LocalFileSystemChecker>();
-        services.AddSingleton<IFileSystemChecker>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
-        services.AddSingleton<IFileSystemCreator>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
-        services.AddSingleton<IFilePathResolver>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
+        services.AddSingleton<IFileSystemService>(sp => sp.GetRequiredService<LocalFileSystemChecker>());
         // 2. AppStatusNotifier : Encargado de notificar mensajes al instalador
         services.AddSingleton<IAppStatusNotifier, AppStatusNotifier>();
 

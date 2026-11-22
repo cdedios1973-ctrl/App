@@ -1,4 +1,4 @@
-﻿namespace ERP.Views.WinForms.UI.Views.Telemetry
+﻿namespace ERP.Views.WinForms.UI.Views.SystemMonitor
 {
     partial class FrmSystemMonitor
     {
