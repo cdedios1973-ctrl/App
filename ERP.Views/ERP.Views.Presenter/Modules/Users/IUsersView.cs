@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using ERP.Application.Modules.Users;
 
-namespace ERP.Views.Presenter.Modules.Login;
+namespace ERP.Views.Presenter.Modules.Users;
 
-public interface IUserView
+public interface IUsersView
 {
     // 1. Datos que la Vista expone al Presenter (GET)
     //string User { get; }
@@ -12,7 +12,7 @@ public interface IUserView
 
     // Datos de filtro que el usuario escribió en la UI
     string FilterText { get; }
-    bool OnlyActiveUsers { get; }
+    int OnlyActiveUsers { get; }
 
     UserDto SelectedUser { get; }
 

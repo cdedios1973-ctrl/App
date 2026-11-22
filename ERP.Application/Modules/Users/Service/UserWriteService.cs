@@ -38,7 +38,7 @@ public sealed class UserWriteService : IUserWriteService
         // if(this._this._userReadRepository.Exist(new UserQuery(user.CountryIdentity));
         //return OperationResult.Failure("Ya existe un usuario con este Identificador.");
 
-        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
+        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
         bool suceess = this._userRepository.Insert(userEntity);
 
         return suceess
@@ -57,7 +57,7 @@ public sealed class UserWriteService : IUserWriteService
 
         // TODO : bloquear en la vista los datos que no son editables,
         // ademas en repositorio se elimina del sqlitecommand los campos no editables.
-        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
+        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
         bool suceess = this._userRepository.Update(entity);
 
         return suceess
@@ -76,7 +76,7 @@ public sealed class UserWriteService : IUserWriteService
         bool suceess = false;
         if (user.Id > 0)
         {
-            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
+            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
             suceess = this._userRepository.Delete(userEntity);
         }
         return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");

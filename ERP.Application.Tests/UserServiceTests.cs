@@ -45,7 +45,7 @@ namespace ERP.Application.Tests.Services
         {
             // Arrange: Simulamos usuario no logueado (ID = 0)
             _mockSessionContext.Setup(s => s.GetCurrentUserId()).Returns(0);
-            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z");
+            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", 1);
 
             // Act
             OperationResult result = _userService.InsertUser(dto);
@@ -69,7 +69,7 @@ namespace ERP.Application.Tests.Services
         public void InsertUser_WithValidDto_ShouldCallRepositoryInsertAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z");
+            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", 0);
             _mockRepository.Setup(r => r.Insert(It.IsAny<User>())).Returns(true);
 
             // Act
@@ -101,7 +101,7 @@ namespace ERP.Application.Tests.Services
         public void UpdateUser_WithValidDto_ShouldCallRepositoryUpdateAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(5, "Luis", "Pérez", "Av. Andalucía 4", "87654321X");
+            var dto = new UserDto(5, "Luis", "Pérez", "Av. Andalucía 4", "87654321X", 1);
             _mockRepository.Setup(r => r.Update(It.IsAny<User>())).Returns(true);
 
             // Act
@@ -124,7 +124,7 @@ namespace ERP.Application.Tests.Services
         public void DeleteUser_WhenIdIsZeroOrNegative_ShouldReturnFailureAndNotCallRepository(long invalidId)
         {
             // Arrange
-            var dto = new UserDto(invalidId, "Test", "User", "Dirección", "00000000T");
+            var dto = new UserDto(invalidId, "Test", "User", "Dirección", "00000000T", 1);
 
             // Act
             OperationResult result = _userService.DeleteUser(dto);
@@ -138,7 +138,7 @@ namespace ERP.Application.Tests.Services
         public void DeleteUser_WithValidId_ShouldCallRepositoryDeleteAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(10, "Elena", "Ruiz", "Plaza Nueva 2", "11223344A");
+            var dto = new UserDto(10, "Elena", "Ruiz", "Plaza Nueva 2", "11223344A", 1);
             _mockRepository.Setup(r => r.Delete(It.IsAny<User>())).Returns(true);
 
             // Act

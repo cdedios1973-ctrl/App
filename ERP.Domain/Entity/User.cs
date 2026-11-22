@@ -14,14 +14,16 @@ namespace ERP.Domain.Entity
         private readonly string _surname;
         private readonly string _address;
         private readonly string _countryIdentity;
+        private readonly int _active;
 
-        public User(long id, string name, string surname, string address, string countryIdentity) 
+        public User(long id, string name, string surname, string address, string countryIdentity, int active) 
         {
             this._id = id;
             this._name = name;
             this._surname = surname;
             this._address = address;
             this._countryIdentity = countryIdentity;
+            this._active = active;
         }
 
         public long Id
@@ -38,5 +40,8 @@ namespace ERP.Domain.Entity
 
         public string CountryIdentity
         { get { return this._countryIdentity; } }
+        public int Active
+        { get { return this.Active; } }
+
     }
 }

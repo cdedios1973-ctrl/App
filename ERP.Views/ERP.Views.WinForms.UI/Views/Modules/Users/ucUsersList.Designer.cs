@@ -39,6 +39,7 @@
             icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             lblTitle = new Label();
             chkActive = new CheckBox();
+            btnFilter = new Button();
             flpAdmin.SuspendLayout();
             SuspendLayout();
             // 
@@ -118,7 +119,7 @@
             txtFilter.ForeColor = Color.FromArgb(64, 64, 64);
             txtFilter.Location = new Point(408, 40);
             txtFilter.Name = "txtFilter";
-            txtFilter.Size = new Size(234, 20);
+            txtFilter.Size = new Size(188, 20);
             txtFilter.TabIndex = 16;
             // 
             // lblSearch
@@ -128,11 +129,11 @@
             lblSearch.FlatStyle = FlatStyle.Flat;
             lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSearch.ForeColor = Color.DimGray;
-            lblSearch.Location = new Point(302, 41);
+            lblSearch.Location = new Point(322, 41);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(100, 17);
+            lblSearch.Size = new Size(80, 17);
             lblSearch.TabIndex = 17;
-            lblSearch.Text = "🔍 buscar:";
+            lblSearch.Text = "buscar:";
             lblSearch.TextAlign = ContentAlignment.MiddleRight;
             // 
             // icardUser1
@@ -161,7 +162,7 @@
             chkActive.CheckState = CheckState.Checked;
             chkActive.FlatStyle = FlatStyle.Flat;
             chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkActive.Location = new Point(648, 39);
+            chkActive.Location = new Point(643, 37);
             chkActive.Name = "chkActive";
             chkActive.Size = new Size(88, 22);
             chkActive.TabIndex = 21;
@@ -169,11 +170,21 @@
             chkActive.TextAlign = ContentAlignment.MiddleCenter;
             chkActive.UseVisualStyleBackColor = false;
             // 
+            // btnFilter
+            // 
+            btnFilter.Location = new Point(602, 37);
+            btnFilter.Name = "btnFilter";
+            btnFilter.Size = new Size(35, 23);
+            btnFilter.TabIndex = 22;
+            btnFilter.Text = "🔍";
+            btnFilter.UseVisualStyleBackColor = true;
+            // 
             // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            Controls.Add(btnFilter);
             Controls.Add(chkActive);
             Controls.Add(lblTitle);
             Controls.Add(icardUser1);
@@ -203,5 +214,6 @@
         private CheckBox chkActive;
         private ItemCards.Admin.icardListUser icardListUser1;
         private ItemCards.Admin.icardListUser icardListUser2;
+        private Button btnFilter;
     }
 }

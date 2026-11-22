@@ -1,11 +1,11 @@
-﻿using System;
-using System.Threading.Tasks;
-
-using ERP.Views.Presenter.Modules.Login;
+﻿using ERP.Views.Presenter.Modules.Login;
+using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Threading.Tasks;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -42,6 +42,7 @@ internal class ERPManager : ApplicationContext
 
         frmMonitor.Show();
     }
+    
     // Login Service Form
     private void ShowLogin()
     {
@@ -66,11 +67,13 @@ internal class ERPManager : ApplicationContext
 
         frmLogin.Show();
     }
+
     // MDI Parent
     private void ShowMain()
     {
         var scope = this._serviceProvider.CreateScope();
         var principal = scope.ServiceProvider.GetRequiredService<FrmMain>();
+        //var principalPresenter = scope.ServiceProvider.GetRequiredService<MainPresenter>();
 
         principal.FormClosed += (s, args) =>
         {
@@ -80,5 +83,24 @@ internal class ERPManager : ApplicationContext
 
         principal.Show();
     }
+    /*
+    private void ShowMain()
+    {
+        var scope = this._serviceProvider.CreateScope();
+        var principal = scope.ServiceProvider.GetRequiredService<FrmMain>();
+        _ = scope.ServiceProvider.GetRequiredService<MainPresenter>(); // Se instancia, se suscribe a FrmMain y abre Dashboard
+
+        principal.FormClosed += (s, args) =>
+        {
+            scope.Dispose(); // Ejecuta automáticamente MainPresenter.Dispose() y cierra todos los sub-scopes abiertos
+            ExitThread();
+        };
+
+        principal.Show();
+    }
+
+
+    */
+
 
 }

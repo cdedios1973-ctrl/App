@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Modules\Main\MainPresenter.cs" />
+  </ItemGroup>
+	
+  <ItemGroup>
     <ProjectReference Include="..\..\ERP.Application\ERP.Application.csproj" />
     <ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />
   </ItemGroup>

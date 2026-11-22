@@ -18,6 +18,7 @@ public sealed class UserDto
     private readonly string _surname;
     private readonly string _address;
     private readonly string _countryIdentity;
+    private readonly int _active;
 
     public long Id
     { get { return this._id; } }
@@ -29,21 +30,25 @@ public sealed class UserDto
     { get { return this._address; } }
     public string CountryIdentity
     { get { return this._countryIdentity; } }
+    public int Active
+    { get { return this._active; } }
 
     /// <summary>
     /// Inicializa una nueva instancia de la clase <see cref="UserDto"/>.
     /// </summary>
     /// <param name="id">User.Id (PK)</param>
-    /// <param name="name">User.Name</param>
-    /// <param name="surname">User.Surname</param>
+    /// <param name="name">User.Name (++)</param>
+    /// <param name="surname">User.Surname (++)</param>
     /// <param name="address">User.Address</param>
-    /// <param name="countryIdentity">User.CountryIdentity</param>
-    public UserDto(long id, string name, string surname, string address, string countryIdentity) 
+    /// <param name="countryIdentity">User.CountryIdentity (*)</param>
+    /// <param name="active">User.Active</param>
+    public UserDto(long id, string name, string surname, string address, string countryIdentity, int active) 
     {
         this._id = id;
         this._name = name;
         this._surname = surname;
         this._address = address;
         this._countryIdentity = countryIdentity;
+        this._active = active;
     }
 }

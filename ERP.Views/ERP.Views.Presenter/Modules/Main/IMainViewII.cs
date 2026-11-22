@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace ERP.Views.Presenter.Main;
 
-public interface IMainView
+public interface IMainViewII
 {
     // Eventos que la Vista dispara hacia el Presenter
     event EventHandler OnLoadView;

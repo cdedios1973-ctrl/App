@@ -16,14 +16,15 @@ public class UserReadService : IUserReadService
         this._userReadRepository = userReadRepository;
     }
 
-    public List<UserDto>? GetUsers(string filter, bool onlyActive)
+    public List<UserDto>? GetUsers(string filter, int onlyActive)
     {
         if(!this._sessionContext.IsAuthenticated)
             throw new UnauthorizedAccessException("El usuario no tiene permisos a este área, contacte con el Administrador del sistema.");
 
         // TODO: añadir campo a la base de datos si el usuario esta activo no.
         // TODO: hara falta el UserQuery...
-        var userDto = new UserDto(0, "", filter, "", "");
+
+        var userDto = new UserDto(0, "", filter, "", "", onlyActive);
 
         return this._userReadRepository.Find(userDto);
     }
