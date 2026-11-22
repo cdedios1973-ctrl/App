@@ -1,4 +1,5 @@
 ﻿using System;
+using ERP.Application.Common;
 
 namespace ERP.Application.Modules.Users.Service;
 
@@ -12,19 +13,20 @@ public interface IUserWriteService
     /// </summary>
     /// <param name="user">Objeto DTO con los datos del usuario a crear.</param>
     /// <returns>Devuelve verdadero si la operación es satisfactoria, falso en caso contrario.</returns>
-    bool InsertUser(UserDto user);
+    OperationResult InsertUser(UserDto user);
 
     /// <summary>
     /// Modifica un usuario en el sistema tras validar sus datos.
     /// </summary>
     /// <param name="user">Objeto DTO con los datos del usuario a modificar.</param>
     /// <returns>Devuelve verdadero si la operación es satisfactoria, falso en caso contrario.</returns>
-    bool UpdateUser(UserDto user);
+    OperationResult UpdateUser(UserDto user);
 
     /// <summary>
     /// Elimina un usuario en el sistema tras validar sus datos.
     /// </summary>
     /// <param name="user">Objeto DTO con los datos del usuario a eliminar.</param>
     /// <returns>Devuelve verdadero si la operación es satisfactoria, falso en caso contrario.</returns>
-    bool DeleteUser(UserDto user);
+    OperationResult DeleteUser(UserDto user);
+
 }

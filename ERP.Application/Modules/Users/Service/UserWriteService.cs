@@ -1,58 +1,104 @@
-﻿//using Microsoft.IdentityModel.Tokens;
-using System;
-using ERP.Domain.Entity;
+﻿using System;
+using System.Security;
+using ERP.Application.Common;
 using ERP.Application.Modules.Users.Repository;
+using ERP.Domain.Entity;
+using ERP.Domain.Interfaces.Authentication;
 
-
-// TODO : Aqui es donde implementar la seguridad
-// TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único), aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
+// Applying : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
+//          aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
 namespace ERP.Application.Modules.Users.Service;
 
 public sealed class UserWriteService : IUserWriteService
 {
-    private const string INCORRECT_PARAM = "Parámetros incorrectos.";
     private readonly IUserWriteRepository _userRepository;
+    private readonly ISessionContext _sessionContext;
 
-    public UserWriteService(IUserWriteRepository userReposity)
+    public UserWriteService(IUserWriteRepository userReposity, ISessionContext sessionContext)
     {
         if (userReposity == null)
             throw new ArgumentNullException(nameof(userReposity));
 
-        _userRepository = userReposity;
+        if(sessionContext == null) 
+            throw new SecurityException(nameof(sessionContext));
+
+        this._sessionContext = sessionContext;
+        this._userRepository = userReposity;
     }
 
-    public bool InsertUser(UserDto user)
+    public OperationResult InsertUser(UserDto user)
     {
-        if (user == null)
-            throw new ArgumentException(nameof(user), INCORRECT_PARAM);
+        if(this._sessionContext.GetCurrentUserId() <= 0)
+            return OperationResult.Failure("Usuario sin permisos");
 
-        // Si hubiese que realizar calculos seria aqui.
+        var validation = CheckDtoValidation(user);
+        if (validation.Count > 0)
+            return OperationResult.Failure(validation);
+
+        // if(this._this._userReadRepository.Exist(new UserQuery(user.CountryIdentity));
+        //return OperationResult.Failure("Ya existe un usuario con este Identificador.");
+
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-        return _userRepository.Insert(userEntity);
+        bool suceess = this._userRepository.Insert(userEntity);
+
+        return suceess
+            ? OperationResult.Success()
+            : OperationResult.Failure("No se pudo guardar el usuario en la base de datos.");
     }
 
-    public bool UpdateUser(UserDto user)
+    public OperationResult UpdateUser(UserDto user)
     {
-        if (user == null)
-            throw new ArgumentException(nameof(user), INCORRECT_PARAM);
+        if (this._sessionContext.GetCurrentUserId() <= 0)
+            return OperationResult.Failure("Usuario sin permisos");
 
-        // TODO : Comprobar que campos son los obigatorios y cuales no se deben de cambiar, p.e. NIF o identificativo único
+        var validation = CheckDtoValidation(user);
+        if (validation.Count > 0)
+            return OperationResult.Failure(validation);
 
-        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-        return _userRepository.Update(userEntity);
+        // TODO : bloquear en la vista los datos que no son editables,
+        // ademas en repositorio se elimina del sqlitecommand los campos no editables.
+        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
+        bool suceess = this._userRepository.Update(entity);
+
+        return suceess
+            ? OperationResult.Success()
+            : OperationResult.Failure("No se pudo guardar en la base de datos.");
     }
 
-    public bool DeleteUser(UserDto user)
+    public OperationResult DeleteUser(UserDto user)
     {
-        if (user == null)
-            throw new ArgumentException(nameof(user), INCORRECT_PARAM);
+        if (this._sessionContext.GetCurrentUserId() <= 0)
+            return OperationResult.Failure("Usuario sin permisos");
 
-        bool isSuccess = false;
+        if (user == null || user.Id <= 0)
+            return OperationResult.Failure("El usuario seleccionado no es válido para eliminar.");
+
+        bool suceess = false;
         if (user.Id > 0)
         {
             User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity);
-            isSuccess = _userRepository.Delete(userEntity);
+            suceess = this._userRepository.Delete(userEntity);
         }
-        return isSuccess;
+        return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");
+    }
+
+    private static List<string> CheckDtoValidation(UserDto user)
+    {
+        var errors = new List<string>();
+        if (user == null)
+        {
+            errors.Add("Los datos del usuario no pueden ser nulos.");
+            return errors;
+        }
+        if (string.IsNullOrWhiteSpace(user.Name))
+            errors.Add("El nombre es obligatorio.");
+
+        if (string.IsNullOrWhiteSpace(user.Surname))
+            errors.Add("El apellido es obligatorio.");
+
+        if (string.IsNullOrWhiteSpace(user.CountryIdentity))
+            errors.Add("El 'DNI / NIF / CIF' es obligatorio.");
+
+        return errors;
     }
 }

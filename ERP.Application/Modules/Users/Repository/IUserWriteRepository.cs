@@ -1,5 +1,6 @@
 ﻿using System;
 using ERP.Domain.Entity;
+using ERP.Application.Common;
 
 namespace ERP.Application.Modules.Users.Repository;
 

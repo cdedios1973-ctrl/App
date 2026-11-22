@@ -1,6 +1,7 @@
-﻿using System;
+﻿using ERP.Application.Common;
 using ERP.Application.Modules.Users;
 using ERP.Application.Modules.Users.Service;
+using System;
 
 namespace ERP.Views.Presenter.Modules.Users;
 public class UsersPresenter
@@ -13,48 +14,25 @@ public class UsersPresenter
         if(userService == null)
             throw new ArgumentNullException(nameof(userService));
 
-        _userService = userService;
+        this._userService = userService;
     }
-
-    // TODO : Mover la validacion a Application.
+    
     /// <summary>
-    /// Procesa el registro acumulando estados en una lista.
+    /// 
     /// </summary>
-    public List<string> ExecuteRegister(UserDto userRawData)
+    public void ExecuteRegister(UserDto userRawData)
     {
-        var errors = new List<string>();
 
-        // 1. Validaciones en memoria (Fail-Fast de negocio)
-        if (userRawData == null)
+        OperationResult result = _userService.InsertUser(userRawData);
+
+        if (result.IsSuccess)
         {
-            errors.Add("Los datos del usuario no pueden ser nulos.");
-            return errors;
+            // this._view.
+            // Todo fue bien: avisar a la vista de que se guardó
         }
-
-        if (string.IsNullOrWhiteSpace(userRawData.Name))
-            errors.Add("El nombre es obligatorio.");
-
-        if (string.IsNullOrWhiteSpace(userRawData.Surname))
-            errors.Add("El apellido es obligatorio.");
-
-        // Si hay errores de entrada, frena antes de tocar la red local
-        if (errors.Count > 0)
-            return errors;
-
-        // 2. Persistencia protegida contra fallos físicos de la intranet
-        try
+        else
         {
-            bool success = _userService.InsertUser(userRawData);
-
-            if (success)
-                errors.Add("Operacion de guardado correcto.");
-            else
-                errors.Add("Operacion de guardado incorrecto: El servidor rechazó el registro.");
+            // Algo falló: pasar result.Errors a la vista para pintarlos
         }
-        catch (Exception ex)
-        {
-            errors.Add("Operacion de guardado incorrecto: " + ex.Message);
-        }
-        return errors;
     }
 }
