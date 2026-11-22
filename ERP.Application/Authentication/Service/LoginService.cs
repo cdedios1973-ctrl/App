@@ -6,7 +6,7 @@ using ERP.Application.Authentication.Repository;
 
 namespace ERP.Application.Authentication.LoginService;
 
-// TODO : Crear carpeta Application/Exceptions // Excepción Personalizada de Negocio
+// TODO : Cambiar BusinessRuleException por OperationResult.
 public class BusinessRuleException : Exception
 {
     public BusinessRuleException(string message) : base(message) { }
@@ -41,7 +41,7 @@ public class LoginService : ILoginService
             throw new BusinessRuleException(msg);
         }
 
-        var result = _authRepository.Find(user);
+        var result = this._authRepository.Find(user);
 
         if (result == null || !PasswordHasher.Verify(user.Password, result.PasswordHash) ||
             result.MachineName != this._environmentContext.GetMachineIdentity())

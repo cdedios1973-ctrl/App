@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ERP.Domain.Queries;
+using System;
 using System.Collections.Generic;
 
 namespace ERP.Application.Modules.Users.Repository;
@@ -11,8 +12,8 @@ public interface IUserReadRepository
     /// <summary>
     /// Lee registro de usuario. Requiere nivel de permiso 1 o superior.
     /// </summary>
-    /// <param name="user">El filtro.</param>
+    /// <param name="dto">El filtro.</param>
     /// <returns>Devuelve una lista de usuarios (dto).</returns>
-    public List<UserDto> UserQueryRepository(UserDto user);
+    public List<UserDto>? Find(UserDto dto);
 
 }

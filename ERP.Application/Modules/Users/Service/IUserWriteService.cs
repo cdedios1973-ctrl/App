@@ -25,7 +25,7 @@ public interface IUserWriteService
     /// <summary>
     /// Elimina un usuario en el sistema tras validar sus datos.
     /// </summary>
-    /// <param name="user">Objeto DTO con los datos del usuario a eliminar.</param>
+    /// <param name="user">Objeto DTO con los datos del usuario a eliminar, por Id.</param>
     /// <returns>Devuelve verdadero si la operación es satisfactoria, falso en caso contrario.</returns>
     OperationResult DeleteUser(UserDto user);
 

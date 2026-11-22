@@ -30,15 +30,15 @@
         {
             btnClose = new Button();
             flpAdmin = new FlowLayoutPanel();
+            icardListUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
+            icardListUser2 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
             lblSep001 = new Label();
             lblWindow001 = new Label();
-            txtSearch = new TextBox();
+            txtFilter = new TextBox();
             lblSearch = new Label();
             icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             lblTitle = new Label();
             chkActive = new CheckBox();
-            icardListUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
-            icardListUser2 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
             flpAdmin.SuspendLayout();
             SuspendLayout();
             // 
@@ -69,6 +69,22 @@
             flpAdmin.Size = new Size(608, 478);
             flpAdmin.TabIndex = 13;
             // 
+            // icardListUser1
+            // 
+            icardListUser1.BackColor = Color.White;
+            icardListUser1.Location = new Point(18, 23);
+            icardListUser1.Name = "icardListUser1";
+            icardListUser1.Size = new Size(69, 113);
+            icardListUser1.TabIndex = 0;
+            // 
+            // icardListUser2
+            // 
+            icardListUser2.BackColor = Color.White;
+            icardListUser2.Location = new Point(93, 23);
+            icardListUser2.Name = "icardListUser2";
+            icardListUser2.Size = new Size(69, 113);
+            icardListUser2.TabIndex = 1;
+            // 
             // lblSep001
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -93,17 +109,17 @@
             lblWindow001.Text = "Añadir ";
             lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // txtSearch
+            // txtFilter
             // 
-            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            txtSearch.BackColor = Color.LightGray;
-            txtSearch.BorderStyle = BorderStyle.None;
-            txtSearch.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.ForeColor = Color.FromArgb(64, 64, 64);
-            txtSearch.Location = new Point(408, 40);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(234, 20);
-            txtSearch.TabIndex = 16;
+            txtFilter.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtFilter.BackColor = Color.LightGray;
+            txtFilter.BorderStyle = BorderStyle.None;
+            txtFilter.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtFilter.ForeColor = Color.FromArgb(64, 64, 64);
+            txtFilter.Location = new Point(408, 40);
+            txtFilter.Name = "txtFilter";
+            txtFilter.Size = new Size(234, 20);
+            txtFilter.TabIndex = 16;
             // 
             // lblSearch
             // 
@@ -153,22 +169,6 @@
             chkActive.TextAlign = ContentAlignment.MiddleCenter;
             chkActive.UseVisualStyleBackColor = false;
             // 
-            // icardListUser1
-            // 
-            icardListUser1.BackColor = Color.White;
-            icardListUser1.Location = new Point(18, 23);
-            icardListUser1.Name = "icardListUser1";
-            icardListUser1.Size = new Size(69, 113);
-            icardListUser1.TabIndex = 0;
-            // 
-            // icardListUser2
-            // 
-            icardListUser2.BackColor = Color.White;
-            icardListUser2.Location = new Point(93, 23);
-            icardListUser2.Name = "icardListUser2";
-            icardListUser2.Size = new Size(69, 113);
-            icardListUser2.TabIndex = 1;
-            // 
             // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -177,7 +177,7 @@
             Controls.Add(chkActive);
             Controls.Add(lblTitle);
             Controls.Add(icardUser1);
-            Controls.Add(txtSearch);
+            Controls.Add(txtFilter);
             Controls.Add(lblSearch);
             Controls.Add(lblWindow001);
             Controls.Add(btnClose);
@@ -196,7 +196,7 @@
         private FlowLayoutPanel flpAdmin;
         private Label lblSep001;
         private Label lblWindow001;
-        private TextBox txtSearch;
+        private TextBox txtFilter;
         private Label lblSearch;
         private ItemCards.icardUser icardUser1;
         private Label lblTitle;
