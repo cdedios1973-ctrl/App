@@ -1,12 +1,12 @@
-﻿using System;
-using System.Windows.Forms;
-using Microsoft.Extensions.DependencyInjection;
-
-using ERP.Infrastructure.Common.Start;
+﻿using ERP.Infrastructure.Common.Start;
 using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.SystemMonitor;
+using ERP.Views.WinForms.UI.Controls.Entity;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -34,6 +34,12 @@ internal static class Program
             services.AddScoped<FrmSystemMonitor>();
             services.AddScoped<ISystemMonitorView>(provider => provider.GetRequiredService<FrmSystemMonitor>());
             services.AddTransient<SystemMonitorPresenter>();
+
+            // Formulario : Mantenimiento de Usuario
+            services.AddScoped<ucUsersList>();
+            //services.AddScoped<IUsersView>(provider => provider.GetRequiredService<ucUsersList>());
+            //services.AddTransient<UsersPresenter>();
+
 
             // TODO : falta el presenter / interfaz
             // Formulario : Principal
