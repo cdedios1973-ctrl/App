@@ -1,4 +1,7 @@
-﻿using System;
+﻿using ERP.Application.Modules.Users;
+using ERP.Views.Presenter.Modules.Users;
+using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,9 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
-using ERP.Application.Modules.Users;
-using ERP.Views.Presenter.Modules.Users;
 
 // TODO : quitar el dto de application por querydto.
 namespace ERP.Views.WinForms.UI.Controls.Entity
@@ -37,10 +37,27 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
 
         public void SetUsersList(List<UserDto> users)
         {
+            while (flpAdmin.Controls.Count > 0) flpAdmin.Controls[0].Dispose();
             flpAdmin.Controls.Clear();
 
             if (users == null) return;
 
+            foreach (var user in users)
+            {
+                var card = new icardListUser();
+                card.SetUserData($"{user.Surname}\n{user.Name}", user);
+
+                card.Click += (s, e) =>
+                {
+                    _selectedUser = user;
+                    // Aquí luego dispararás el evento para abrir el detalle/edición si quieres
+                };
+
+                
+                flpAdmin.Controls.Add(card);
+            }
+
+            /*
             foreach (var user in users)
             {
                 var btn = new Button
@@ -56,6 +73,8 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
 
                 flpAdmin.Controls.Add(btn);
             }
+            */
+
         }
 
         public void LoadUserForm(UserDto userDto)

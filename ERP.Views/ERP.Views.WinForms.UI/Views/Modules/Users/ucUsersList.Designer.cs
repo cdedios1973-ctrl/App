@@ -30,8 +30,6 @@
         {
             btnClose = new Button();
             flpAdmin = new FlowLayoutPanel();
-            icardListUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
-            icardListUser2 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardListUser();
             lblSep001 = new Label();
             lblWindow001 = new Label();
             txtFilter = new TextBox();
@@ -40,7 +38,8 @@
             lblTitle = new Label();
             chkActive = new CheckBox();
             btnFilter = new Button();
-            flpAdmin.SuspendLayout();
+            panel1 = new Panel();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // btnClose
@@ -61,30 +60,12 @@
             // flpAdmin
             // 
             flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            flpAdmin.Controls.Add(icardListUser1);
-            flpAdmin.Controls.Add(icardListUser2);
             flpAdmin.Location = new Point(132, 68);
             flpAdmin.Margin = new Padding(0);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
             flpAdmin.Size = new Size(608, 478);
             flpAdmin.TabIndex = 13;
-            // 
-            // icardListUser1
-            // 
-            icardListUser1.BackColor = Color.White;
-            icardListUser1.Location = new Point(18, 23);
-            icardListUser1.Name = "icardListUser1";
-            icardListUser1.Size = new Size(69, 113);
-            icardListUser1.TabIndex = 0;
-            // 
-            // icardListUser2
-            // 
-            icardListUser2.BackColor = Color.White;
-            icardListUser2.Location = new Point(93, 23);
-            icardListUser2.Name = "icardListUser2";
-            icardListUser2.Size = new Size(69, 113);
-            icardListUser2.TabIndex = 1;
             // 
             // lblSep001
             // 
@@ -99,13 +80,14 @@
             // 
             lblWindow001.BackColor = Color.FromArgb(230, 230, 230);
             lblWindow001.Cursor = Cursors.Hand;
+            lblWindow001.Dock = DockStyle.Bottom;
             lblWindow001.FlatStyle = FlatStyle.Flat;
             lblWindow001.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWindow001.ForeColor = Color.FromArgb(64, 64, 64);
-            lblWindow001.Location = new Point(25, 205);
+            lblWindow001.Location = new Point(0, 136);
             lblWindow001.Name = "lblWindow001";
             lblWindow001.Padding = new Padding(13, 0, 0, 0);
-            lblWindow001.Size = new Size(104, 23);
+            lblWindow001.Size = new Size(81, 23);
             lblWindow001.TabIndex = 15;
             lblWindow001.Text = "Añadir ";
             lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
@@ -138,10 +120,11 @@
             // 
             // icardUser1
             // 
-            icardUser1.Location = new Point(24, 68);
+            icardUser1.Dock = DockStyle.Top;
+            icardUser1.Location = new Point(0, 0);
             icardUser1.Margin = new Padding(14, 0, 25, 15);
             icardUser1.Name = "icardUser1";
-            icardUser1.Size = new Size(104, 122);
+            icardUser1.Size = new Size(81, 115);
             icardUser1.TabIndex = 18;
             // 
             // lblTitle
@@ -179,24 +162,33 @@
             btnFilter.Text = "🔍";
             btnFilter.UseVisualStyleBackColor = true;
             // 
+            // panel1
+            // 
+            panel1.BackColor = Color.Transparent;
+            panel1.Controls.Add(icardUser1);
+            panel1.Controls.Add(lblWindow001);
+            panel1.Location = new Point(33, 69);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(81, 159);
+            panel1.TabIndex = 23;
+            // 
             // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            Controls.Add(panel1);
             Controls.Add(btnFilter);
             Controls.Add(chkActive);
             Controls.Add(lblTitle);
-            Controls.Add(icardUser1);
             Controls.Add(txtFilter);
             Controls.Add(lblSearch);
-            Controls.Add(lblWindow001);
             Controls.Add(btnClose);
             Controls.Add(flpAdmin);
             Controls.Add(lblSep001);
             Name = "ucUsersList";
             Size = new Size(769, 562);
-            flpAdmin.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -212,8 +204,7 @@
         private ItemCards.icardUser icardUser1;
         private Label lblTitle;
         private CheckBox chkActive;
-        private ItemCards.Admin.icardListUser icardListUser1;
-        private ItemCards.Admin.icardListUser icardListUser2;
         private Button btnFilter;
+        private Panel panel1;
     }
 }

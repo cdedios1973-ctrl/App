@@ -17,15 +17,23 @@ namespace ERP.Views.WinForms.UI.Controls.ItemCards.Admin
         public icardListUser()
         {
             InitializeComponent();
+            Cursor = Cursors.Hand;
+
+            // Propagamos el clic del Label al UserControl padre para que toda la tarjeta sea clicable
+            lblTitle.Click += (s, e) => OnClick(e);
+        }
+
+        public void SetUserData(string fullName, object userDto)
+        {
+            lblTitle.Text = fullName;
+            Tag = userDto;
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
 
-            // 1. Dibuja el recuadro gris suave con borde de 1px
             var rect = new Rectangle(10, 10, 48, 48);
-            //var rect = new Rectangle(10, 10, 64, 64);
             using (var brush = new SolidBrush(Color.WhiteSmoke))
             using (var pen = new Pen(Color.LightGray, 1))
             {
@@ -33,9 +41,8 @@ namespace ERP.Views.WinForms.UI.Controls.ItemCards.Admin
                 e.Graphics.DrawRectangle(pen, rect);
             }
 
-            // 2. Dibuja el icono centrado (usando siempre la misma referencia en RAM)
-            //e.Graphics.DrawImage(IconoCache, new Rectangle(18, 18, 32, 32));
             e.Graphics.DrawImage(IconoCache, new Rectangle(19, 14, 32, 42));
         }
     }
+
 }
