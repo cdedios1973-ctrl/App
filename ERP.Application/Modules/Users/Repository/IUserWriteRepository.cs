@@ -14,19 +14,19 @@ public interface IUserWriteRepository
     /// </summary>
     /// <param name="user">Procesa la entidad User.</param>
     /// <returns>Devuelve true si el registro se insertó correctamente; de lo contrario false.</returns>
-    public bool Insert(User user);
+    bool Insert(User user);
 
     /// <summary>
     /// Modifica un registro existente.
     /// </summary>
     /// <param name="user">Procesa la entidad User.</param>
     /// <returns>Devuelve true si el registro se modificó correctamente; de lo contrario false.</returns>
-    public bool Update(User user);
+    bool Update(User user);
     /// <summary>
     /// Borra un registro.
     /// </summary>
     /// <param name="user">Procesa la entidad User.</param>
     /// <returns>Devuelve true si el registro se eliminó (soft-delete) correctamente; de lo contrario false.</returns>
-    public bool Delete(User user);
+    bool Delete(User user);
 
 }

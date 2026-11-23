@@ -17,6 +17,8 @@ internal static class RepositoryServicesModule
         services.AddTransient<ICreateRepository, SqLiteDbInstaller>();
         // 2. Repositorios R/W.
         services.AddTransient<IAuthUserReadRepository, SqliteAuthUserRepository>();
+        // 2.1 Usuarios.
+        services.AddTransient<IUserReadRepository, SqliteUserReadRepository>();
         services.AddTransient<IUserWriteRepository, SqliteUserWriteRepository>();
 
         return services;

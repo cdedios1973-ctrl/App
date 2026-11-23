@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ERP.Application.Modules.Users.Service;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -7,6 +8,8 @@ namespace ERP.Views.Presenter.Modules.Main;
 public sealed class MainPresenter : IDisposable
 {
     private readonly IMainView _view;
+    private readonly IUserReadService _userReadService;
+    private readonly IUserWriteService _userWriteService;
     private readonly List<string> _openedModules = new();
     private string? _activeModule;
 
@@ -14,9 +17,11 @@ public sealed class MainPresenter : IDisposable
     public event EventHandler<string>? OpenModuleRequested;
     public event EventHandler<string>? CloseModuleRequested;
 
-    public MainPresenter(IMainView view)
+    public MainPresenter(IMainView view, IUserReadService userReadService, IUserWriteService userWriteService)
     {
-        _view = view ?? throw new ArgumentNullException(nameof(view));
+        this._view = view ?? throw new ArgumentNullException(nameof(view));
+        this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
+        this._userWriteService = userWriteService ?? throw new ArgumentNullException(nameof(userWriteService));
 
         _view.OpenModuleRequested += OnViewModuleRequested;
         _view.CloseModuleRequested += OnViewCloseModuleRequested;
@@ -28,6 +33,7 @@ public sealed class MainPresenter : IDisposable
     {
         OpenOrActivateModule("DASHBOARD");
     }
+    public void AddModuleView(string moduleKey, object moduleView) => _view.AddModuleView(moduleKey, moduleView);
 
     private void OnViewModuleRequested(object? sender, string moduleKey)
     {
@@ -52,6 +58,33 @@ public sealed class MainPresenter : IDisposable
 
     private void OnViewCloseModuleRequested(object? sender, string moduleKey)
     {
+        if (string.IsNullOrWhiteSpace(moduleKey)) return;
+
+        string keyToClose = moduleKey.ToUpperInvariant();
+
+        // Protegemos el Dashboard
+        if (keyToClose == "DASHBOARD") return;
+
+        if (_openedModules.Remove(keyToClose))
+        {
+            _view.RemoveModuleView(keyToClose);
+            CloseModuleRequested?.Invoke(this, keyToClose);
+        }
+
+        // Solo cambiamos la vista activa si hemos cerrado el que estábamos viendo
+        if (_activeModule == keyToClose)
+        {
+            string? nextModule = _openedModules.LastOrDefault();
+            if (nextModule != null)
+            {
+                OpenOrActivateModule(nextModule);
+            }
+        }
+    }
+
+    /*
+    private void OnViewCloseModuleRequested(object? sender, string moduleKey)
+    {
         if (string.IsNullOrEmpty(_activeModule) || _activeModule == "DASHBOARD")
             return;
 
@@ -70,6 +103,7 @@ public sealed class MainPresenter : IDisposable
             OpenOrActivateModule(nextModule);
         }
     }
+    */
 
     private void OnViewCloseApplicationRequested(object? sender, EventArgs e)
     {

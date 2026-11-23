@@ -44,8 +44,8 @@ internal static class Program
 
             // Formulario : Principal
             services.AddScoped<FrmMain>();
-            //services.AddScoped<IMainView>(provider => provider.GetRequiredService<FrmMain>());
-            //services.AddScoped<MainPresenter>();
+            services.AddScoped<IMainView>(provider => provider.GetRequiredService<FrmMain>());
+            services.AddScoped<MainPresenter>();
 
             // Construir el proveedor
             var serviceProvider = services.BuildServiceProvider();

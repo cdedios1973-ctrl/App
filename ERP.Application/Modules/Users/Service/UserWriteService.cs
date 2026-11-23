@@ -11,8 +11,8 @@ namespace ERP.Application.Modules.Users.Service;
 
 public sealed class UserWriteService : IUserWriteService
 {
-    private readonly IUserWriteRepository _userRepository;
     private readonly ISessionContext _sessionContext;
+    private readonly IUserWriteRepository _userRepository;
 
     public UserWriteService(IUserWriteRepository userReposity, ISessionContext sessionContext)
     {

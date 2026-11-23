@@ -24,7 +24,7 @@ internal class SqliteUserWriteRepository : IUserWriteRepository //, IToken <- Se
     /// <summary>
     /// Inicializa una nueva instancia de la clase <see cref="SqliteUserWriteRepository"/>.
     /// </summary>
-    internal SqliteUserWriteRepository(IConnectionStringService connectionStringService)
+    public SqliteUserWriteRepository(IConnectionStringService connectionStringService)
     {
         this._connectionStringService = connectionStringService;
     }

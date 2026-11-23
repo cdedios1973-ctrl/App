@@ -14,6 +14,6 @@ public interface IUserReadRepository
     /// </summary>
     /// <param name="dto">El filtro.</param>
     /// <returns>Devuelve una lista de usuarios (dto).</returns>
-    public List<UserDto>? Find(UserDto dto);
+    List<UserDto>? Find(UserDto dto);
 
 }

@@ -1,11 +1,13 @@
-﻿using ERP.Application.Authentication;
+﻿using System;
+using ERP.Application.Common;
 using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Interfaces.Authentication;
-using System;
 
 namespace ERP.Application.Modules.Users.Service;
 
-public class UserReadService : IUserReadService
+// TODO : Implemnentar OperationResult
+
+public sealed class UserReadService : IUserReadService
 {
     private readonly ISessionContext _sessionContext;
     private readonly IUserReadRepository _userReadRepository;

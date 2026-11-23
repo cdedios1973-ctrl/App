@@ -1,263 +1,225 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Drawing;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
+using System.Linq;
 using System.Windows.Forms;
-
-using ERP.Views.WinForms.UI.Controls.Dashboard;
-using ERP.Views.WinForms.UI.Controls.Entity;
+using ERP.Views.Presenter.Modules.Main;
 
 namespace ERP.Views.WinForms.UI.Views.Main;
 
-public partial class FrmMain : Form
+public partial class FrmMain : Form, IMainView
 {
-
-    // Lista con las vistas (UserControls) actualmente abiertas
-    // TODO : en vez de cargar esta lista de objetos, cambiarla a lista de strings. y que la controle el presenter
-    private readonly List<UserControl> _vistasAbiertas = new List<UserControl>();
-    private UserControl _vistaActual;
-    // -----------------------
+    private readonly Dictionary<string, UserControl> _loadedViews = new();
+    private string? _activeModuleKey;
 
     private bool _moving = false;
     private Point _initialPos;
+
+    // Eventos de IMainView hacia MainPresenter
+    public event EventHandler? OnLoadView;
+    public event EventHandler<string>? OpenModuleRequested;
+    public event EventHandler<string>? CloseModuleRequested;
+    public event EventHandler? CloseApplicationRequested;
 
     public FrmMain()
     {
         InitializeComponent();
 
-        // Eventos del propio Main
-        this.pnlTitle.MouseDown += pnlTitle_MouseDown;
-        this.pnlTitle.MouseMove += pnlTitle_MouseMove;
-        this.pnlTitle.MouseUp += pnlTitle_MouseUp;
-        this.btnMinimize.Click += Btn_MinimizeClick;
+        // Eventos puramente visuales de la ventana
+        pnlTitle.MouseDown += pnlTitle_MouseDown;
+        pnlTitle.MouseMove += pnlTitle_MouseMove;
+        pnlTitle.MouseUp += pnlTitle_MouseUp;
+        btnMinimize.Click += Btn_MinimizeClick;
+        FormClosed += FrmMain_FormClosed;
 
+        // Peticiones de usuario hacia el Presenter
+        Load += (s, e) => OnLoadView?.Invoke(this, EventArgs.Empty);
+        tsmClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
+        btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
 
-        // TODO : Cambiar para que se suscriban al presenter.
-        this.FormClosed += FrmMain_FormClosed;
-        this.tsmClose.Click += ApplicationClosePetition;
-        this.btnClose.Click += ApplicationClosePetition;
-        this.btnDashboard.Click += btnForms_Click;
-        this.btnCompany.Click += btnForms_Click;
-        this.btnRoles.Click += btnForms_Click;
-        this.btnUsers.Click += btnForms_Click;
-
-
-        // TODO : Cambiar a: Pedir al presenter la vista Inicial.
-        // Al arrancar, cargamos el Dashboard como vista base
-        AbrirVista<ucDashboard>("Dashboard");
-        // -----------------------
-
-        // TODO : Cuando el presenter avise, llamar a este metodo.
-        this.RefreshHeader("Inicio", "Dashboard");
+        // Botones del menú lateral (usan Tag o mapeo directo a clave de módulo)
+        btnDashboard.Click += (s, e) => OpenModuleRequested?.Invoke(this, "DASHBOARD");
+        btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
+        btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
+        btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
     }
 
-    // -------------------------------------------------------------------------------------
+    // =========================================================================
+    // ÓRDENES DESDE EL PRESENTER (IMainView)
+    // =========================================================================
 
-    // TODO : Mover al presenter ->  Vista llama a presenter, en presenter (Tres pasos) -> Comprobar que no exista -> Crear y mostrar (Vista y boton) -> Registrar en la lista de elementos abiertos.
-    // 1. MÉTODO PRINCIPAL PARA ABRIR O CAMBIAR A UN MÓDULO
-    public void AbrirVista<T>(string tituloPestana) where T : UserControl, new()
+    public void AddModuleView(string moduleKey, object moduleView)
     {
-        // Buscamos si ya existe una instancia abierta de este tipo
-        UserControl vista = _vistasAbiertas.OfType<T>().FirstOrDefault();
+        if (moduleView is not UserControl control || _loadedViews.ContainsKey(moduleKey))
+            return;
 
-        if (vista == null)
+        control.Dock = DockStyle.Fill;
+        _loadedViews[moduleKey] = control;
+        pnlDashboard.Controls.Add(control);
+
+        AddNavigationTab(moduleKey);
+    }
+
+    public void ShowModuleView(string moduleKey)
+    {
+        if (!_loadedViews.TryGetValue(moduleKey, out var viewToShow))
+            return;
+
+        // Ocultar la vista anterior
+        if (!string.IsNullOrEmpty(_activeModuleKey) &&
+            _activeModuleKey != moduleKey &&
+            _loadedViews.TryGetValue(_activeModuleKey, out var currentView))
         {
-            // Si no existe, la creamos al vuelo
-            vista = new T();
-            vista.Dock = DockStyle.Fill;
-            // AQUÍ ES DONDE LUEGO INYECTARÁS TU PRESENTER SEGÚN EL TIPO
-            // Ej: if (vista is IUsersView v) new UsersPresenter(v, _engine);
-            _vistasAbiertas.Add(vista);
-            pnlDashboard.Controls.Add(vista);
-
-            // Label de navegacion Asociado al control de usuario
-            // TODO : Quizas cambie esto a tarjeta pre-creada que admita texto + nombre de modulo. sera mas facil suscribir/desuscribir objeto
-            Label lbl = new Label
-            {
-                Text = tituloPestana,
-                Tag = vista, // Guardamos la referencia directa al UserControl
-                AutoSize = false,
-                Size = new Size(110, 26),
-                TextAlign = ContentAlignment.MiddleCenter,
-                Cursor = Cursors.Hand,
-                Margin = new Padding(0, 2, 5, 0),
-                Font = new Font("Segoe UI", 9F, FontStyle.Regular)
-            };
-
-            // Al hacer clic en el Label, activamos su vista asociada
-            lbl.Click += (s, e) => ActivarVista((UserControl)((Label)s).Tag);
-            
-            // Efecto hover para pestañas inactivas
-            lbl.MouseEnter += (s, e) => { if (lbl.Tag != _vistaActual) lbl.BackColor = Color.FromArgb(242, 242, 242); };
-            lbl.MouseLeave += (s, e) => { if (lbl.Tag != _vistaActual) lbl.BackColor = Color.Transparent; };
-            flpNavigation.Controls.Add(lbl);
+            currentView.Hide();
         }
 
-        this.ActivarVista(vista);
+        _activeModuleKey = moduleKey;
+        viewToShow.Show();
+        viewToShow.BringToFront();
+
+        UpdateNavigationTabsStyle(moduleKey);
+        RefreshHeader("Inicio", GetModuleDisplayName(moduleKey));
     }
 
-    // 2. OCULTA LA VISTA ACTUAL Y MUESTRA LA SELECCIONADA
-    private void ActivarVista(UserControl vistaAactivar)
+    public void RemoveModuleView(string moduleKey)
     {
-        if (_vistaActual == vistaAactivar) return;
+        if (!_loadedViews.Remove(moduleKey, out var viewToRemove))
+            return;
 
-        // Ocultamos la anterior si existe
-        if (_vistaActual != null)
-            _vistaActual.Hide();
+        pnlDashboard.Controls.Remove(viewToRemove);
+        RemoveNavigationTab(moduleKey);
 
-        _vistaActual = vistaAactivar;
-        _vistaActual.Show();
-        _vistaActual.BringToFront();
+        if (_activeModuleKey == moduleKey)
+            _activeModuleKey = null;
+    }
 
-        // Estilo visual de los Labels del menu de navegacion
+    public bool CloseFormConfirmation(string message, string title)
+    {
+        return MessageBox.Show(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+    }
+
+    public void CloseMainForm()
+    {
+        Close();
+    }
+
+    // =========================================================================
+    // GESTIÓN VISUAL DE PESTAÑAS Y CABECERA (SOLO UI)
+    // =========================================================================
+
+    private void AddNavigationTab(string moduleKey)
+    {
+        var lbl = new Label
+        {
+            Text = GetModuleDisplayName(moduleKey),
+            Tag = moduleKey,
+            AutoSize = false,
+            Size = new Size(110, 26),
+            TextAlign = ContentAlignment.MiddleCenter,
+            Cursor = Cursors.Hand,
+            Margin = new Padding(0, 2, 5, 0),
+            Font = new Font("Segoe UI", 9F, FontStyle.Regular)
+        };
+
+        lbl.Click += (s, e) => OpenModuleRequested?.Invoke(this, moduleKey);
+        lbl.MouseEnter += (s, e) => { if (_activeModuleKey != moduleKey) lbl.BackColor = Color.FromArgb(242, 242, 242); };
+        lbl.MouseLeave += (s, e) => { if (_activeModuleKey != moduleKey) lbl.BackColor = Color.Transparent; };
+
+        flpNavigation.Controls.Add(lbl);
+    }
+
+    private void RemoveNavigationTab(string moduleKey)
+    {
+        var lbl = flpNavigation.Controls.OfType<Label>().FirstOrDefault(l => l.Tag?.ToString() == moduleKey);
+        if (lbl != null)
+        {
+            flpNavigation.Controls.Remove(lbl);
+            lbl.Dispose();
+        }
+    }
+
+    private void UpdateNavigationTabsStyle(string activeKey)
+    {
         foreach (Label lbl in flpNavigation.Controls.OfType<Label>())
         {
-            bool esActiva = (lbl.Tag == _vistaActual);
-            lbl.BackColor = esActiva ? Color.FromArgb(230, 230, 230) : Color.Transparent;
-            lbl.ForeColor = esActiva ? Color.Black : Color.DimGray;
+            bool isActive = lbl.Tag?.ToString() == activeKey;
+            lbl.BackColor = isActive ? Color.FromArgb(230, 230, 230) : Color.Transparent;
+            lbl.ForeColor = isActive ? Color.Black : Color.DimGray;
         }
     }
 
-    // 5. LLAMAR A ESTE MÉTODO DESDE EL BOTÓN 'X' SUPERIOR DERECHA
-    // TODO : Mover al presenter -> Ejecutar cierre de modulo y desuscribir eventos
-    private void btnCerrarModulo_Click(object sender, EventArgs e)
+    private void RefreshHeader(string module, string subWindow = "")
     {
-        // Nunca cerramos el Dashboard principal
-        if (_vistaActual == null || _vistaActual is ucDashboard) return;
-
-        UserControl vistaACerrar = _vistaActual;
-
-        // Buscamos y eliminamos su Label de navegacion
-        Label lblAsociado = flpNavigation.Controls.OfType<Label>().FirstOrDefault(l => l.Tag == vistaACerrar);
-        if (lblAsociado != null)
-        {
-            flpNavigation.Controls.Remove(lblAsociado);
-            lblAsociado.Dispose();
-        }
-        // Eliminamos el UserControl y liberamos memoria
-        _vistasAbiertas.Remove(vistaACerrar);
-        pnlDashboard.Controls.Remove(vistaACerrar);
-        vistaACerrar.Dispose();
-
-        _vistaActual = null;
-
-        // Activamos la última vista que quedó en la lista (por defecto volverá al Dashboard)
-        UserControl siguienteVista = _vistasAbiertas.LastOrDefault();
-        if (siguienteVista != null)
-        {
-            ActivarVista(siguienteVista);
-        }
+        lblModulePath.Text = string.IsNullOrEmpty(subWindow)
+            ? $"ERP  ➔  {module}"
+            : $"ERP  ➔  {module}  ➔  {subWindow}";
     }
 
-    //---------------------------------------------------------------------------------
-
-    private void ApplicationClosePetition(object? sender, EventArgs e)
+    private static string GetModuleDisplayName(string moduleKey) => moduleKey switch
     {
-        if (MessageBox.Show("¿ Seguro que desea salir de la aplicación ?", "Salir", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+        "DASHBOARD" => "Dashboard",
+        "USERS" => "Usuarios",
+        "COMPANY" => "Empresa",
+        "ROLES" => "Roles",
+        _ => moduleKey
+    };
+
+    // Si tienes el botón 'X' en el diseñador conectado a este método, lo mantenemos enganchado
+    private void btnCerrarModulo_Click(object? sender, EventArgs e)
+    {
+        if (!string.IsNullOrEmpty(_activeModuleKey))
         {
-            //TODO : Avisar al presenter que se cierra la aplicacion
-            this.Close();
+            CloseModuleRequested?.Invoke(this, _activeModuleKey);
         }
     }
 
     private void Btn_MinimizeClick(object? sender, EventArgs e)
     {
-        MessageBox.Show("No implementado.", "En progreso...");
+        WindowState = FormWindowState.Minimized;
     }
 
-    // TODO : Mover al presenter
+    private void mnuAdmin_Click(object? sender, EventArgs e)
+    {
+        pnlSubAdmin.Visible = !pnlSubAdmin.Visible;
+    }
+
+    private void mnuBill_Click(object? sender, EventArgs e)
+    {
+    }
+
     private void FrmMain_FormClosed(object? sender, FormClosedEventArgs e)
     {
-        this.tsmClose.Click -= ApplicationClosePetition;
-        this.btnClose.Click -= ApplicationClosePetition;
-        this.btnMinimize.Click -= Btn_MinimizeClick;
+        pnlTitle.MouseDown -= pnlTitle_MouseDown;
+        pnlTitle.MouseMove -= pnlTitle_MouseMove;
+        pnlTitle.MouseUp -= pnlTitle_MouseUp;
+        btnMinimize.Click -= Btn_MinimizeClick;
+        FormClosed -= FrmMain_FormClosed;
 
-        this.pnlTitle.MouseDown -= pnlTitle_MouseDown;
-        this.pnlTitle.MouseMove -= pnlTitle_MouseMove;
-        this.pnlTitle.MouseUp -= pnlTitle_MouseUp;
-
-        this.btnDashboard.Click -= btnForms_Click;
-        this.btnCompany.Click -= btnForms_Click;
-        this.btnRoles.Click -= btnForms_Click;
-        this.btnUsers.Click -= btnForms_Click;
-
-        this.FormClosed -= FrmMain_FormClosed;
-
+        _loadedViews.Clear();
     }
 
-    // TODO : Al recibir del presenter cambiar texto cabecera
-    public void RefreshHeader(string module, string subWindow = "")
-    {
-        if (string.IsNullOrEmpty(subWindow))
-            lblModulePath.Text = $"ERP  ➔  {module}";
-        else
-            lblModulePath.Text = $"ERP  ➔  {module}  ➔  {subWindow}";
-    }
-
-    // Eventos para mover el formulario
     #region Form Move
-
     private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Left)
         {
-            this._moving = true;
-            this._initialPos = new Point(e.X, e.Y);
+            _moving = true;
+            _initialPos = new Point(e.X, e.Y);
         }
     }
 
     private void pnlTitle_MouseMove(object? sender, MouseEventArgs e)
     {
-        if (this._moving)
+        if (_moving)
         {
             Point windowsPos = PointToScreen(e.Location);
-            this.Location = new Point(windowsPos.X - this._initialPos.X, windowsPos.Y - this._initialPos.Y);
+            Location = new Point(windowsPos.X - _initialPos.X, windowsPos.Y - _initialPos.Y);
         }
     }
+
     private void pnlTitle_MouseUp(object? sender, MouseEventArgs e)
     {
-        this._moving = false;
+        _moving = false;
     }
-
     #endregion
-
-
-    private void mnuAdmin_Click(object sender, EventArgs e)
-    {
-        pnlSubAdmin.Visible = !pnlSubAdmin.Visible;
-    }
-
-    private void mnuBill_Click(object sender, EventArgs e)
-    {
-        // TODO : Combinar con mnuAdmin_Click
-    }
-
-    // TODO : Mover al presenter las acciones, en el mdi necesito ejecutar las "ordenes" visuales.
-    // TODO : desuscribir los botones 
-    // TODO : cambiar los labels de navegacion por botones y hacerlos pasar por este metodo...
-    private void btnForms_Click(object sender, EventArgs e)
-    {
-        if (sender.GetType() == typeof(Button))
-        {
-            Button btn = (Button)sender;
-            switch (btn.Name.ToUpper())
-            {
-                case "BTNDASHBOARD":
-                    AbrirVista<ucDashboard>("Dashboard");
-                    this.RefreshHeader("Inicio", "Dashboard");
-                    break;
-                case "BTNUSERS":
-                    AbrirVista<ucUsersList>("Usuarios");
-                    this.RefreshHeader("Inicio", "Usuarios");
-                    break;
-                default:
-                    break;
-            };
-        }
-
-    }
 }
-

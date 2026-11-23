@@ -5,6 +5,7 @@ using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
+using ERP.Views.WinForms.UI.Controls.Entity;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,10 +15,8 @@ namespace ERP.Views.WinForms.UI;
 internal class ERPManager : ApplicationContext
 {
     private readonly IServiceProvider _serviceProvider;
-
-    // Diccionario para controlar el ciclo de vida (Scope) de cada UserControl abierto
     private readonly Dictionary<string, IServiceScope> _moduleScopes = new();
-    private FrmMain? _mainForm;
+    //private FrmMain? _mainForm;
 
     public ERPManager(IServiceProvider serviceProvider)
     {
@@ -79,34 +78,31 @@ internal class ERPManager : ApplicationContext
     private void ShowMain()
     {
         var scope = _serviceProvider.CreateScope();
-        _mainForm = scope.ServiceProvider.GetRequiredService<FrmMain>();
+        var frmMain = scope.ServiceProvider.GetRequiredService<FrmMain>();
         var principalPresenter = scope.ServiceProvider.GetRequiredService<MainPresenter>();
 
-        // Conectamos los eventos tipados del Presenter
-        principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleShow(moduleKey);
+        principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleShow(moduleKey, principalPresenter);
         principalPresenter.CloseModuleRequested += (s, moduleKey) => ModuleDispose(moduleKey);
 
-        _mainForm.FormClosed += (s, args) =>
+        frmMain.FormClosed += (s, args) =>
         {
-            DisposeAllModules(); // Limpiamos todos los scopes de módulos abiertos
-            scope.Dispose();     // Limpiamos el scope principal
+            DisposeAllModules();
+            scope.Dispose();
             ExitThread();
         };
 
-        _mainForm.Show();
-
-        // Arrancamos el módulo por defecto una vez que FrmMain y los eventos están listos
+        frmMain.Show();
         principalPresenter.InitializeDefaultModule();
+    
     }
 
-    private void ModuleShow(string moduleKey)
+    private void ModuleShow(string moduleKey, MainPresenter presenter)
     {
-        if (_mainForm == null || _moduleScopes.ContainsKey(moduleKey))
+        if (presenter == null || _moduleScopes.ContainsKey(moduleKey))
             return;
 
         // 1. Creamos un Scope aislado para este módulo (UserControl + Presenter + Repositorios Scoped)
         var moduleScope = _serviceProvider.CreateScope();
-
         try
         {
             // 2. Resolvemos el UserControl y su Presenter
@@ -114,7 +110,7 @@ internal class ERPManager : ApplicationContext
 
             // 3. Guardamos el scope y le entregamos el UserControl a FrmMain
             _moduleScopes[moduleKey] = moduleScope;
-            //_mainForm.AddModuleView(moduleKey, moduleView);
+            presenter.AddModuleView(moduleKey, moduleView);
         }
         catch
         {
@@ -125,29 +121,27 @@ internal class ERPManager : ApplicationContext
 
     private static UserControl ResolveModuleControl(string moduleKey, IServiceProvider sp)
     {
-        return moduleKey switch
+        switch (moduleKey)
         {
-            "USERS" => InitializeModule<IUsersView, UsersPresenter>(sp),
-            // "DASHBOARD" => InitializeModule<IDashboardView, DashboardPresenter>(sp),
-            _ => throw new NotSupportedException($"Módulo no registrado: {moduleKey}")
-        };
-    }
+            case "USERS":
+                var usersView = sp.GetRequiredService<ucUsersList>(); // O el nombre de tu UserControl
+                _ = sp.GetRequiredService<UsersPresenter>();
+                return usersView;
+            case "DASHBOARD":
+                // var dashView = sp.GetRequiredService<UcDashboard>();
+                // _ = sp.GetRequiredService<DashboardPresenter>();
+                // return dashView;
+                return new UserControl(); // Placeholder temporal para que arranque
 
-    // Helper genérico: resuelve Vista + Presenter y devuelve la Vista casteada a UserControl
-    private static UserControl InitializeModule<TView, TPresenter>(IServiceProvider sp)
-        where TView : notnull
-        where TPresenter : notnull
-    {
-        var view = sp.GetRequiredService<TView>();
-        _ = sp.GetRequiredService<TPresenter>(); // Se instancia y se engancha a los eventos de 'view'
-        return (UserControl)view;
+            default:
+                throw new NotSupportedException($"Módulo no registrado: {moduleKey}");
+        }
     }
 
     private void ModuleDispose(string moduleKey)
     {
         if (_moduleScopes.Remove(moduleKey, out var moduleScope))
         {
-            // Destruye el UserControl, su Presenter y cualquier DbContext/Servicio Scoped
             moduleScope.Dispose();
         }
     }
