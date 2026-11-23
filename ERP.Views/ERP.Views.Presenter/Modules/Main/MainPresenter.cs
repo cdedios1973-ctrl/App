@@ -1,120 +1,79 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-//using Microsoft.Extensions.DependencyInjection;
-
-using ERP.Views.Presenter.Modules.Users;
 
 namespace ERP.Views.Presenter.Modules.Main;
 
 public sealed class MainPresenter : IDisposable
 {
     private readonly IMainView _view;
-    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly List<string> _openedModules = new();
+    private string? _activeModule;
 
-    // Guarda los módulos abiertos: Clave -> (Scope, Título para cabecera)
-    private readonly Dictionary<string, (IServiceScope Scope, string Title)> _openModules = new();
-    private string? _activeModuleKey;
+    // Eventos de comunicación hacia el Coordinador (ERPManager)
+    public event EventHandler<string>? OpenModuleRequested;
+    public event EventHandler<string>? CloseModuleRequested;
 
-    public MainPresenter(IMainView view, IServiceScopeFactory scopeFactory)
+    public MainPresenter(IMainView view)
     {
         _view = view ?? throw new ArgumentNullException(nameof(view));
-        _scopeFactory = scopeFactory ?? throw new ArgumentNullException(nameof(scopeFactory));
 
-        _view.OpenModuleRequested += OnOpenModuleRequested;
-        _view.ActivateModuleRequested += OnActivateModuleRequested;
-        _view.CloseActiveModuleRequested += OnCloseActiveModuleRequested;
-        _view.CloseApplicationRequested += OnCloseApplicationRequested;
-
-        // Vista inicial por defecto
-        OpenOrActivateModule("DASHBOARD", "Dashboard");
+        _view.OpenModuleRequested += OnViewModuleRequested;
+        _view.CloseModuleRequested += OnViewCloseModuleRequested;
+        _view.CloseApplicationRequested += OnViewCloseApplicationRequested;
     }
 
-    private void OnOpenModuleRequested(object? sender, string moduleKey)
+    // Llamado por ERPManager tras suscribirse a los eventos
+    public void InitializeDefaultModule()
     {
-        string title = moduleKey.ToUpper() switch
-        {
-            "DASHBOARD" => "Dashboard",
-            "USERS" => "Usuarios",
-            _ => moduleKey
-        };
-
-        OpenOrActivateModule(moduleKey.ToUpper(), title);
+        OpenOrActivateModule("DASHBOARD");
     }
 
-    private void OnActivateModuleRequested(object? sender, string moduleKey)
+    private void OnViewModuleRequested(object? sender, string moduleKey)
     {
-        if (_openModules.TryGetValue(moduleKey, out var moduleInfo))
-        {
-            _activeModuleKey = moduleKey;
-            _view.ShowModuleView(moduleKey);
-            _view.UpdateHeader("Inicio", moduleInfo.Title);
-        }
+        if (string.IsNullOrWhiteSpace(moduleKey)) return;
+        OpenOrActivateModule(moduleKey.ToUpperInvariant());
     }
 
-    private void OpenOrActivateModule(string moduleKey, string title)
+    // Orquestador único de apertura y activación
+    private void OpenOrActivateModule(string moduleKey)
     {
-        // Si NO está abierto, creamos su Scope y resolvemos Vista + Presenter
-        if (!_openModules.ContainsKey(moduleKey))
+        // Si NO está abierto, lo registramos y pedimos a ERPManager que lo instancie
+        if (!_openedModules.Contains(moduleKey))
         {
-            var scope = _scopeFactory.CreateScope();
-            object viewInstance = ResolveModule(moduleKey, scope.ServiceProvider);
-
-            _openModules[moduleKey] = (scope, title);
-            _view.AddModuleView(moduleKey, title, viewInstance);
+            _openedModules.Add(moduleKey);
+            OpenModuleRequested?.Invoke(this, moduleKey);
         }
 
-        // Lo activamos en pantalla
-        _activeModuleKey = moduleKey;
+        // Activamos el módulo en la vista (la vista gestiona sus títulos/efectos visuales)
+        _activeModule = moduleKey;
         _view.ShowModuleView(moduleKey);
-        _view.UpdateHeader("Inicio", title);
     }
 
-    private static object ResolveModule(string moduleKey, IServiceProvider sp)
+    private void OnViewCloseModuleRequested(object? sender, string moduleKey)
     {
-        return moduleKey switch
-        {
-            "USERS" => InitializeUsersModule(sp),
-            // "DASHBOARD" => sp.GetRequiredService<IDashboardView>(),
-            _ => throw new NotSupportedException($"Módulo no registrado: {moduleKey}")
-        };
-    }
-
-    private static object InitializeUsersModule(IServiceProvider sp)
-    {
-        var view = sp.GetRequiredService<IUsersView>();
-        _ = sp.GetRequiredService<UsersPresenter>(); // Se instancia y engancha los eventos a 'view'
-        return view;
-    }
-
-    private void OnCloseActiveModuleRequested(object? sender, EventArgs e)
-    {
-        // Nunca cerramos el Dashboard ni si no hay nada activo
-        if (string.IsNullOrEmpty(_activeModuleKey) || _activeModuleKey == "DASHBOARD")
+        if (string.IsNullOrEmpty(_activeModule) || _activeModule == "DASHBOARD")
             return;
 
-        string keyToClose = _activeModuleKey;
+        string keyToClose = _activeModule;
 
-        if (_openModules.TryGetValue(keyToClose, out var moduleInfo))
+        if (_openedModules.Remove(keyToClose))
         {
             _view.RemoveModuleView(keyToClose);
-            moduleInfo.Scope.Dispose(); // Destruye UserControl + Presenter + Repositorios Scoped
-            _openModules.Remove(keyToClose);
+            CloseModuleRequested?.Invoke(this, keyToClose);
         }
 
-        // Volvemos al último módulo abierto
-        var nextModule = _openModules.Keys.LastOrDefault();
+        // Volvemos al último módulo abierto usando el mismo orquestador
+        string? nextModule = _openedModules.LastOrDefault();
         if (nextModule != null)
         {
-            OnActivateModuleRequested(this, nextModule);
+            OpenOrActivateModule(nextModule);
         }
     }
 
-    private void OnCloseApplicationRequested(object? sender, EventArgs e)
+    private void OnViewCloseApplicationRequested(object? sender, EventArgs e)
     {
-        if (_view.ConfirmAction("¿Seguro que desea salir de la aplicación?", "Salir"))
+        if (_view.CloseFormConfirmation("¿Seguro que desea salir de la aplicación?", "Salir"))
         {
             _view.CloseMainForm();
         }
@@ -122,14 +81,9 @@ public sealed class MainPresenter : IDisposable
 
     public void Dispose()
     {
-        _view.OpenModuleRequested -= OnOpenModuleRequested;
-        _view.ActivateModuleRequested -= OnActivateModuleRequested;
-        _view.CloseActiveModuleRequested -= OnCloseActiveModuleRequested;
-        _view.CloseApplicationRequested -= OnCloseApplicationRequested;
-
-        foreach (var module in _openModules.Values)
-            module.Scope.Dispose();
-
-        _openModules.Clear();
+        _view.OpenModuleRequested -= OnViewModuleRequested;
+        _view.CloseModuleRequested -= OnViewCloseModuleRequested;
+        _view.CloseApplicationRequested -= OnViewCloseApplicationRequested;
+        _openedModules.Clear();
     }
 }
