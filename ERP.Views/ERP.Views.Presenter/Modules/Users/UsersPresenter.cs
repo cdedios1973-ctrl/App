@@ -4,7 +4,11 @@ using ERP.Application.Modules.Users;
 using ERP.Application.Modules.Users.Service;
 using ERP.Domain.Interfaces.Authentication;
 
+/// <summary>
+/// 
+/// </summary>
 namespace ERP.Views.Presenter.Modules.Users;
+
 public class UsersPresenter
 {
     private readonly IUsersView _view;
@@ -31,20 +35,14 @@ public class UsersPresenter
 
     private void OnApplyFilter(object? sender, EventArgs e)
     {
-        // 1. Lee los datos actuales desde la Vista (usando los GET)
         string filter = this._view.FilterText;
         int onlyActive = this._view.OnlyActiveUsers;
 
-        // 2. Llama a la lógica de negocio / base de datos
         var filteredUsers = this._userReadService.GetUsers(filter, onlyActive);
 
-        // 3. Envía el resultado de vuelta a la Vista (usando el método SET/UI)
         this._view.SetUsersList(filteredUsers);
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
     public void ExecuteRegister(UserDto userRawData)
     {
 

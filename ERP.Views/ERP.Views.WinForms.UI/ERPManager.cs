@@ -101,14 +101,14 @@ internal class ERPManager : ApplicationContext
         if (presenter == null || _moduleScopes.ContainsKey(moduleKey))
             return;
 
-        // 1. Creamos un Scope aislado para este módulo (UserControl + Presenter + Repositorios Scoped)
+        // 1. Crear Scope aislado para este módulo (UserControl + Presenter + Repositorios Scoped)
         var moduleScope = _serviceProvider.CreateScope();
         try
         {
-            // 2. Resolvemos el UserControl y su Presenter
+            // 2. Resolver UserControl y Presenter
             UserControl moduleView = ResolveModuleControl(moduleKey, moduleScope.ServiceProvider);
 
-            // 3. Guardamos el scope y le entregamos el UserControl a FrmMain
+            // 3. Guardar scope entregar el UserControl a FrmMain
             _moduleScopes[moduleKey] = moduleScope;
             presenter.AddModuleView(moduleKey, moduleView);
         }

@@ -17,7 +17,7 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
     public partial class ucUsersList : UserControl, IUsersView
     {
         public string FilterText => txtFilter.Text;
-        public int OnlyActiveUsers => chkActive.Checked ? 1 : 0; // Convierte el bool del CheckBox a int (1 o 0)
+        public int OnlyActiveUsers => chkActive.Checked ? 1 : 0;
 
         private UserDto _selectedUser;
         public UserDto SelectedUser => _selectedUser;
@@ -25,7 +25,6 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public ucUsersList()
         {
             InitializeComponent();
-            // Cuando pulsan el botón real, dispara el evento de la interfaz
             btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
         }
 
@@ -46,17 +45,13 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
             {
                 var card = new icardListUser();
                 card.SetUserData($"{user.Surname}\n{user.Name}", user);
-
                 card.Click += (s, e) =>
                 {
                     _selectedUser = user;
-                    // Aquí luego dispararás el evento para abrir el detalle/edición si quieres
+                    // Disparar el evento detalle/edición
                 };
-
-                
                 flpAdmin.Controls.Add(card);
             }
-
             /*
             foreach (var user in users)
             {
@@ -67,14 +62,10 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
                     Width = 200,
                     Height = 35
                 };
-
-                // Opcional: al hacer clic en un usuario, lo dejas seleccionado en la vista
                 btn.Click += (s, e) => _selectedUser = user;
-
                 flpAdmin.Controls.Add(btn);
             }
             */
-
         }
 
         public void LoadUserForm(UserDto userDto)
