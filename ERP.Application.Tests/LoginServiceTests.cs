@@ -1,5 +1,5 @@
 ﻿using System;
-using ERP.Application.Authentication.Dto; // Ajusta el namespace si AuthUserDto está en otra carpeta
+using ERP.Application.Authentication.Dto;
 using ERP.Application.Authentication.Repository;
 using ERP.Application.Authentication.LoginService;
 using ERP.Application.Security;
@@ -13,69 +13,81 @@ namespace ERP.Application.Tests.Services
     public class LoginServiceTests
     {
         private readonly Mock<IAuthUserReadRepository> _mockAuthRepository;
-        private readonly Mock<IEnvironmentContext> _mockenvironmentContext;
+        private readonly Mock<IEnvironmentContext> _mockEnvironmentContext;
         private readonly Mock<ISessionContext> _mockSessionContext;
         private readonly LoginService _loginService;
 
         public LoginServiceTests()
         {
             _mockAuthRepository = new Mock<IAuthUserReadRepository>();
-            _mockenvironmentContext = new Mock<IEnvironmentContext>();
+            _mockEnvironmentContext = new Mock<IEnvironmentContext>();
             _mockSessionContext = new Mock<ISessionContext>();
-            _loginService = new LoginService(_mockAuthRepository.Object, _mockSessionContext.Object, _mockenvironmentContext.Object);
+            _loginService = new LoginService(_mockAuthRepository.Object, _mockSessionContext.Object, _mockEnvironmentContext.Object);
         }
 
         [Fact]
-        public void Execute_WhenUserNameIsEmpty_ShouldThrowBusinessRuleExceptionAndNotCallRepository()
+        public void Execute_WhenUserNameIsEmpty_ShouldReturnFailureAndNotCallRepository()
         {
             // Arrange
             var query = new UserLoginQueryDto("", "Password123");
 
-            // Act & Assert
-            var ex = Assert.Throws<BusinessRuleException>(() => _loginService.Execute(query));
-            Assert.Contains("El campo 'Usuario' es obligatorio.", ex.Message);
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Debe rellenar los campos 'Usuario' y 'Contraseña'.", result.Errors);
             _mockAuthRepository.Verify(r => r.Find(It.IsAny<UserLoginQueryDto>()), Times.Never);
         }
 
         [Fact]
-        public void Execute_WhenPasswordIsEmpty_ShouldThrowBusinessRuleExceptionAndNotCallRepository()
+        public void Execute_WhenPasswordIsEmpty_ShouldReturnFailureAndNotCallRepository()
         {
             // Arrange
-            var query = new UserLoginQueryDto("carlos", "   " );
+            var query = new UserLoginQueryDto("carlos", "   ");
 
-            // Act & Assert
-            var ex = Assert.Throws<BusinessRuleException>(() => _loginService.Execute(query));
-            Assert.Contains("El campo 'Contraseña' es obligatorio.", ex.Message);
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Debe rellenar los campos 'Usuario' y 'Contraseña'.", result.Errors);
             _mockAuthRepository.Verify(r => r.Find(It.IsAny<UserLoginQueryDto>()), Times.Never);
         }
 
         [Fact]
-        public void Execute_WhenBothFieldsAreEmpty_ShouldAccumulateBothErrors()
+        public void Execute_WhenBothFieldsAreEmpty_ShouldReturnFailure()
         {
             // Arrange
             var query = new UserLoginQueryDto("", "");
 
-            // Act & Assert
-            var ex = Assert.Throws<BusinessRuleException>(() => _loginService.Execute(query));
-            Assert.Contains("El campo 'Usuario' es obligatorio.", ex.Message);
-            Assert.Contains("El campo 'Contraseña' es obligatorio.", ex.Message);
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Debe rellenar los campos 'Usuario' y 'Contraseña'.", result.Errors);
+            _mockAuthRepository.Verify(r => r.Find(It.IsAny<UserLoginQueryDto>()), Times.Never);
         }
 
         [Fact]
-        public void Execute_WhenUserIsNotFoundInRepository_ShouldThrowBusinessRuleException()
+        public void Execute_WhenUserIsNotFoundInRepository_ShouldReturnFailure()
         {
             // Arrange
-            var query = new UserLoginQueryDto ("inexistente", "Password123");
+            var query = new UserLoginQueryDto("inexistente", "Password123");
             _mockAuthRepository.Setup(r => r.Find(query)).Returns((AuthUserDto?)null);
 
-            // Act & Assert
-            var ex = Assert.Throws<BusinessRuleException>(() => _loginService.Execute(query));
-            Assert.Equal("El usuario o la contraseña no son válidos.", ex.Message);
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Credenciales incorrectas.", result.Errors);
             _mockSessionContext.Verify(s => s.SetUser(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
-        public void Execute_WhenPasswordDoesNotMatch_ShouldThrowBusinessRuleException()
+        public void Execute_WhenPasswordDoesNotMatch_ShouldReturnFailure()
         {
             // Arrange
             string realHash = PasswordHasher.Hash("ClaveCorrecta");
@@ -84,14 +96,38 @@ namespace ERP.Application.Tests.Services
 
             _mockAuthRepository.Setup(r => r.Find(query)).Returns(storedUser);
 
-            // Act & Assert
-            var ex = Assert.Throws<BusinessRuleException>(() => _loginService.Execute(query));
-            Assert.Equal("El usuario o la contraseña no son válidos.", ex.Message);
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Credenciales incorrectas.", result.Errors);
             _mockSessionContext.Verify(s => s.SetUser(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
-        public void Execute_WithValidCredentials_ShouldSetUserInSessionContext()
+        public void Execute_WhenMachineNameDoesNotMatch_ShouldReturnFailure()
+        {
+            // Arrange
+            string plainPassword = "MiPasswordSegura123";
+            string hashedPassword = PasswordHasher.Hash(plainPassword);
+            var query = new UserLoginQueryDto("carlos", plainPassword);
+            var storedUser = new AuthUserDto(42, "carlos", hashedPassword, "PC-OFICINA");
+
+            _mockEnvironmentContext.Setup(e => e.GetMachineIdentity()).Returns("PC-MALAGA");
+            _mockAuthRepository.Setup(r => r.Find(query)).Returns(storedUser);
+
+            // Act
+            var result = _loginService.Execute(query);
+
+            // Assert
+            Assert.False(result.IsSuccess);
+            Assert.Contains("Credenciales incorrectas.", result.Errors);
+            _mockSessionContext.Verify(s => s.SetUser(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [Fact]
+        public void Execute_WithValidCredentials_ShouldReturnSuccessAndSetUserInSessionContext()
         {
             // Arrange
             string plainPassword = "MiPasswordSegura123";
@@ -99,17 +135,16 @@ namespace ERP.Application.Tests.Services
             var query = new UserLoginQueryDto("carlos", plainPassword);
             var storedUser = new AuthUserDto(42, "carlos", hashedPassword, "PC-MALAGA");
 
-            // ✨ CORRECCIÓN: Simulamos que la máquina actual desde la que se ejecuta es PC-MALAGA
-            _mockenvironmentContext.Setup(e => e.GetMachineIdentity()).Returns("PC-MALAGA");
-
+            _mockEnvironmentContext.Setup(e => e.GetMachineIdentity()).Returns("PC-MALAGA");
             _mockAuthRepository.Setup(r => r.Find(query)).Returns(storedUser);
 
             // Act
-            _loginService.Execute(query);
+            var result = _loginService.Execute(query);
 
             // Assert
+            Assert.True(result.IsSuccess);
+            Assert.Empty(result.Errors);
             _mockSessionContext.Verify(s => s.SetUser(42, "carlos", "PC-MALAGA"), Times.Once);
         }
-
     }
 }

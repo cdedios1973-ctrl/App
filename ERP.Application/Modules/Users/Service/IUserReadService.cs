@@ -1,8 +1,7 @@
 ﻿using System;
-using ERP.Application.Common;
+using System.Collections.Generic;
 
 namespace ERP.Application.Modules.Users.Service;
-
 /// <summary>
 /// Define la operación de búsqueda para la gestión de usuarios.
 /// </summary>

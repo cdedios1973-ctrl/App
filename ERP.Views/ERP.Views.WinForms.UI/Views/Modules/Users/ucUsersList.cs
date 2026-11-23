@@ -11,7 +11,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-// TODO : quitar el dto de application por querydto.
 namespace ERP.Views.WinForms.UI.Controls.Entity
 {
     public partial class ucUsersList : UserControl, IUsersView

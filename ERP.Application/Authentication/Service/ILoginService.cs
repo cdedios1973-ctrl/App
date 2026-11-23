@@ -1,10 +1,11 @@
-﻿using System;
+﻿using ERP.Application.Common;
 using ERP.Domain.Queries;
+using System;
 
 namespace ERP.Application.Authentication.LoginService;
 
 public interface ILoginService
 {
-    void Execute(UserLoginQueryDto userToLogin);
+    OperationResult Execute(UserLoginQueryDto userToLogin);
 
 }

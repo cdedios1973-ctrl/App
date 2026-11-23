@@ -1,9 +1,8 @@
 ﻿using System;
-
 using ERP.Application.Authentication.LoginService;
+using ERP.Application.Common;
 using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
-
 /// <summary>
 /// Presnter: Layer responsible for communicating view requests to Application calls
 /// </summary>
@@ -35,13 +34,11 @@ internal sealed class LoginServicePresenter
         var dto = new UserLoginQueryDto(_view.User, _view.Pass);
         try
         {
-            // TODO : Si ISessionContext = ok (avisar al manager por el evento SystemLoginSuccess).
-            this._loginService.Execute(dto);
-            SystemLoginSuccess?.Invoke(this, EventArgs.Empty);
-        }
-        catch (BusinessRuleException ex)
-        {
-            this._view.DisplayErrors(new List<string> { ex.Message });
+            OperationResult result = this._loginService.Execute(dto);
+            if (result.IsSuccess)
+                SystemLoginSuccess?.Invoke(this, EventArgs.Empty);
+            else
+                this._view.DisplayErrors(result.Errors);
         }
         catch (Exception ex)
         {
