@@ -15,6 +15,8 @@ namespace ERP.Views.WinForms.UI.Controls.ItemCards
         public icardUser()
         {
             InitializeComponent();
+
+            Cursor = Cursors.Hand;
         }
     }
 }

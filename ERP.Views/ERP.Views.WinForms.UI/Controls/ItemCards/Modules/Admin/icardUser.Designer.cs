@@ -81,9 +81,9 @@
             label1.FlatStyle = FlatStyle.Flat;
             label1.Font = new Font("Segoe MDL2 Assets", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(64, 64, 64);
-            label1.Location = new Point(27, 21);
+            label1.Location = new Point(33, 24);
             label1.Name = "label1";
-            label1.Size = new Size(49, 35);
+            label1.Size = new Size(36, 28);
             label1.TabIndex = 9;
             label1.Text = "";
             label1.TextAlign = ContentAlignment.MiddleCenter;

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Windows.Forms;
-using ERP.Views.Presenter.Modules.Login;
+﻿using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
@@ -9,6 +6,9 @@ using ERP.Views.WinForms.UI.Controls.Entity;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Collections.Generic;
+using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -81,7 +81,8 @@ internal class ERPManager : ApplicationContext
         var frmMain = scope.ServiceProvider.GetRequiredService<FrmMain>();
         var principalPresenter = scope.ServiceProvider.GetRequiredService<MainPresenter>();
 
-        principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleShow(moduleKey, principalPresenter);
+        //principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleShow(moduleKey, principalPresenter);
+        principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleActivate(moduleKey, principalPresenter);
         principalPresenter.CloseModuleRequested += (s, moduleKey) => ModuleDispose(moduleKey);
 
         frmMain.FormClosed += (s, args) =>
@@ -92,10 +93,40 @@ internal class ERPManager : ApplicationContext
         };
 
         frmMain.Show();
-        principalPresenter.InitializeDefaultModule();
+        //principalPresenter.InitializeDefaultModule();
     
     }
+    private void ModuleActivate(string moduleKey, MainPresenter presenter)
+    {
+        if (presenter == null || _moduleScopes.ContainsKey(moduleKey))
+            return;
 
+        var moduleScope = _serviceProvider.CreateScope();
+        try
+        {
+            var sp = moduleScope.ServiceProvider;
+            UserControl moduleView;
+
+            switch (moduleKey)
+            {
+                case "USERS":
+                    moduleView = sp.GetRequiredService<ucUsersList>();
+                    _ = sp.GetRequiredService<UsersPresenter>();
+                    break;
+                default:
+                    throw new NotSupportedException($"Módulo no registrado: {moduleKey}");
+            }
+
+            _moduleScopes[moduleKey] = moduleScope;
+            presenter.AddModuleView(moduleKey, moduleView);
+        }
+        catch
+        {
+            moduleScope.Dispose();
+            throw;
+        }
+    }
+/*
     private void ModuleShow(string moduleKey, MainPresenter presenter)
     {
         if (presenter == null || _moduleScopes.ContainsKey(moduleKey))
@@ -107,7 +138,6 @@ internal class ERPManager : ApplicationContext
         {
             // 2. Resolver UserControl y Presenter
             UserControl moduleView = ResolveModuleControl(moduleKey, moduleScope.ServiceProvider);
-
             // 3. Guardar scope entregar el UserControl a FrmMain
             _moduleScopes[moduleKey] = moduleScope;
             presenter.AddModuleView(moduleKey, moduleView);
@@ -124,20 +154,18 @@ internal class ERPManager : ApplicationContext
         switch (moduleKey)
         {
             case "USERS":
-                var usersView = sp.GetRequiredService<ucUsersList>(); // O el nombre de tu UserControl
+                var usersView = sp.GetRequiredService<ucUsersList>();
                 _ = sp.GetRequiredService<UsersPresenter>();
                 return usersView;
             case "DASHBOARD":
-                // var dashView = sp.GetRequiredService<UcDashboard>();
-                // _ = sp.GetRequiredService<DashboardPresenter>();
-                // return dashView;
-                return new UserControl(); // Placeholder temporal para que arranque
-
+                var dashView = sp.GetRequiredService<ucDashboard>();
+                 _ = sp.GetRequiredService<UserDashboardPresenter>();
+                return dashView;
             default:
                 throw new NotSupportedException($"Módulo no registrado: {moduleKey}");
         }
     }
-
+*/
     private void ModuleDispose(string moduleKey)
     {
         if (_moduleScopes.Remove(moduleKey, out var moduleScope))

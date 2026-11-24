@@ -9,7 +9,7 @@ using ERP.Domain.Interfaces.Authentication;
 /// </summary>
 namespace ERP.Views.Presenter.Modules.Users;
 
-public class UsersPresenter
+public sealed class UsersPresenter
 {
     private readonly IUsersView _view;
     private readonly ISessionContext _sessionContext;
@@ -28,7 +28,7 @@ public class UsersPresenter
         this._userReadService = userReadService;
         this._userWriteService = userWriteService;
 
-        _view.ApplyFilterClick += OnApplyFilter;
+        this._view.ApplyFilterClick += OnApplyFilter;
     }
 
     // TODO: el sessionContext para los permisos.

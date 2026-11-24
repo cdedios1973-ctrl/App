@@ -19,7 +19,6 @@ namespace ERP.Views.WinForms.UI.Controls.ItemCards.Admin
             InitializeComponent();
             Cursor = Cursors.Hand;
 
-            // Propagamos el clic del Label al UserControl padre para que toda la tarjeta sea clicable
             lblTitle.Click += (s, e) => OnClick(e);
         }
 

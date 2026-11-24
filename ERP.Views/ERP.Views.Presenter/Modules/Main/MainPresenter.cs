@@ -29,10 +29,10 @@ public sealed class MainPresenter : IDisposable
     }
 
     // Llamado por ERPManager tras suscribirse a los eventos
-    public void InitializeDefaultModule()
-    {
-        OpenOrActivateModule("DASHBOARD");
-    }
+    //public void InitializeDefaultModule()
+    //{
+        //OpenOrActivateModule("DASHBOARD");
+    //}
     public void AddModuleView(string moduleKey, object moduleView) => _view.AddModuleView(moduleKey, moduleView);
 
     private void OnViewModuleRequested(object? sender, string moduleKey)
@@ -63,7 +63,7 @@ public sealed class MainPresenter : IDisposable
         string keyToClose = moduleKey.ToUpperInvariant();
 
         // Protegemos el Dashboard
-        if (keyToClose == "DASHBOARD") return;
+        //if (keyToClose == "DASHBOARD") return;
 
         if (_openedModules.Remove(keyToClose))
         {
@@ -81,29 +81,6 @@ public sealed class MainPresenter : IDisposable
             }
         }
     }
-
-    /*
-    private void OnViewCloseModuleRequested(object? sender, string moduleKey)
-    {
-        if (string.IsNullOrEmpty(_activeModule) || _activeModule == "DASHBOARD")
-            return;
-
-        string keyToClose = _activeModule;
-
-        if (_openedModules.Remove(keyToClose))
-        {
-            _view.RemoveModuleView(keyToClose);
-            CloseModuleRequested?.Invoke(this, keyToClose);
-        }
-
-        // Volvemos al último módulo abierto usando el mismo orquestador
-        string? nextModule = _openedModules.LastOrDefault();
-        if (nextModule != null)
-        {
-            OpenOrActivateModule(nextModule);
-        }
-    }
-    */
 
     private void OnViewCloseApplicationRequested(object? sender, EventArgs e)
     {

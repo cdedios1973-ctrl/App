@@ -38,7 +38,10 @@ public partial class FrmMain : Form, IMainView
         btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
 
         // Botones del menú lateral (usan Tag o mapeo directo a clave de módulo)
-        btnDashboard.Click += (s, e) => OpenModuleRequested?.Invoke(this, "DASHBOARD");
+        
+        // TODO : btnDashboard -> pone el home arriba
+
+        //btnDashboard.Click += (s, e) => OpenModuleRequested?.Invoke(this, "DASHBOARD");
         btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
@@ -55,7 +58,7 @@ public partial class FrmMain : Form, IMainView
 
         control.Dock = DockStyle.Fill;
         _loadedViews[moduleKey] = control;
-        pnlDashboard.Controls.Add(control);
+        pnlWorkZone.Controls.Add(control);
 
         AddNavigationTab(moduleKey);
     }
@@ -86,7 +89,7 @@ public partial class FrmMain : Form, IMainView
         if (!_loadedViews.Remove(moduleKey, out var viewToRemove))
             return;
 
-        pnlDashboard.Controls.Remove(viewToRemove);
+        pnlWorkZone.Controls.Remove(viewToRemove);
         RemoveNavigationTab(moduleKey);
 
         if (_activeModuleKey == moduleKey)
@@ -222,4 +225,5 @@ public partial class FrmMain : Form, IMainView
         _moving = false;
     }
     #endregion
+
 }
