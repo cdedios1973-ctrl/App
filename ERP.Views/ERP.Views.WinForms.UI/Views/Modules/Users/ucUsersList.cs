@@ -1,6 +1,7 @@
 ﻿using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
+using ERP.Views.WinForms.UI.Views.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -48,6 +49,7 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
                 {
                     _selectedUser = user;
                     // Disparar el evento detalle/edición
+                    this.ShowUserDetail(user);
                 };
                 flpAdmin.Controls.Add(card);
             }
@@ -65,6 +67,12 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
                 flpAdmin.Controls.Add(btn);
             }
             */
+        }
+
+        public void ShowUserDetail(UserDto dto)
+        {
+            // TODO : capturar el resultado y llamar a los metodos.
+            var frm = new FrmUser(dto).ShowDialog();
         }
 
         public void LoadUserForm(UserDto userDto)
