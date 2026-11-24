@@ -38,14 +38,21 @@ public partial class FrmMain : Form, IMainView
         btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
 
         // Botones del menú lateral (usan Tag o mapeo directo a clave de módulo)
-        
+
         // TODO : btnDashboard -> pone el home arriba
 
-        //btnDashboard.Click += (s, e) => OpenModuleRequested?.Invoke(this, "DASHBOARD");
+        btnDashboard.Click += BtnDashboard_Click;
         btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
     }
+
+    private void BtnDashboard_Click(object? sender, EventArgs e)
+    {
+        this.pnlWorkZone.Height = 40;
+        GetModuleDisplayName("DASHBOARD");
+    }
+
 
     // =========================================================================
     // ÓRDENES DESDE EL PRESENTER (IMainView)
@@ -56,7 +63,7 @@ public partial class FrmMain : Form, IMainView
         if (moduleView is not UserControl control || _loadedViews.ContainsKey(moduleKey))
             return;
 
-        control.Dock = DockStyle.Fill;
+        //control.Dock = DockStyle.Fill;
         _loadedViews[moduleKey] = control;
         pnlWorkZone.Controls.Add(control);
 
@@ -82,6 +89,7 @@ public partial class FrmMain : Form, IMainView
 
         UpdateNavigationTabsStyle(moduleKey);
         RefreshHeader("Inicio", GetModuleDisplayName(moduleKey));
+        pnlWorkZone.Height = (pnlHome.Height - 27);
     }
 
     public void RemoveModuleView(string moduleKey)

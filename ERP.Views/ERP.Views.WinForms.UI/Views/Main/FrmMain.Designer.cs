@@ -58,6 +58,7 @@
             btnDashboard = new Button();
             pnlWorkZone = new Panel();
             pnlHome = new Panel();
+            button2 = new Button();
             label1 = new Label();
             label3 = new Label();
             flowLayoutPanel3 = new FlowLayoutPanel();
@@ -76,7 +77,6 @@
             lbl002 = new Label();
             lblSep001 = new Label();
             lbl01 = new Label();
-            button1 = new Button();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -429,15 +429,16 @@
             // 
             // pnlWorkZone
             // 
-            pnlWorkZone.Location = new Point(209, 719);
+            pnlWorkZone.Dock = DockStyle.Bottom;
+            pnlWorkZone.Location = new Point(206, 706);
             pnlWorkZone.Name = "pnlWorkZone";
             pnlWorkZone.Padding = new Padding(20);
-            pnlWorkZone.Size = new Size(813, 27);
+            pnlWorkZone.Size = new Size(821, 40);
             pnlWorkZone.TabIndex = 16;
             // 
             // pnlHome
             // 
-            pnlHome.Controls.Add(button1);
+            pnlHome.Controls.Add(button2);
             pnlHome.Controls.Add(label1);
             pnlHome.Controls.Add(label3);
             pnlHome.Controls.Add(flowLayoutPanel3);
@@ -449,17 +450,33 @@
             pnlHome.Controls.Add(lbl002);
             pnlHome.Controls.Add(lblSep001);
             pnlHome.Controls.Add(lbl01);
-            pnlHome.Location = new Point(209, 109);
+            pnlHome.Dock = DockStyle.Fill;
+            pnlHome.Location = new Point(206, 103);
             pnlHome.Name = "pnlHome";
             pnlHome.Padding = new Padding(20);
-            pnlHome.Size = new Size(813, 604);
+            pnlHome.Size = new Size(821, 603);
             pnlHome.TabIndex = 0;
+            // 
+            // button2
+            // 
+            button2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button2.FlatAppearance.BorderColor = Color.Silver;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Marlett", 8.25F);
+            button2.ForeColor = Color.Black;
+            button2.Location = new Point(786, 7);
+            button2.Margin = new Padding(4, 3, 4, 3);
+            button2.Name = "button2";
+            button2.Size = new Size(23, 21);
+            button2.TabIndex = 25;
+            button2.Text = "0";
+            button2.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
             label1.FlatStyle = FlatStyle.Flat;
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(44, 6);
+            label1.Location = new Point(38, 6);
             label1.Name = "label1";
             label1.Size = new Size(292, 15);
             label1.TabIndex = 23;
@@ -469,19 +486,19 @@
             // 
             label3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label3.BackColor = Color.Gray;
-            label3.Location = new Point(45, 26);
+            label3.Location = new Point(39, 26);
             label3.Name = "label3";
-            label3.Size = new Size(729, 1);
+            label3.Size = new Size(737, 1);
             label3.TabIndex = 22;
             // 
             // flowLayoutPanel3
             // 
             flowLayoutPanel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             flowLayoutPanel3.Controls.Add(icardConfig1);
-            flowLayoutPanel3.Location = new Point(152, 416);
+            flowLayoutPanel3.Location = new Point(146, 416);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
             flowLayoutPanel3.Padding = new Padding(15, 20, 5, 5);
-            flowLayoutPanel3.Size = new Size(618, 153);
+            flowLayoutPanel3.Size = new Size(626, 153);
             flowLayoutPanel3.TabIndex = 21;
             // 
             // icardConfig1
@@ -500,10 +517,10 @@
             flowLayoutPanel4.Controls.Add(icardOrder1);
             flowLayoutPanel4.Controls.Add(icardDeliveryNote1);
             flowLayoutPanel4.Controls.Add(icardBill1);
-            flowLayoutPanel4.Location = new Point(152, 251);
+            flowLayoutPanel4.Location = new Point(146, 251);
             flowLayoutPanel4.Name = "flowLayoutPanel4";
             flowLayoutPanel4.Padding = new Padding(15, 20, 5, 5);
-            flowLayoutPanel4.Size = new Size(618, 153);
+            flowLayoutPanel4.Size = new Size(626, 153);
             flowLayoutPanel4.TabIndex = 20;
             // 
             // icardOrder1
@@ -539,10 +556,10 @@
             flpAdmin.Controls.Add(icardUser1);
             flpAdmin.Controls.Add(icardRoles1);
             flpAdmin.Controls.Add(icardBussiness1);
-            flpAdmin.Location = new Point(153, 85);
+            flpAdmin.Location = new Point(147, 85);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
-            flpAdmin.Size = new Size(618, 153);
+            flpAdmin.Size = new Size(626, 153);
             flpAdmin.TabIndex = 19;
             // 
             // icardUser1
@@ -574,9 +591,9 @@
             // 
             lblSep003.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblSep003.BackColor = Color.DarkGray;
-            lblSep003.Location = new Point(43, 412);
+            lblSep003.Location = new Point(37, 412);
             lblSep003.Name = "lblSep003";
-            lblSep003.Size = new Size(727, 1);
+            lblSep003.Size = new Size(735, 1);
             lblSep003.TabIndex = 18;
             // 
             // lbl003
@@ -585,7 +602,7 @@
             lbl003.AutoSize = true;
             lbl003.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lbl003.ForeColor = Color.DimGray;
-            lbl003.Location = new Point(42, 397);
+            lbl003.Location = new Point(36, 397);
             lbl003.Name = "lbl003";
             lbl003.Size = new Size(84, 15);
             lbl003.TabIndex = 17;
@@ -596,9 +613,9 @@
             // 
             lblSep002.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblSep002.BackColor = Color.DarkGray;
-            lblSep002.Location = new Point(43, 246);
+            lblSep002.Location = new Point(37, 246);
             lblSep002.Name = "lblSep002";
-            lblSep002.Size = new Size(727, 1);
+            lblSep002.Size = new Size(735, 1);
             lblSep002.TabIndex = 16;
             // 
             // lbl002
@@ -606,7 +623,7 @@
             lbl002.AutoSize = true;
             lbl002.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lbl002.ForeColor = Color.DimGray;
-            lbl002.Location = new Point(42, 231);
+            lbl002.Location = new Point(36, 231);
             lbl002.Name = "lbl002";
             lbl002.Size = new Size(71, 15);
             lbl002.TabIndex = 15;
@@ -617,9 +634,9 @@
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblSep001.BackColor = Color.DarkGray;
-            lblSep001.Location = new Point(45, 81);
+            lblSep001.Location = new Point(39, 81);
             lblSep001.Name = "lblSep001";
-            lblSep001.Size = new Size(727, 1);
+            lblSep001.Size = new Size(735, 1);
             lblSep001.TabIndex = 14;
             // 
             // lbl01
@@ -627,21 +644,12 @@
             lbl01.AutoSize = true;
             lbl01.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lbl01.ForeColor = Color.DimGray;
-            lbl01.Location = new Point(44, 66);
+            lbl01.Location = new Point(38, 66);
             lbl01.Name = "lbl01";
             lbl01.Size = new Size(90, 15);
             lbl01.TabIndex = 13;
             lbl01.Text = "Administración";
             lbl01.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(773, 6);
-            button1.Name = "button1";
-            button1.Size = new Size(33, 23);
-            button1.TabIndex = 24;
-            button1.Text = "<";
-            button1.UseVisualStyleBackColor = true;
             // 
             // FrmMain
             // 
@@ -652,12 +660,12 @@
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1027, 768);
             Controls.Add(pnlHome);
+            Controls.Add(pnlWorkZone);
             Controls.Add(pnlMenu);
             Controls.Add(statusBar);
             Controls.Add(pnlBreads);
             Controls.Add(mnuMain);
             Controls.Add(pnlTitle);
-            Controls.Add(pnlWorkZone);
             DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
             IsMdiContainer = true;
@@ -732,6 +740,6 @@
         private Label lbl01;
         private Label label1;
         private Label label3;
-        private Button button1;
+        private Button button2;
     }
 }
