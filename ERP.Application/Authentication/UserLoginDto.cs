@@ -1,8 +1,6 @@
 ﻿using System;
 //using System.Text.Json.Serialization;
 
-namespace ERP.Application.Authentication.Dto;
-
 /// <summary>
 /// DTO de la tabla maestra 'UserLogin' (Vista).
 /// Implementa una relación 1:1 para desacoplar las credenciales de acceso de los datos personales del usuario.
@@ -14,6 +12,8 @@ namespace ERP.Application.Authentication.Dto;
 /// - Seguridad: Autenticación básica. Pendiente de migrar a un sistema basado en Roles/Tokens (Identity).
 /// - Escalabilidad: Permite el particionamiento o separación física de la BD de accesos en el futuro.
 /// </remarks>
+
+namespace ERP.Application.Authentication.Dto;
 
 //[Serializable()] // TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
 public sealed record class UserLoginDto

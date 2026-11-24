@@ -5,8 +5,7 @@
 /// </summary>
 
 namespace ERP.Domain.Entity;
-
-internal sealed record class UserLogin
+public sealed record class UserLogin
 {
     public long Id { get; init; }
     public long UserId { get; init; }

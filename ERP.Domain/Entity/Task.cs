@@ -5,7 +5,7 @@
 /// </summary>
 namespace ERP.Domain.Entity;
 
-internal sealed record class Task
+public sealed record class Task
 {
     public long Id { get; init; }
     public string Name { get; init; }

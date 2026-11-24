@@ -1,18 +1,18 @@
 ﻿using System;
 
-/// <summary>
-/// Dto para inicio de sesion de usuario.
-///<remarks>Esta clase NO es serializabe.</remarks> 
-/// </summary>
-
 namespace ERP.Application.Authentication.Dto;
 
-public sealed record class AuthUserDto
+/// <summary>
+/// DTO para inicio de sesión de usuario.
+/// <remarks>Esta clase NO es serializable.</remarks> 
+/// </summary>
+public sealed record AuthUserDto
 {
-    internal long UserId { get; init; }
-    internal string UserName { get; init; }
-    internal string PasswordHash { get; init; }
-    internal string MachineName { get; init; }
+    public long UserId { get; init; }
+    public string UserName { get; init; }
+    public string PasswordHash { get; init; }
+    public string MachineName { get; init; }
+    public string Role { get; init; }
 
     /// <summary>
     /// Inicializa una nueva instancia <see cref="AuthUserDto"/>.
@@ -21,23 +21,25 @@ public sealed record class AuthUserDto
     /// <param name="userName">Nombre de usuario</param>
     /// <param name="passwordHash">Password de usuario</param>
     /// <param name="machineName">Identidad del pc</param>
-    public AuthUserDto(long userId, string userName, string passwordHash, string machineName)
+    /// <param name="role">Rol del usuario</param>
+    public AuthUserDto(long userId, string userName, string passwordHash, string machineName, string role)
     {
-        if (userId <= 0)
+        if (userId is <= 0)
             throw new ArgumentOutOfRangeException(nameof(userId), "El ID de usuario debe ser mayor que cero.");
 
         if (string.IsNullOrWhiteSpace(userName))
-            throw new ArgumentNullException(nameof(userName), "El Nombre de usuario no puede estar vacio.");
+            throw new ArgumentException("El nombre de usuario no puede estar vacío.", nameof(userName));
 
         if (string.IsNullOrWhiteSpace(passwordHash))
-            throw new ArgumentNullException(nameof(passwordHash), "El Password no puede estar vacio.");
+            throw new ArgumentException("El password no puede estar vacío.", nameof(passwordHash));
 
         if (string.IsNullOrWhiteSpace(machineName))
-            throw new ArgumentNullException(nameof(machineName), "El identificador del equipo (MachineName) es obligatorio para iniciar sesión.");
+            throw new ArgumentException("El identificador del equipo (MachineName) es obligatorio para iniciar sesión.", nameof(machineName));
 
         UserId = userId;
         UserName = userName;
         PasswordHash = passwordHash;
         MachineName = machineName;
+        Role = role;
     }
 }

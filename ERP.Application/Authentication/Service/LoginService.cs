@@ -1,10 +1,9 @@
-﻿using ERP.Application.Authentication.Repository;
+﻿using System;
+using ERP.Application.Authentication.Repository;
 using ERP.Application.Common;
-using ERP.Application.Modules.Users;
 using ERP.Application.Security;
 using ERP.Domain.Interfaces.Authentication;
 using ERP.Domain.Queries;
-using System;
 
 namespace ERP.Application.Authentication.LoginService;
 
@@ -33,7 +32,7 @@ public class LoginService : ILoginService
         if (result == null || !PasswordHasher.Verify(user.Password, result.PasswordHash) || result.MachineName != this._environmentContext.GetMachineIdentity())
             return OperationResult.Failure(INCORRECT_CREDENTIALS);
 
-        this._sessionContext.SetUser(result.UserId, result.UserName, result.MachineName);
+        this._sessionContext.SetUser(result.UserId, result.UserName, result.MachineName, result.Role);
         return OperationResult.Success();
 
     }

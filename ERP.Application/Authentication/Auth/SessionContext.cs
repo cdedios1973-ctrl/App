@@ -1,4 +1,9 @@
 ﻿using System;
+
+/// <summary>
+/// 
+/// </summary>
+
 using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Application.Authentication;
@@ -13,9 +18,9 @@ public sealed class SessionContext : ISessionContext
         get { return (this._currentUser != null); }
     }
 
-    public void SetUser(long userId, string userName, string machineName)
+    public void SetUser(long userId, string userName, string machineName, string role)
     {
-        _currentUser = new AuthUser(userId, userName, machineName);
+        _currentUser = new AuthUser(userId, userName, machineName, role);
     }
 
     public void Clear()

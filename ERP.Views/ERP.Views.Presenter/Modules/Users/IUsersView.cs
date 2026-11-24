@@ -12,7 +12,7 @@ public interface IUsersView
 
     // Datos de filtro que el usuario escribió en la UI
     string FilterText { get; }
-    int OnlyActiveUsers { get; }
+    bool OnlyActiveUsers { get; }
 
     UserDto SelectedUser { get; }
 

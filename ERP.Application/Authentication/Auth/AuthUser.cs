@@ -1,8 +1,7 @@
 ﻿using System;
 
 /// <summary>
-/// Sesion de Usuario; uso interno de la aplicacion; Auditoria de registros.
-///<remarks>Esta clase NO es serializabe.</remarks> 
+/// Sesión de Usuario; uso interno de la aplicación; Auditoría de registros.
 /// </summary>
 
 namespace ERP.Application.Authentication;
@@ -12,6 +11,7 @@ public sealed record class AuthUser
     internal long UserId { get; init; }
     internal string UserName { get; init; }
     internal string MachineName { get; init; }
+    internal string Role { get; init; }
 
     /// <summary>
     /// Inicializa una nueva instancia <see cref="AuthUser"/>.
@@ -19,19 +19,18 @@ public sealed record class AuthUser
     /// <param name="userId">Id de usuario</param>
     /// <param name="userName">Nombre de usuario</param>
     /// <param name="machineName">Identidad del pc</param>
-    public AuthUser(long userId, string userName, string machineName)
+    /// <param name="role">Rol del usuario</param>
+    public AuthUser(long userId, string userName, string machineName, string role)
     {
-        if (userId <= 0)
-            throw new ArgumentOutOfRangeException(nameof(userId), "El ID de usuario debe ser mayor que cero.");
-
-        if (string.IsNullOrWhiteSpace(userName))
-            throw new ArgumentNullException(nameof(userName), "El Nombre de usuario no puede estar vacio.");
-
-        if (string.IsNullOrWhiteSpace(machineName))
-            throw new ArgumentNullException(nameof(machineName), "El identificador del equipo (MachineName) es obligatorio para iniciar sesión.");
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(userId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(userName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(machineName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(role);
 
         UserId = userId;
         UserName = userName;
         MachineName = machineName;
+        Role = role.ToUpperInvariant();
+
     }
 }

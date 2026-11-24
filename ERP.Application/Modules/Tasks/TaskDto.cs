@@ -4,7 +4,6 @@
 /// <summary>
 /// DTO de la tabla maestra 'Task' (Vista).
 /// </summary>
-
 namespace ERP.Application.Modules.Tasks;
 
 //[Serializable()] // TODO: Estudiar y cambiar a [JsonSerializable] cuando se migren los serializadores

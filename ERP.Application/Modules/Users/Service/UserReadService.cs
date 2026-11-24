@@ -1,11 +1,9 @@
 ﻿using System;
-using ERP.Application.Common;
+using System.Collections.Generic;
 using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Application.Modules.Users.Service;
-
-// TODO : Implemnentar OperationResult
 
 public sealed class UserReadService : IUserReadService
 {
@@ -14,20 +12,27 @@ public sealed class UserReadService : IUserReadService
 
     public UserReadService(ISessionContext sessionContext, IUserReadRepository userReadRepository)
     {
-        this._sessionContext = sessionContext;
-        this._userReadRepository = userReadRepository;
+        _sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
+        _userReadRepository = userReadRepository ?? throw new ArgumentNullException(nameof(userReadRepository));
     }
 
-    public List<UserDto>? GetUsers(string filter, int onlyActive)
+    public List<UserDto> GetUsersByActive(bool onlyActive = true)
     {
-        if(!this._sessionContext.IsAuthenticated)
-            throw new UnauthorizedAccessException("El usuario no tiene permisos a este área, contacte con el Administrador del sistema.");
+        if (!_sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
 
-        // TODO: añadir campo a la base de datos si el usuario esta activo no.
-        // TODO: hara falta el UserQuery...
+        return _userReadRepository.GetByActiveStatus(onlyActive);
+    }
 
-        var userDto = new UserDto(0, "", filter, "", "", onlyActive);
+    public List<UserDto> FindUsersByName(string name, bool onlyActive = true)
+    {
+        if (!_sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
 
-        return this._userReadRepository.Find(userDto);
+        if (string.IsNullOrWhiteSpace(name))
+            return GetUsersByActive(onlyActive);
+
+        return _userReadRepository.FindByName(name, onlyActive);
     }
 }
+

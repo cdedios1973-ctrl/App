@@ -17,7 +17,7 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
     public partial class ucUsersList : UserControl, IUsersView
     {
         public string FilterText => txtFilter.Text;
-        public int OnlyActiveUsers => chkActive.Checked ? 1 : 0;
+        public bool OnlyActiveUsers => chkActive.Checked; // ? 1 : 0;
 
         private UserDto _selectedUser;
         public UserDto SelectedUser => _selectedUser;
@@ -41,6 +41,7 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
 
             if (users == null) return;
 
+
             foreach (var user in users)
             {
                 var card = new icardListUser();
@@ -48,25 +49,29 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
                 card.Click += (s, e) =>
                 {
                     _selectedUser = user;
-                    // Disparar el evento detalle/edición
                     this.ShowUserDetail(user);
                 };
                 flpAdmin.Controls.Add(card);
             }
+            
             /*
             foreach (var user in users)
             {
                 var btn = new Button
                 {
                     Text = $"{user.Name} {user.Surname}",
-                    Tag = user, // Guardas el DTO completo en el botón para recuperarlo al hacer clic
+                    //Tag = user,
                     Width = 200,
                     Height = 35
                 };
-                btn.Click += (s, e) => _selectedUser = user;
+                btn.Click += (s, e) =>
+                {
+                    _selectedUser = user;
+                    this.ShowUserDetail(user);
+                };
                 flpAdmin.Controls.Add(btn);
             }
-            */
+*/
         }
 
         public void ShowUserDetail(UserDto dto)

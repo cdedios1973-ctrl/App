@@ -8,6 +8,6 @@ public interface ISessionContext
     public string? GetCurrentUserName();
     public long GetCurrentUserId();
     bool IsAuthenticated { get; }
-    void SetUser(long userId, string userName, string machineName);
+    void SetUser(long userId, string userName, string machineName, string role);
     void Clear();
 }

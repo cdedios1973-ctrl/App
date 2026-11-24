@@ -36,9 +36,9 @@ public sealed class UsersPresenter
     private void OnApplyFilter(object? sender, EventArgs e)
     {
         string filter = this._view.FilterText;
-        int onlyActive = this._view.OnlyActiveUsers;
+        bool onlyActive = this._view.OnlyActiveUsers;
 
-        var filteredUsers = this._userReadService.GetUsers(filter, onlyActive);
+        var filteredUsers = this._userReadService.GetUsersByActive(onlyActive);
 
         this._view.SetUsersList(filteredUsers);
     }

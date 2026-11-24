@@ -12,11 +12,11 @@ using ERP.Application.Modules.Users;
 
 namespace ERP.Views.WinForms.UI.Views.Users
 {
-
     public partial class FrmUser : Form
     {
         public UserDto? ResultDto { get; private set; }
         private readonly long? _userId;
+
         public FrmUser(UserDto? userData = null)
         {
             InitializeComponent();
@@ -29,9 +29,8 @@ namespace ERP.Views.WinForms.UI.Views.Users
                 txtSurname.Text = userData.Surname;
                 txtAddress.Text = userData.Address;
             }
-
             this.btnClose.Click += BtnClose_Click;
-
+            this.FormClosing += FrmUser_FormClosed;
         }
 
         private void BtnClose_Click(object? sender, EventArgs e)
@@ -39,9 +38,10 @@ namespace ERP.Views.WinForms.UI.Views.Users
             this.Close();
         }
 
-        private void FrmUser_FormClosed(object sender, FormClosedEventArgs e)
+        private void FrmUser_FormClosed(object? sender, FormClosingEventArgs e)
         {
             this.btnClose.Click -= BtnClose_Click;
+            this.FormClosing -= FrmUser_FormClosed;
         }
 
         protected override void OnPaint(PaintEventArgs e)

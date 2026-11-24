@@ -5,8 +5,9 @@ using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Entity;
 using ERP.Domain.Interfaces.Authentication;
 
-// Applying : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
+// TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
 //          aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
+
 namespace ERP.Application.Modules.Users.Service;
 
 public sealed class UserWriteService : IUserWriteService
@@ -35,10 +36,11 @@ public sealed class UserWriteService : IUserWriteService
         if (validation.Count > 0)
             return OperationResult.Failure(validation);
 
+        // TODO : Crear la consulta en el repositorio
         // if(this._this._userReadRepository.Exist(new UserQuery(user.CountryIdentity));
         //return OperationResult.Failure("Ya existe un usuario con este Identificador.");
 
-        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
+        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Role, user.Active);
         bool suceess = this._userRepository.Insert(userEntity);
 
         return suceess
@@ -57,7 +59,7 @@ public sealed class UserWriteService : IUserWriteService
 
         // TODO : bloquear en la vista los datos que no son editables,
         // ademas en repositorio se elimina del sqlitecommand los campos no editables.
-        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
+        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Role, user.Active);
         bool suceess = this._userRepository.Update(entity);
 
         return suceess
@@ -76,7 +78,7 @@ public sealed class UserWriteService : IUserWriteService
         bool suceess = false;
         if (user.Id > 0)
         {
-            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Active);
+            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Role, user.Active);
             suceess = this._userRepository.Delete(userEntity);
         }
         return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");
