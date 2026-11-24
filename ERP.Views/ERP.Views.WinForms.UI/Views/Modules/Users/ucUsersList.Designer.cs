@@ -35,7 +35,6 @@
             txtFilter = new TextBox();
             lblSearch = new Label();
             icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
-            lblTitle = new Label();
             chkActive = new CheckBox();
             btnFilter = new Button();
             panel1 = new Panel();
@@ -45,14 +44,14 @@
             // btnClose
             // 
             btnClose.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatAppearance.BorderColor = Color.Silver;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(716, 4);
+            btnClose.Location = new Point(788, 3);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(23, 27);
+            btnClose.Size = new Size(23, 21);
             btnClose.TabIndex = 14;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
@@ -60,20 +59,20 @@
             // flpAdmin
             // 
             flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            flpAdmin.Location = new Point(132, 68);
+            flpAdmin.Location = new Point(171, 60);
             flpAdmin.Margin = new Padding(0);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
-            flpAdmin.Size = new Size(608, 478);
+            flpAdmin.Size = new Size(597, 529);
             flpAdmin.TabIndex = 13;
             // 
             // lblSep001
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblSep001.BackColor = Color.Gray;
-            lblSep001.Location = new Point(25, 63);
+            lblSep001.BackColor = Color.Silver;
+            lblSep001.Location = new Point(168, 52);
             lblSep001.Name = "lblSep001";
-            lblSep001.Size = new Size(716, 1);
+            lblSep001.Size = new Size(600, 1);
             lblSep001.TabIndex = 12;
             // 
             // lblWindow001
@@ -99,7 +98,7 @@
             txtFilter.BorderStyle = BorderStyle.None;
             txtFilter.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtFilter.ForeColor = Color.FromArgb(64, 64, 64);
-            txtFilter.Location = new Point(408, 40);
+            txtFilter.Location = new Point(539, 28);
             txtFilter.Name = "txtFilter";
             txtFilter.Size = new Size(188, 20);
             txtFilter.TabIndex = 16;
@@ -111,9 +110,9 @@
             lblSearch.FlatStyle = FlatStyle.Flat;
             lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSearch.ForeColor = Color.DimGray;
-            lblSearch.Location = new Point(322, 41);
+            lblSearch.Location = new Point(474, 31);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(80, 17);
+            lblSearch.Size = new Size(59, 17);
             lblSearch.TabIndex = 17;
             lblSearch.Text = "buscar:";
             lblSearch.TextAlign = ContentAlignment.MiddleRight;
@@ -127,27 +126,18 @@
             icardUser1.Size = new Size(81, 115);
             icardUser1.TabIndex = 18;
             // 
-            // lblTitle
-            // 
-            lblTitle.FlatStyle = FlatStyle.Flat;
-            lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(24, 43);
-            lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(292, 15);
-            lblTitle.TabIndex = 19;
-            lblTitle.Text = "root@erp_system:~/erp/administracion/usuarios#";
-            // 
             // chkActive
             // 
             chkActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chkActive.BackColor = Color.Transparent;
+            chkActive.CheckAlign = ContentAlignment.MiddleRight;
             chkActive.Checked = true;
             chkActive.CheckState = CheckState.Checked;
             chkActive.FlatStyle = FlatStyle.Flat;
             chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkActive.Location = new Point(643, 37);
+            chkActive.Location = new Point(382, 29);
             chkActive.Name = "chkActive";
-            chkActive.Size = new Size(88, 22);
+            chkActive.Size = new Size(88, 20);
             chkActive.TabIndex = 21;
             chkActive.Text = "¿ Activo ?";
             chkActive.TextAlign = ContentAlignment.MiddleCenter;
@@ -155,7 +145,7 @@
             // 
             // btnFilter
             // 
-            btnFilter.Location = new Point(602, 37);
+            btnFilter.Location = new Point(733, 25);
             btnFilter.Name = "btnFilter";
             btnFilter.Size = new Size(35, 23);
             btnFilter.TabIndex = 22;
@@ -167,7 +157,7 @@
             panel1.BackColor = Color.Transparent;
             panel1.Controls.Add(icardUser1);
             panel1.Controls.Add(lblWindow001);
-            panel1.Location = new Point(33, 69);
+            panel1.Location = new Point(67, 28);
             panel1.Name = "panel1";
             panel1.Size = new Size(81, 159);
             panel1.TabIndex = 23;
@@ -177,17 +167,16 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            Controls.Add(lblSep001);
             Controls.Add(panel1);
             Controls.Add(btnFilter);
             Controls.Add(chkActive);
-            Controls.Add(lblTitle);
             Controls.Add(txtFilter);
             Controls.Add(lblSearch);
             Controls.Add(btnClose);
             Controls.Add(flpAdmin);
-            Controls.Add(lblSep001);
             Name = "ucUsersList";
-            Size = new Size(769, 562);
+            Size = new Size(821, 603);
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -202,7 +191,6 @@
         private TextBox txtFilter;
         private Label lblSearch;
         private ItemCards.icardUser icardUser1;
-        private Label lblTitle;
         private CheckBox chkActive;
         private Button btnFilter;
         private Panel panel1;

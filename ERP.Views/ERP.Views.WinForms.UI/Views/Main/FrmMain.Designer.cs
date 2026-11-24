@@ -68,9 +68,9 @@
             icardDeliveryNote1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardDeliveryNote();
             icardBill1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardBill();
             flpAdmin = new FlowLayoutPanel();
-            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
-            icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
-            icardBussiness1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardBussiness();
+            icardUser = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
+            icardRoles = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
+            icardBussiness = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardBussiness();
             lblSep003 = new Label();
             lbl003 = new Label();
             lblSep002 = new Label();
@@ -430,10 +430,10 @@
             // pnlWorkZone
             // 
             pnlWorkZone.Dock = DockStyle.Bottom;
-            pnlWorkZone.Location = new Point(206, 706);
+            pnlWorkZone.Location = new Point(206, 729);
             pnlWorkZone.Name = "pnlWorkZone";
-            pnlWorkZone.Padding = new Padding(20);
-            pnlWorkZone.Size = new Size(821, 40);
+            pnlWorkZone.Padding = new Padding(20, 5, 20, 20);
+            pnlWorkZone.Size = new Size(821, 17);
             pnlWorkZone.TabIndex = 16;
             // 
             // pnlHome
@@ -454,7 +454,7 @@
             pnlHome.Location = new Point(206, 103);
             pnlHome.Name = "pnlHome";
             pnlHome.Padding = new Padding(20);
-            pnlHome.Size = new Size(821, 603);
+            pnlHome.Size = new Size(821, 626);
             pnlHome.TabIndex = 0;
             // 
             // button2
@@ -553,39 +553,39 @@
             // flpAdmin
             // 
             flpAdmin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            flpAdmin.Controls.Add(icardUser1);
-            flpAdmin.Controls.Add(icardRoles1);
-            flpAdmin.Controls.Add(icardBussiness1);
+            flpAdmin.Controls.Add(icardUser);
+            flpAdmin.Controls.Add(icardRoles);
+            flpAdmin.Controls.Add(icardBussiness);
             flpAdmin.Location = new Point(147, 85);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
             flpAdmin.Size = new Size(626, 153);
             flpAdmin.TabIndex = 19;
             // 
-            // icardUser1
+            // icardUser
             // 
-            icardUser1.Location = new Point(29, 20);
-            icardUser1.Margin = new Padding(14, 0, 25, 15);
-            icardUser1.Name = "icardUser1";
-            icardUser1.Size = new Size(104, 122);
-            icardUser1.TabIndex = 3;
+            icardUser.Location = new Point(29, 20);
+            icardUser.Margin = new Padding(14, 0, 25, 15);
+            icardUser.Name = "icardUser";
+            icardUser.Size = new Size(104, 122);
+            icardUser.TabIndex = 3;
             // 
-            // icardRoles1
+            // icardRoles
             // 
-            icardRoles1.Location = new Point(172, 20);
-            icardRoles1.Margin = new Padding(14, 0, 25, 15);
-            icardRoles1.Name = "icardRoles1";
-            icardRoles1.Size = new Size(104, 122);
-            icardRoles1.TabIndex = 4;
+            icardRoles.Location = new Point(172, 20);
+            icardRoles.Margin = new Padding(14, 0, 25, 15);
+            icardRoles.Name = "icardRoles";
+            icardRoles.Size = new Size(104, 122);
+            icardRoles.TabIndex = 4;
             // 
-            // icardBussiness1
+            // icardBussiness
             // 
-            icardBussiness1.Enabled = false;
-            icardBussiness1.Location = new Point(315, 20);
-            icardBussiness1.Margin = new Padding(14, 0, 25, 15);
-            icardBussiness1.Name = "icardBussiness1";
-            icardBussiness1.Size = new Size(104, 122);
-            icardBussiness1.TabIndex = 5;
+            icardBussiness.Enabled = false;
+            icardBussiness.Location = new Point(315, 20);
+            icardBussiness.Margin = new Padding(14, 0, 25, 15);
+            icardBussiness.Name = "icardBussiness";
+            icardBussiness.Size = new Size(104, 122);
+            icardBussiness.TabIndex = 5;
             // 
             // lblSep003
             // 
@@ -729,9 +729,9 @@
         private Controls.ItemCards.Billing.icardDeliveryNote icardDeliveryNote1;
         private Controls.ItemCards.Billing.icardBill icardBill1;
         private FlowLayoutPanel flpAdmin;
-        private Controls.ItemCards.icardUser icardUser1;
-        private Controls.ItemCards.Admin.icardRoles icardRoles1;
-        private Controls.ItemCards.Admin.icardBussiness icardBussiness1;
+        private Controls.ItemCards.icardUser icardUser;
+        private Controls.ItemCards.Admin.icardRoles icardRoles;
+        private Controls.ItemCards.Admin.icardBussiness icardBussiness;
         private Label lblSep003;
         private Label lbl003;
         private Label lblSep002;

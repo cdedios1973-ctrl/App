@@ -25,32 +25,34 @@ public partial class FrmMain : Form, IMainView
     {
         InitializeComponent();
 
-        // Eventos puramente visuales de la ventana
+        // Eventos visuales de la ventana
         pnlTitle.MouseDown += pnlTitle_MouseDown;
         pnlTitle.MouseMove += pnlTitle_MouseMove;
         pnlTitle.MouseUp += pnlTitle_MouseUp;
         btnMinimize.Click += Btn_MinimizeClick;
         FormClosed += FrmMain_FormClosed;
 
-        // Peticiones de usuario hacia el Presenter
+        // Peticiones de usuario
         Load += (s, e) => OnLoadView?.Invoke(this, EventArgs.Empty);
         tsmClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
         btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
 
-        // Botones del menú lateral (usan Tag o mapeo directo a clave de módulo)
-
-        // TODO : btnDashboard -> pone el home arriba
-
+        // Botones del menú lateral
         btnDashboard.Click += BtnDashboard_Click;
         btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
+
+        // Tarjetas de navegación
+        BindModuleCard(icardUser, "USERS");
+        BindModuleCard(icardRoles, "ROLES");
+        BindModuleCard(icardBussiness, "COMPANY");
     }
 
     private void BtnDashboard_Click(object? sender, EventArgs e)
     {
-        this.pnlWorkZone.Height = 40;
-        GetModuleDisplayName("DASHBOARD");
+        this.pnlWorkZone.Height = 10;
+        RefreshHeader("Inicio");
     }
 
 
@@ -196,6 +198,21 @@ public partial class FrmMain : Form, IMainView
 
     private void mnuBill_Click(object? sender, EventArgs e)
     {
+    }
+
+
+    private void BindModuleCard(Control cardContainer, string moduleKey)
+    {
+        void OnCardClick(object? sender, EventArgs e) => OpenModuleRequested?.Invoke(this, moduleKey);
+
+        cardContainer.Click += OnCardClick;
+        cardContainer.Cursor = Cursors.Hand;
+
+        foreach (Control child in cardContainer.Controls)
+        {
+            child.Click += OnCardClick;
+            child.Cursor = Cursors.Hand;
+        }
     }
 
     private void FrmMain_FormClosed(object? sender, FormClosedEventArgs e)

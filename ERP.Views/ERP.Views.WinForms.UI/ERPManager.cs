@@ -81,7 +81,6 @@ internal class ERPManager : ApplicationContext
         var frmMain = scope.ServiceProvider.GetRequiredService<FrmMain>();
         var principalPresenter = scope.ServiceProvider.GetRequiredService<MainPresenter>();
 
-        //principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleShow(moduleKey, principalPresenter);
         principalPresenter.OpenModuleRequested += (s, moduleKey) => ModuleActivate(moduleKey, principalPresenter);
         principalPresenter.CloseModuleRequested += (s, moduleKey) => ModuleDispose(moduleKey);
 
@@ -91,10 +90,7 @@ internal class ERPManager : ApplicationContext
             scope.Dispose();
             ExitThread();
         };
-
         frmMain.Show();
-        //principalPresenter.InitializeDefaultModule();
-    
     }
     private void ModuleActivate(string moduleKey, MainPresenter presenter)
     {
@@ -126,46 +122,7 @@ internal class ERPManager : ApplicationContext
             throw;
         }
     }
-/*
-    private void ModuleShow(string moduleKey, MainPresenter presenter)
-    {
-        if (presenter == null || _moduleScopes.ContainsKey(moduleKey))
-            return;
 
-        // 1. Crear Scope aislado para este módulo (UserControl + Presenter + Repositorios Scoped)
-        var moduleScope = _serviceProvider.CreateScope();
-        try
-        {
-            // 2. Resolver UserControl y Presenter
-            UserControl moduleView = ResolveModuleControl(moduleKey, moduleScope.ServiceProvider);
-            // 3. Guardar scope entregar el UserControl a FrmMain
-            _moduleScopes[moduleKey] = moduleScope;
-            presenter.AddModuleView(moduleKey, moduleView);
-        }
-        catch
-        {
-            moduleScope.Dispose();
-            throw;
-        }
-    }
-
-    private static UserControl ResolveModuleControl(string moduleKey, IServiceProvider sp)
-    {
-        switch (moduleKey)
-        {
-            case "USERS":
-                var usersView = sp.GetRequiredService<ucUsersList>();
-                _ = sp.GetRequiredService<UsersPresenter>();
-                return usersView;
-            case "DASHBOARD":
-                var dashView = sp.GetRequiredService<ucDashboard>();
-                 _ = sp.GetRequiredService<UserDashboardPresenter>();
-                return dashView;
-            default:
-                throw new NotSupportedException($"Módulo no registrado: {moduleKey}");
-        }
-    }
-*/
     private void ModuleDispose(string moduleKey)
     {
         if (_moduleScopes.Remove(moduleKey, out var moduleScope))
