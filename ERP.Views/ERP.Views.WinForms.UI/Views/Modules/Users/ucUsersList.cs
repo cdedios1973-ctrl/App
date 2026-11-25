@@ -17,14 +17,21 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
     public partial class ucUsersList : UserControl, IUsersView
     {
 
-        public event EventHandler? SaveClick;
-        public event EventHandler? DeleteClick;
+        public event EventHandler? InsertClick;
+        //public event EventHandler? UpdateClick;
+        //public event EventHandler? DeleteClick;
         public event EventHandler? CloseClick;
-        public event EventHandler? ViewClosed;
         public event EventHandler? ApplyFilterClick;
+        public event EventHandler? ViewClosed;
         public event EventHandler? ViewLoaded;
+
+        //public event EventHandler<UserDto>? InsertClick;
+        public event EventHandler<UserDto>? UpdateClick;
+        public event EventHandler<UserDto>? DeleteClick;
+
+
         public string SurnameFilter => txtSearch.Text;
-        public bool ActiveUsers => chkActive.Checked;
+        public bool ActiveUsers => chkFilterActive.Checked;
 
         private UserDto _selectedUser;
         public UserDto SelectedUser => _selectedUser;
@@ -34,29 +41,75 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public ucUsersList()
         {
             InitializeComponent();
+            this.SubscribeEvents();
+        }
 
-            this.Load += (s, e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
-            this.btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        private void SubscribeEvents()
+        {
+            this.Load += OnControlLoad;
+            this.btnFilter.Click += OnBtnFilterClick;
+            this.btnCancelDetail.Click += OnBtnCancelClick;
+            this.btnSaveInsert.Click += OnBtnSaveInsertClick;
+            this.btnSaveUpdate.Click += OnBtnSaveUpdateClick;
+            this.btnDelete.Click += OnBtnDeleteClick;
+        }
 
-            this.btnAdd.Click += (s, e) =>
+        // Como eesta dentro de un control de usuario no es necesario dessuscribirlo aqui, SI en el presenter
+        /*
+        private void UnSubscribeEvents()
+        {
+            this.Load -= OnControlLoad;
+            this.btnFilter.Click -= OnBtnFilterClick;
+            this.btnCancelDetail.Click -= OnBtnCancelClick;
+            this.btnSaveInsert.Click -= OnBtnSaveInsertClick;
+            this.btnSaveUpdate.Click -= OnBtnSaveUpdateClick;
+            this.btnDelete.Click -= OnBtnDeleteClick;
+        }
+        */
+        private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
+        private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        private void OnBtnCancelClick(object? sender, EventArgs e) => HideUserDetail();
+
+        private void OnBtnInsertClick(object? sender, EventArgs e)
+        {
+            _selectedUser = new UserDto(0, "", "", "", "", 0, true);
+            ShowUserDetail(_selectedUser);
+        }
+
+        private UserDto GetUserFromForm()
+        {
+            long currentId = _selectedUser?.Id ?? 0;
+            long roleId = cboRol.SelectedValue != null ? Convert.ToInt64(cboRol.SelectedValue) : 0;
+
+            return new UserDto(
+                currentId,
+                txtName.Text.Trim(),
+                txtSurname.Text.Trim(),
+                txtAddress.Text.Trim(),
+                txtCountryIdentity.Text.Trim(),
+                roleId,
+                chkUserActive.Checked );
+        }
+
+        private void OnBtnSaveInsertClick(object? sender, EventArgs e)
+        {
+            //InsertClick?.Invoke(this, GetUserFromForm());
+            HideUserDetail();
+        }
+
+        private void OnBtnSaveUpdateClick(object? sender, EventArgs e)
+        {
+            UpdateClick?.Invoke(this, GetUserFromForm());
+            HideUserDetail();
+        }
+
+        private void OnBtnDeleteClick(object? sender, EventArgs e)
+        {
+            if (_selectedUser != null)
             {
-                _selectedUser = new UserDto(0, "", "","", "", 0, true);
-                ShowUserDetail(_selectedUser);
-            };
-
-            this.btnSave.Click += (s, e) =>
-            {
-                SaveClick?.Invoke(this, EventArgs.Empty);
-                OcultarDetalle();
-            };
-
-            this.btnDelete.Click += (s, e) =>
-            {
-                DeleteClick?.Invoke(this, EventArgs.Empty);
-                OcultarDetalle();
-            };
-
-            this.btnCancelDetail.Click += (s, e) => OcultarDetalle();
+                DeleteClick?.Invoke(this, _selectedUser);
+                HideUserDetail();
+            }
         }
 
         public void SetUsers(List<UserDto> users)
@@ -105,16 +158,25 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
             this.txtName.Text = this._selectedUser.Name;
             this.txtSurname.Text = this._selectedUser.Surname;
             this.txtAddress.Text = this._selectedUser.Address;
-            this.chkActive.Checked = this._selectedUser.Active;
+            this.chkUserActive.Checked = this._selectedUser.Active;
             this.cboRol.SelectedValue = Convert.ToInt64(this._selectedUser.Fk_Role);
 
-            btnDelete.Visible = dto.Id > 0;
+            bool isEditing = dto.Id > 0;
+
+            btnSaveInsert.Enabled = !isEditing; // Visible solo si es nuevo (Id == 0)
+            btnSaveUpdate.Enabled = isEditing;  // Visible solo si ya existe (Id > 0)
+            btnDelete.Enabled = isEditing;      // Visible solo si ya existe (Id > 0)
+
+            //btnSaveInsert.Visible = !isEditing; // Visible solo si es nuevo (Id == 0)
+            //btnSaveUpdate.Visible = isEditing;  // Visible solo si ya existe (Id > 0)
+            //btnDelete.Visible = isEditing;      // Visible solo si ya existe (Id > 0)
+
 
             pnlList.Visible = false;
             pnlDetail.Visible = true;
         }
 
-        private void OcultarDetalle()
+        private void HideUserDetail()
         {
             pnlDetail.Visible = false;
             pnlList.Visible = true;

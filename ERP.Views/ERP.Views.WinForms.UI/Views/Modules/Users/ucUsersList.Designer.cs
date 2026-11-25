@@ -34,19 +34,21 @@
             txtSearch = new TextBox();
             lblSearch = new Label();
             icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
-            chkActive = new CheckBox();
+            chkFilterActive = new CheckBox();
             btnFilter = new Button();
             pnlList = new Panel();
             btnAdd = new Button();
             pnlContainer = new Panel();
             pnlDetail = new Panel();
+            label1 = new Label();
             lblFrmTitle = new Label();
             txtCountryIdentity = new TextBox();
-            checkBox1 = new CheckBox();
+            chkUserActive = new CheckBox();
             pnlActions = new Panel();
+            btnSaveInsert = new Button();
             btnCancelDetail = new Button();
             button3 = new Button();
-            button4 = new Button();
+            btnSaveUpdate = new Button();
             button1 = new Button();
             btnDelete = new Button();
             btnSave = new Button();
@@ -59,7 +61,6 @@
             cboRol = new ComboBox();
             lblAddress = new Label();
             lblSurname = new Label();
-            label1 = new Label();
             pnlList.SuspendLayout();
             pnlContainer.SuspendLayout();
             pnlDetail.SuspendLayout();
@@ -136,22 +137,22 @@
             icardUser1.Size = new Size(81, 115);
             icardUser1.TabIndex = 18;
             // 
-            // chkActive
+            // chkFilterActive
             // 
-            chkActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chkActive.BackColor = Color.Transparent;
-            chkActive.CheckAlign = ContentAlignment.MiddleRight;
-            chkActive.Checked = true;
-            chkActive.CheckState = CheckState.Checked;
-            chkActive.FlatStyle = FlatStyle.Flat;
-            chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkActive.Location = new Point(266, 14);
-            chkActive.Name = "chkActive";
-            chkActive.Size = new Size(112, 20);
-            chkActive.TabIndex = 21;
-            chkActive.Text = "¿ Activo ?";
-            chkActive.TextAlign = ContentAlignment.MiddleCenter;
-            chkActive.UseVisualStyleBackColor = false;
+            chkFilterActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkFilterActive.BackColor = Color.Transparent;
+            chkFilterActive.CheckAlign = ContentAlignment.MiddleRight;
+            chkFilterActive.Checked = true;
+            chkFilterActive.CheckState = CheckState.Checked;
+            chkFilterActive.FlatStyle = FlatStyle.Flat;
+            chkFilterActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkFilterActive.Location = new Point(266, 14);
+            chkFilterActive.Name = "chkFilterActive";
+            chkFilterActive.Size = new Size(112, 20);
+            chkFilterActive.TabIndex = 21;
+            chkFilterActive.Text = "¿ Activo ?";
+            chkFilterActive.TextAlign = ContentAlignment.MiddleCenter;
+            chkFilterActive.UseVisualStyleBackColor = false;
             // 
             // btnFilter
             // 
@@ -199,7 +200,7 @@
             pnlContainer.Controls.Add(pnlList);
             pnlContainer.Controls.Add(lblSearch);
             pnlContainer.Controls.Add(btnFilter);
-            pnlContainer.Controls.Add(chkActive);
+            pnlContainer.Controls.Add(chkFilterActive);
             pnlContainer.Dock = DockStyle.Fill;
             pnlContainer.Location = new Point(0, 0);
             pnlContainer.Name = "pnlContainer";
@@ -211,7 +212,7 @@
             pnlDetail.Controls.Add(label1);
             pnlDetail.Controls.Add(lblFrmTitle);
             pnlDetail.Controls.Add(txtCountryIdentity);
-            pnlDetail.Controls.Add(checkBox1);
+            pnlDetail.Controls.Add(chkUserActive);
             pnlDetail.Controls.Add(pnlActions);
             pnlDetail.Controls.Add(lblRol);
             pnlDetail.Controls.Add(lblName);
@@ -227,6 +228,15 @@
             pnlDetail.Size = new Size(821, 603);
             pnlDetail.TabIndex = 24;
             pnlDetail.Visible = false;
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.BackColor = Color.Silver;
+            label1.Location = new Point(65, 30);
+            label1.Name = "label1";
+            label1.Size = new Size(704, 1);
+            label1.TabIndex = 42;
             // 
             // lblFrmTitle
             // 
@@ -247,49 +257,68 @@
             txtCountryIdentity.Size = new Size(202, 27);
             txtCountryIdentity.TabIndex = 0;
             // 
-            // checkBox1
+            // chkUserActive
             // 
-            checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            checkBox1.BackColor = Color.Transparent;
-            checkBox1.CheckAlign = ContentAlignment.MiddleRight;
-            checkBox1.Checked = true;
-            checkBox1.CheckState = CheckState.Checked;
-            checkBox1.FlatStyle = FlatStyle.Flat;
-            checkBox1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            checkBox1.Location = new Point(549, 239);
-            checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(120, 25);
-            checkBox1.TabIndex = 5;
-            checkBox1.Text = "¿ Activo ?";
-            checkBox1.TextAlign = ContentAlignment.MiddleCenter;
-            checkBox1.UseVisualStyleBackColor = false;
+            chkUserActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkUserActive.BackColor = Color.Transparent;
+            chkUserActive.CheckAlign = ContentAlignment.MiddleRight;
+            chkUserActive.Checked = true;
+            chkUserActive.CheckState = CheckState.Checked;
+            chkUserActive.FlatStyle = FlatStyle.Flat;
+            chkUserActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkUserActive.Location = new Point(549, 239);
+            chkUserActive.Name = "chkUserActive";
+            chkUserActive.Size = new Size(120, 25);
+            chkUserActive.TabIndex = 5;
+            chkUserActive.Text = "¿ Activo ?";
+            chkUserActive.TextAlign = ContentAlignment.MiddleCenter;
+            chkUserActive.UseVisualStyleBackColor = false;
             // 
             // pnlActions
             // 
             pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlActions.Controls.Add(btnSaveInsert);
             pnlActions.Controls.Add(btnCancelDetail);
             pnlActions.Controls.Add(button3);
-            pnlActions.Controls.Add(button4);
+            pnlActions.Controls.Add(btnSaveUpdate);
             pnlActions.Controls.Add(button1);
             pnlActions.Controls.Add(btnDelete);
             pnlActions.Controls.Add(btnSave);
-            pnlActions.Location = new Point(239, 301);
+            pnlActions.Location = new Point(197, 301);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
-            pnlActions.Size = new Size(440, 42);
+            pnlActions.Size = new Size(482, 42);
             pnlActions.TabIndex = 41;
+            // 
+            // btnSaveInsert
+            // 
+            btnSaveInsert.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSaveInsert.BackColor = Color.FromArgb(0, 120, 212);
+            btnSaveInsert.FlatAppearance.BorderColor = Color.Gray;
+            btnSaveInsert.FlatAppearance.BorderSize = 0;
+            btnSaveInsert.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
+            btnSaveInsert.FlatStyle = FlatStyle.Flat;
+            btnSaveInsert.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSaveInsert.ForeColor = Color.White;
+            btnSaveInsert.Location = new Point(14, 6);
+            btnSaveInsert.Name = "btnSaveInsert";
+            btnSaveInsert.Size = new Size(110, 31);
+            btnSaveInsert.TabIndex = 32;
+            btnSaveInsert.Tag = "";
+            btnSaveInsert.Text = " &Crear";
+            btnSaveInsert.UseVisualStyleBackColor = false;
             // 
             // btnCancelDetail
             // 
-            btnCancelDetail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            btnCancelDetail.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnCancelDetail.BackColor = Color.FromArgb(230, 230, 230);
             btnCancelDetail.FlatAppearance.BorderColor = Color.Gray;
             btnCancelDetail.FlatAppearance.BorderSize = 0;
             btnCancelDetail.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             btnCancelDetail.FlatStyle = FlatStyle.Flat;
             btnCancelDetail.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCancelDetail.Location = new Point(320, 7);
+            btnCancelDetail.Location = new Point(362, 7);
             btnCancelDetail.Name = "btnCancelDetail";
             btnCancelDetail.Size = new Size(110, 29);
             btnCancelDetail.TabIndex = 8;
@@ -299,7 +328,7 @@
             // 
             // button3
             // 
-            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             button3.BackColor = Color.FromArgb(230, 230, 230);
             button3.FlatAppearance.BorderColor = Color.Gray;
             button3.FlatAppearance.BorderSize = 0;
@@ -307,7 +336,7 @@
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.Black;
-            button3.Location = new Point(126, 6);
+            button3.Location = new Point(246, 6);
             button3.Name = "button3";
             button3.Size = new Size(110, 31);
             button3.TabIndex = 7;
@@ -315,23 +344,23 @@
             button3.Text = " &Eliminar";
             button3.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btnSaveUpdate
             // 
-            button4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            button4.BackColor = Color.FromArgb(0, 120, 212);
-            button4.FlatAppearance.BorderColor = Color.Gray;
-            button4.FlatAppearance.BorderSize = 0;
-            button4.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button4.ForeColor = Color.White;
-            button4.Location = new Point(10, 6);
-            button4.Name = "button4";
-            button4.Size = new Size(110, 31);
-            button4.TabIndex = 6;
-            button4.Tag = "btnSave";
-            button4.Text = " &Guardar";
-            button4.UseVisualStyleBackColor = false;
+            btnSaveUpdate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnSaveUpdate.BackColor = Color.FromArgb(0, 120, 212);
+            btnSaveUpdate.FlatAppearance.BorderColor = Color.Gray;
+            btnSaveUpdate.FlatAppearance.BorderSize = 0;
+            btnSaveUpdate.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
+            btnSaveUpdate.FlatStyle = FlatStyle.Flat;
+            btnSaveUpdate.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSaveUpdate.ForeColor = Color.White;
+            btnSaveUpdate.Location = new Point(130, 6);
+            btnSaveUpdate.Name = "btnSaveUpdate";
+            btnSaveUpdate.Size = new Size(110, 31);
+            btnSaveUpdate.TabIndex = 6;
+            btnSaveUpdate.Tag = "btnSave";
+            btnSaveUpdate.Text = " &Actualizar";
+            btnSaveUpdate.UseVisualStyleBackColor = false;
             // 
             // button1
             // 
@@ -342,7 +371,7 @@
             button1.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(531, 6);
+            button1.Location = new Point(573, 6);
             button1.Name = "button1";
             button1.Size = new Size(110, 0);
             button1.TabIndex = 31;
@@ -472,15 +501,6 @@
             lblSurname.Text = "Apellidos:";
             lblSurname.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // label1
-            // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label1.BackColor = Color.Silver;
-            label1.Location = new Point(65, 30);
-            label1.Name = "label1";
-            label1.Size = new Size(704, 1);
-            label1.TabIndex = 42;
-            // 
             // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -507,14 +527,14 @@
         private TextBox txtSearch;
         private Label lblSearch;
         private ItemCards.icardUser icardUser1;
-        private CheckBox chkActive;
+        private CheckBox chkFilterActive;
         private Button btnFilter;
         private Panel pnlList;
         private Button btnAdd;
         private Panel pnlContainer;
         private Panel pnlDetail;
         private TextBox txtCountryIdentity;
-        private CheckBox checkBox1;
+        private CheckBox chkUserActive;
         private Panel pnlActions;
         private Button button1;
         private Button btnDelete;
@@ -531,7 +551,8 @@
         private Label lblFrmTitle;
         private Button btnCancelDetail;
         private Button button3;
-        private Button button4;
+        private Button btnSaveUpdate;
         private Label label1;
+        private Button btnSaveInsert;
     }
 }
