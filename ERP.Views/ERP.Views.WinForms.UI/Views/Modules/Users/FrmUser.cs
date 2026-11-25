@@ -15,32 +15,42 @@ namespace ERP.Views.WinForms.UI.Views.Users
     public partial class FrmUser : Form
     {
         public UserDto? ResultDto { get; private set; }
-        private readonly long? _userId;
+        //private readonly long? _userId;
 
-        public FrmUser(List<RolesDto> roles, UserDto ? userData = null)
+        private readonly List<RolesDto>? _roles;
+        private readonly UserDto? _selectedUser;
+
+        public FrmUser()
         {
             InitializeComponent();
+        }
+
+        public FrmUser(List<RolesDto>? roles, UserDto? userData = null) : this()
+        {
+            this._roles = roles;
+            this._selectedUser = userData;
 
             this.cboRol.DisplayMember = "Name";
             this.cboRol.ValueMember = "Id";
+            this.cboRol.DataSource = roles;
 
-            if(roles != null)
-                this.cboRol.DataSource = roles;
-
-            if (userData != null)
-            {
-                this._userId = userData.Id;
-                this.txtCountryIdentity.Text = userData.CountryIdentity;
-                this.txtName.Text = userData.Name;
-                this.txtSurname.Text = userData.Surname;
-                this.txtAddress.Text = userData.Address;
-                this.chkActive.Checked = userData.Active == 1 ? true : false;
-                this.cboRol.SelectedValue = userData.Fk_Role;
-            }
-
-            this.btnClose.Click += BtnClose_Click;
+            this.Load += FrmUser_Load;
             this.FormClosing += FrmUser_FormClosed;
+            this.btnClose.Click += BtnClose_Click;
         }
+        private void FrmUser_Load(object? sender, EventArgs e)
+        {
+            if (this._selectedUser != null)
+            {
+                this.txtCountryIdentity.Text = this._selectedUser.CountryIdentity;
+                this.txtName.Text = this._selectedUser.Name;
+                this.txtSurname.Text = this._selectedUser.Surname;
+                this.txtAddress.Text = this._selectedUser.Address;
+                this.chkActive.Checked = this._selectedUser.Active == 1;
+                this.cboRol.SelectedValue = Convert.ToInt64(this._selectedUser.Fk_Role);
+            }
+        }
+
 
         private void BtnClose_Click(object? sender, EventArgs e)
         {
@@ -49,6 +59,7 @@ namespace ERP.Views.WinForms.UI.Views.Users
 
         private void FrmUser_FormClosed(object? sender, FormClosingEventArgs e)
         {
+            this.Load -= FrmUser_Load;
             this.btnClose.Click -= BtnClose_Click;
             this.FormClosing -= FrmUser_FormClosed;
         }

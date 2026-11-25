@@ -29,28 +29,28 @@
         private void InitializeComponent()
         {
             pnlUserDetail = new Panel();
-            panel1 = new Panel();
-            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
+            txtCountryIdentity = new TextBox();
+            chkActive = new CheckBox();
             pnlActions = new Panel();
             btnClose = new Button();
             btnDelete = new Button();
             btnSave = new Button();
-            txtCountryIdentity = new TextBox();
-            chkActive = new CheckBox();
             lblRol = new Label();
+            panel1 = new Panel();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             lblName = new Label();
             lblIdentity = new Label();
-            txtSurname = new TextBox();
-            txtName = new TextBox();
-            cboRol = new ComboBox();
-            lblSurname = new Label();
-            lblAddress = new Label();
-            txtAddress = new TextBox();
             button2 = new Button();
+            txtSurname = new TextBox();
             label1 = new Label();
+            txtName = new TextBox();
+            txtAddress = new TextBox();
+            cboRol = new ComboBox();
+            lblAddress = new Label();
+            lblSurname = new Label();
             pnlUserDetail.SuspendLayout();
-            panel1.SuspendLayout();
             pnlActions.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // pnlUserDetail
@@ -78,24 +78,30 @@
             pnlUserDetail.Size = new Size(758, 305);
             pnlUserDetail.TabIndex = 1;
             // 
-            // panel1
+            // txtCountryIdentity
             // 
-            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            panel1.BackColor = Color.White;
-            panel1.Controls.Add(icardUser1);
-            panel1.Location = new Point(0, 19);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(157, 280);
-            panel1.TabIndex = 28;
+            txtCountryIdentity.Font = new Font("Segoe UI", 11.25F);
+            txtCountryIdentity.Location = new Point(297, 40);
+            txtCountryIdentity.Name = "txtCountryIdentity";
+            txtCountryIdentity.Size = new Size(202, 27);
+            txtCountryIdentity.TabIndex = 2;
             // 
-            // icardUser1
+            // chkActive
             // 
-            icardUser1.BackColor = Color.White;
-            icardUser1.Location = new Point(28, 21);
-            icardUser1.Margin = new Padding(14, 0, 25, 15);
-            icardUser1.Name = "icardUser1";
-            icardUser1.Size = new Size(104, 122);
-            icardUser1.TabIndex = 26;
+            chkActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkActive.BackColor = Color.Transparent;
+            chkActive.CheckAlign = ContentAlignment.MiddleRight;
+            chkActive.Checked = true;
+            chkActive.CheckState = CheckState.Checked;
+            chkActive.FlatStyle = FlatStyle.Flat;
+            chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            chkActive.Location = new Point(386, 214);
+            chkActive.Name = "chkActive";
+            chkActive.Size = new Size(120, 20);
+            chkActive.TabIndex = 22;
+            chkActive.Text = "¿ Activo ?";
+            chkActive.TextAlign = ContentAlignment.MiddleCenter;
+            chkActive.UseVisualStyleBackColor = false;
             // 
             // pnlActions
             // 
@@ -161,31 +167,6 @@
             btnSave.Text = " Guardar";
             btnSave.UseVisualStyleBackColor = false;
             // 
-            // txtCountryIdentity
-            // 
-            txtCountryIdentity.Font = new Font("Segoe UI", 11.25F);
-            txtCountryIdentity.Location = new Point(297, 40);
-            txtCountryIdentity.Name = "txtCountryIdentity";
-            txtCountryIdentity.Size = new Size(202, 27);
-            txtCountryIdentity.TabIndex = 2;
-            // 
-            // chkActive
-            // 
-            chkActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chkActive.BackColor = Color.Transparent;
-            chkActive.CheckAlign = ContentAlignment.MiddleRight;
-            chkActive.Checked = true;
-            chkActive.CheckState = CheckState.Checked;
-            chkActive.FlatStyle = FlatStyle.Flat;
-            chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkActive.Location = new Point(386, 214);
-            chkActive.Name = "chkActive";
-            chkActive.Size = new Size(120, 20);
-            chkActive.TabIndex = 22;
-            chkActive.Text = "¿ Activo ?";
-            chkActive.TextAlign = ContentAlignment.MiddleCenter;
-            chkActive.UseVisualStyleBackColor = false;
-            // 
             // lblRol
             // 
             lblRol.Font = new Font("Segoe UI", 11.25F);
@@ -195,6 +176,25 @@
             lblRol.TabIndex = 3;
             lblRol.Text = "Rol:";
             lblRol.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            panel1.BackColor = Color.White;
+            panel1.Controls.Add(icardUser1);
+            panel1.Location = new Point(0, 19);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(157, 280);
+            panel1.TabIndex = 28;
+            // 
+            // icardUser1
+            // 
+            icardUser1.BackColor = Color.White;
+            icardUser1.Location = new Point(28, 21);
+            icardUser1.Margin = new Padding(14, 0, 25, 15);
+            icardUser1.Name = "icardUser1";
+            icardUser1.Size = new Size(104, 122);
+            icardUser1.TabIndex = 26;
             // 
             // lblName
             // 
@@ -216,60 +216,6 @@
             lblIdentity.Text = "Nº Identidad:";
             lblIdentity.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // txtSurname
-            // 
-            txtSurname.Font = new Font("Segoe UI", 11.25F);
-            txtSurname.Location = new Point(297, 105);
-            txtSurname.Name = "txtSurname";
-            txtSurname.Size = new Size(435, 27);
-            txtSurname.TabIndex = 5;
-            // 
-            // txtName
-            // 
-            txtName.Font = new Font("Segoe UI", 11.25F);
-            txtName.Location = new Point(297, 73);
-            txtName.Name = "txtName";
-            txtName.Size = new Size(202, 27);
-            txtName.TabIndex = 9;
-            // 
-            // cboRol
-            // 
-            cboRol.Enabled = false;
-            cboRol.Font = new Font("Segoe UI", 11.25F);
-            cboRol.FormattingEnabled = true;
-            cboRol.Location = new Point(297, 172);
-            cboRol.Name = "cboRol";
-            cboRol.Size = new Size(202, 28);
-            cboRol.TabIndex = 1;
-            // 
-            // lblSurname
-            // 
-            lblSurname.Font = new Font("Segoe UI", 11.25F);
-            lblSurname.Location = new Point(174, 108);
-            lblSurname.Name = "lblSurname";
-            lblSurname.Size = new Size(117, 23);
-            lblSurname.TabIndex = 4;
-            lblSurname.Text = "Apellidos:";
-            lblSurname.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblAddress
-            // 
-            lblAddress.Font = new Font("Segoe UI", 11.25F);
-            lblAddress.Location = new Point(174, 141);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(117, 23);
-            lblAddress.TabIndex = 6;
-            lblAddress.Text = "Dirección:";
-            lblAddress.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // txtAddress
-            // 
-            txtAddress.Font = new Font("Segoe UI", 11.25F);
-            txtAddress.Location = new Point(297, 139);
-            txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(435, 27);
-            txtAddress.TabIndex = 7;
-            // 
             // button2
             // 
             button2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -285,6 +231,14 @@
             button2.Text = "0";
             button2.UseVisualStyleBackColor = true;
             // 
+            // txtSurname
+            // 
+            txtSurname.Font = new Font("Segoe UI", 11.25F);
+            txtSurname.Location = new Point(297, 105);
+            txtSurname.Name = "txtSurname";
+            txtSurname.Size = new Size(435, 27);
+            txtSurname.TabIndex = 5;
+            // 
             // label1
             // 
             label1.BackColor = Color.Gainsboro;
@@ -295,6 +249,52 @@
             label1.Size = new Size(765, 15);
             label1.TabIndex = 23;
             label1.Text = "root@erp_system:~/erp/Users/#";
+            // 
+            // txtName
+            // 
+            txtName.Font = new Font("Segoe UI", 11.25F);
+            txtName.Location = new Point(297, 73);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(202, 27);
+            txtName.TabIndex = 9;
+            // 
+            // txtAddress
+            // 
+            txtAddress.Font = new Font("Segoe UI", 11.25F);
+            txtAddress.Location = new Point(297, 139);
+            txtAddress.Name = "txtAddress";
+            txtAddress.Size = new Size(435, 27);
+            txtAddress.TabIndex = 7;
+            // 
+            // cboRol
+            // 
+            cboRol.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboRol.Font = new Font("Segoe UI", 11.25F);
+            cboRol.FormattingEnabled = true;
+            cboRol.Location = new Point(297, 172);
+            cboRol.Name = "cboRol";
+            cboRol.Size = new Size(202, 28);
+            cboRol.TabIndex = 1;
+            // 
+            // lblAddress
+            // 
+            lblAddress.Font = new Font("Segoe UI", 11.25F);
+            lblAddress.Location = new Point(174, 141);
+            lblAddress.Name = "lblAddress";
+            lblAddress.Size = new Size(117, 23);
+            lblAddress.TabIndex = 6;
+            lblAddress.Text = "Dirección:";
+            lblAddress.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblSurname
+            // 
+            lblSurname.Font = new Font("Segoe UI", 11.25F);
+            lblSurname.Location = new Point(174, 108);
+            lblSurname.Name = "lblSurname";
+            lblSurname.Size = new Size(117, 23);
+            lblSurname.TabIndex = 4;
+            lblSurname.Text = "Apellidos:";
+            lblSurname.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // FrmUser
             // 
@@ -313,8 +313,8 @@
             Text = "Usuari@s";
             pnlUserDetail.ResumeLayout(false);
             pnlUserDetail.PerformLayout();
-            panel1.ResumeLayout(false);
             pnlActions.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
