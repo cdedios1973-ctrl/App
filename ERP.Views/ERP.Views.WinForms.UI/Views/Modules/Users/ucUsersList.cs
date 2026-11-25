@@ -32,11 +32,11 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
             btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
         }
 
-        public event EventHandler SaveClick;
-        public event EventHandler DeleteClick;
-        public event EventHandler CloseClick;
+        public event EventHandler? SaveClick;
+        public event EventHandler? DeleteClick;
+        public event EventHandler? CloseClick;
         public event EventHandler? ViewClosed;
-        public event EventHandler ApplyFilterClick;
+        public event EventHandler? ApplyFilterClick;
 
         public void SetUsersList(List<UserDto> users)
         {
@@ -44,7 +44,6 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
             flpAdmin.Controls.Clear();
 
             if (users == null) return;
-
 
             foreach (var user in users)
             {
@@ -62,20 +61,12 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
             foreach (var user in users)
             {
                 var btn = new Button
-                {
-                    Text = $"{user.Name} {user.Surname}",
-                    //Tag = user,
-                    Width = 200,
-                    Height = 35
-                };
+                { Text = $"{user.Name} {user.Surname}", Width = 200, Height = 35 };
                 btn.Click += (s, e) =>
-                {
-                    _selectedUser = user;
-                    this.ShowUserDetail(user);
-                };
+                { _selectedUser = user; this.ShowUserDetail(user); };
                 flpAdmin.Controls.Add(btn);
             }
-*/
+            */
         }
 
         public void ShowUserDetail(UserDto dto)

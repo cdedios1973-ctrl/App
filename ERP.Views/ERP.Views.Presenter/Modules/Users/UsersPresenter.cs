@@ -2,6 +2,7 @@
 using ERP.Application.Common;
 using ERP.Application.Modules.Users;
 using ERP.Application.Modules.Users.Service;
+using ERP.Application.Modules.Rol.Service;
 using ERP.Domain.Interfaces.Authentication;
 
 /// <summary>
@@ -13,20 +14,19 @@ public sealed class UsersPresenter
 {
     private readonly IUsersView _view;
     private readonly ISessionContext _sessionContext;
-    private readonly IUserWriteService _userWriteService;
     private readonly IUserReadService _userReadService;
+    private readonly IRolesReadService _rolesReadService;
+    private readonly IUserWriteService _userWriteService;
 
-    public UsersPresenter(IUsersView userView, ISessionContext sessionContext, IUserWriteService userWriteService, IUserReadService userReadService)
+    public UsersPresenter(IUsersView userView, ISessionContext sessionContext, 
+        IUserWriteService userWriteService, IUserReadService userReadService,
+        IRolesReadService rolesReadService)
     {
-        if(userWriteService == null)
-            throw new ArgumentNullException(nameof(userWriteService));
-        if(sessionContext == null)
-            throw new UnauthorizedAccessException(nameof(sessionContext));
-
         this._view = userView;
-        this._sessionContext = sessionContext;
-        this._userReadService = userReadService;
-        this._userWriteService = userWriteService;
+        this._sessionContext = sessionContext ?? throw new UnauthorizedAccessException(nameof(sessionContext));
+        this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
+        this._userWriteService = userWriteService ?? throw new ArgumentNullException(nameof(userWriteService));
+        this._rolesReadService = rolesReadService ?? throw new ArgumentNullException(nameof(rolesReadService));
 
         this._view.ApplyFilterClick += OnApplyFilter;
     }

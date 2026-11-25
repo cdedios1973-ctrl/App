@@ -17,11 +17,10 @@ public interface IUsersView
     UserDto SelectedUser { get; }
 
     // 2. Eventos que la Vista dispara hacia el Presenter
-    event EventHandler SaveClick;
-    event EventHandler DeleteClick;
-    event EventHandler CloseClick;
+    event EventHandler? SaveClick;
+    event EventHandler? DeleteClick;
+    event EventHandler? CloseClick;
     event EventHandler? ViewClosed;
-    // Evento que la Vista dispara cuando pulsa el botón "Filtrar"
     event EventHandler ApplyFilterClick;
 
     // 3. Órdenes que el Presenter envía a la Vista (SET / UI)

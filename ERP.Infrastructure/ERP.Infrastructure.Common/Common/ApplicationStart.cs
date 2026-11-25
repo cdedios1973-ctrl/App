@@ -6,7 +6,6 @@ namespace ERP.Infrastructure.Common.Start;
 
 public static class ApplicationStart
 {
-    // TODO : hacer por espacios de nombres o modulos
     public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         return services
