@@ -49,6 +49,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 
             var schemas = new List<(string Nombre, string Sql)>
             {
+                ("Role", ReadResourceScript("000_Table_Roles.sql")),
                 ("User", ReadResourceScript("001_Table_User.sql")),
                 ("Task", ReadResourceScript("002_Table_Task.sql")),
                 ("UserLogin", ReadResourceScript("003_Table_UserLogin.sql")),
@@ -61,6 +62,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
             string machineId = this._environmentContext.GetMachineIdentity();
             var tableData = new List<(string Nombre, string Sql)>
             {
+                ("SeedRoles", ReadResourceScript("100_Roles_Seed.sql")),
                 ("SeedUsers", ReadResourceScript("101_User_Seed.sql")),
                 ("SeedUserLogin", ReadResourceScript("103_UserLogin_Seed.sql")
                 .Replace("{{CURRENT_MACHINE}}", machineId, StringComparison.Ordinal))

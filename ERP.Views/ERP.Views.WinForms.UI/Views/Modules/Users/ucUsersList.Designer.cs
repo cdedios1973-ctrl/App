@@ -32,7 +32,7 @@
             flpAdmin = new FlowLayoutPanel();
             lblSep001 = new Label();
             lblWindow001 = new Label();
-            txtFilter = new TextBox();
+            txtSurname = new TextBox();
             lblSearch = new Label();
             icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             chkActive = new CheckBox();
@@ -91,17 +91,17 @@
             lblWindow001.Text = "Añadir ";
             lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // txtFilter
+            // txtSurname
             // 
-            txtFilter.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            txtFilter.BackColor = Color.LightGray;
-            txtFilter.BorderStyle = BorderStyle.None;
-            txtFilter.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtFilter.ForeColor = Color.FromArgb(64, 64, 64);
-            txtFilter.Location = new Point(539, 28);
-            txtFilter.Name = "txtFilter";
-            txtFilter.Size = new Size(188, 20);
-            txtFilter.TabIndex = 16;
+            txtSurname.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSurname.BackColor = Color.LightGray;
+            txtSurname.BorderStyle = BorderStyle.None;
+            txtSurname.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtSurname.ForeColor = Color.FromArgb(64, 64, 64);
+            txtSurname.Location = new Point(539, 28);
+            txtSurname.Name = "txtSurname";
+            txtSurname.Size = new Size(188, 20);
+            txtSurname.TabIndex = 16;
             // 
             // lblSearch
             // 
@@ -110,11 +110,11 @@
             lblSearch.FlatStyle = FlatStyle.Flat;
             lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSearch.ForeColor = Color.DimGray;
-            lblSearch.Location = new Point(474, 31);
+            lblSearch.Location = new Point(383, 31);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(59, 17);
+            lblSearch.Size = new Size(150, 17);
             lblSearch.TabIndex = 17;
-            lblSearch.Text = "buscar:";
+            lblSearch.Text = "buscar por 'apellidos'";
             lblSearch.TextAlign = ContentAlignment.MiddleRight;
             // 
             // icardUser1
@@ -135,9 +135,9 @@
             chkActive.CheckState = CheckState.Checked;
             chkActive.FlatStyle = FlatStyle.Flat;
             chkActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkActive.Location = new Point(382, 29);
+            chkActive.Location = new Point(265, 29);
             chkActive.Name = "chkActive";
-            chkActive.Size = new Size(88, 20);
+            chkActive.Size = new Size(112, 20);
             chkActive.TabIndex = 21;
             chkActive.Text = "¿ Activo ?";
             chkActive.TextAlign = ContentAlignment.MiddleCenter;
@@ -171,7 +171,7 @@
             Controls.Add(panel1);
             Controls.Add(btnFilter);
             Controls.Add(chkActive);
-            Controls.Add(txtFilter);
+            Controls.Add(txtSurname);
             Controls.Add(lblSearch);
             Controls.Add(btnClose);
             Controls.Add(flpAdmin);
@@ -188,7 +188,7 @@
         private FlowLayoutPanel flpAdmin;
         private Label lblSep001;
         private Label lblWindow001;
-        private TextBox txtFilter;
+        private TextBox txtSurname;
         private Label lblSearch;
         private ItemCards.icardUser icardUser1;
         private CheckBox chkActive;

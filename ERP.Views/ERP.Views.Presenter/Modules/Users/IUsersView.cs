@@ -11,8 +11,8 @@ public interface IUsersView
     //string Pass { get; }
 
     // Datos de filtro que el usuario escribió en la UI
-    string FilterText { get; }
-    bool OnlyActiveUsers { get; }
+    string SurnameFilter { get; }
+    bool ActiveUsers { get; }
 
     UserDto SelectedUser { get; }
 

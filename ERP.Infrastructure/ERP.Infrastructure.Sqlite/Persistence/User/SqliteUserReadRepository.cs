@@ -15,7 +15,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
     private readonly ISessionContext _sessionContext;
 
     private const string BASE_SQL = """
-        SELECT Id, Name, Surname, Address, CountryIdentity, Role, Active 
+        SELECT Id, Name, Surname, Address, CountryIdentity, Fk_Role, Active 
         FROM User
         """;
 
@@ -76,7 +76,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         int surnameIndex = reader.GetOrdinal("Surname");
         int addressIndex = reader.GetOrdinal("Address");
         int countryIdIndex = reader.GetOrdinal("CountryIdentity");
-        int roleIdIndex = reader.GetOrdinal("Role");
+        int roleIdIndex = reader.GetOrdinal("Fk_Role");
         int activeIndex = reader.GetOrdinal("Active");
 
         while (reader.Read())
@@ -87,7 +87,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
                 surname: reader.GetString(surnameIndex),
                 address: reader.GetString(addressIndex),
                 countryIdentity: reader.GetString(countryIdIndex),
-                role: reader.GetString(roleIdIndex),
+                fk_role: reader.GetString(roleIdIndex),
                 active: reader.GetInt32(activeIndex)));
         }
 

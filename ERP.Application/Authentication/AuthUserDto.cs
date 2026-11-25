@@ -12,7 +12,7 @@ public sealed record AuthUserDto
     public string UserName { get; init; }
     public string PasswordHash { get; init; }
     public string MachineName { get; init; }
-    public string Role { get; init; }
+    public string Fk_Role { get; init; }
 
     /// <summary>
     /// Inicializa una nueva instancia <see cref="AuthUserDto"/>.
@@ -21,8 +21,8 @@ public sealed record AuthUserDto
     /// <param name="userName">Nombre de usuario</param>
     /// <param name="passwordHash">Password de usuario</param>
     /// <param name="machineName">Identidad del pc</param>
-    /// <param name="role">Rol del usuario</param>
-    public AuthUserDto(long userId, string userName, string passwordHash, string machineName, string role)
+    /// <param name="fk_role">Rol del usuario</param>
+    public AuthUserDto(long userId, string userName, string passwordHash, string machineName, string fk_role)
     {
         if (userId is <= 0)
             throw new ArgumentOutOfRangeException(nameof(userId), "El ID de usuario debe ser mayor que cero.");
@@ -40,6 +40,6 @@ public sealed record AuthUserDto
         UserName = userName;
         PasswordHash = passwordHash;
         MachineName = machineName;
-        Role = role;
+        Fk_Role = fk_role;
     }
 }

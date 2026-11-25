@@ -35,7 +35,7 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
         ArgumentNullException.ThrowIfNull(userToLogin);
         ArgumentException.ThrowIfNullOrWhiteSpace(userToLogin.UserName);
 
-        const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Role], [UserLogin].[MachineName], [UserLogin].[Password] " +
+        const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Fk_Role], [UserLogin].[MachineName], [UserLogin].[Password] " +
         "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[Id] " +
         "WHERE [User].[Active] = 1 " +
         "AND [UserLogin].[UserName] = @UserName;";
@@ -55,14 +55,14 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
             int idIndex = reader.GetOrdinal("Id");
             int nameIndex = reader.GetOrdinal("Name");
             int passIndex = reader.GetOrdinal("Password");
-            int roleIndex = reader.GetOrdinal("Role");
+            int roleIndex = reader.GetOrdinal("Fk_Role");
             int machineIndex = reader.GetOrdinal("MachineName");
 
             loggedUser = new AuthUserDto(
                 userId: reader.GetInt64(idIndex),
                 userName: reader.GetString(nameIndex),
                 passwordHash: reader.GetString(passIndex),
-                role : reader.GetString(roleIndex),
+                fk_role : reader.GetString(roleIndex),
                 machineName: reader.GetString(machineIndex));
 
             if (reader.Read())

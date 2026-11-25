@@ -16,11 +16,12 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
 {
     // TODO : El boton añadir pasa al detalle ID = 0, para llamar despues a InsertService
     //          Si se ha editado una ficha UpdateService
+    // TODO : pasar lista de dto de roles para el combo.
 
     public partial class ucUsersList : UserControl, IUsersView
     {
-        public string FilterText => txtFilter.Text;
-        public bool OnlyActiveUsers => chkActive.Checked;
+        public string SurnameFilter => txtSurname.Text;
+        public bool ActiveUsers => chkActive.Checked;
 
         private UserDto _selectedUser;
         public UserDto SelectedUser => _selectedUser;

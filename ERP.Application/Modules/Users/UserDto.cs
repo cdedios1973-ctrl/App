@@ -18,7 +18,7 @@ public sealed class UserDto
     private readonly string _surname;
     private readonly string _address;
     private readonly string _countryIdentity;
-    private readonly string _role;
+    private readonly string _fk_role;
     private readonly int _active;
 
     public long Id
@@ -31,8 +31,8 @@ public sealed class UserDto
     { get { return this._address; } }
     public string CountryIdentity
     { get { return this._countryIdentity; } }
-    public string Role
-    { get { return this._role; } }
+    public string Fk_Role
+    { get { return this._fk_role; } }
     public int Active
     { get { return this._active; } }
 
@@ -44,16 +44,16 @@ public sealed class UserDto
     /// <param name="surname">User.Surname (++)</param>
     /// <param name="address">User.Address</param>
     /// <param name="countryIdentity">User.CountryIdentity (*)</param>
-    /// <param name="role">User.Role</param>
+    /// <param name="fk_role">User.Fk_Role</param>
     /// <param name="active">User.Active</param>
-    public UserDto(long id, string name, string surname, string address, string countryIdentity, string role, int active) 
+    public UserDto(long id, string name, string surname, string address, string countryIdentity, string fk_role, int active) 
     {
         this._id = id;
         this._name = name;
         this._surname = surname;
         this._address = address;
         this._countryIdentity = countryIdentity;
-        this._role = role;
+        this._fk_role = fk_role;
         this._active = active;
     }
 }

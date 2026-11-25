@@ -13,7 +13,7 @@ public sealed record class UserFilterDto
     public string? Surname { get; init; }
     public string? Address { get; init; }
     public string? CountryIdentity { get; init; }
-    public long Role { get; init; }
+    public long Fk_Role { get; init; }
     public bool Active { get; init; }
 
     /// <summary>
@@ -24,10 +24,10 @@ public sealed record class UserFilterDto
     /// <param name="surname">User.Surname (++)</param>
     /// <param name="address">User.Address</param>
     /// <param name="countryIdentity">User.CountryIdentity (*)</param>
-    /// <param name="role">User.Fk_Role</param>
+    /// <param name="fk_role">User.Fk_Role</param>
     /// <param name="active">User.Active</param>
     public UserFilterDto(bool active, 
-        long id = 0, long role = 0, 
+        long id = 0, long fk_role = 0, 
         string? name = null, 
         string? surname = null, 
         string? address = null, 
@@ -35,7 +35,7 @@ public sealed record class UserFilterDto
     {
         this.Active = active;
         this.Id = id;
-        this.Role = role;
+        this.Fk_Role = fk_role;
         this.Name = name;
         this.Surname = surname;
         this.Address = address;
