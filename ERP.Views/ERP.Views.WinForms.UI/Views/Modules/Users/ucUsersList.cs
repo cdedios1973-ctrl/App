@@ -14,10 +14,13 @@ using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Controls.Entity
 {
+    // TODO : El boton añadir pasa al detalle ID = 0, para llamar despues a InsertService
+    //          Si se ha editado una ficha UpdateService
+
     public partial class ucUsersList : UserControl, IUsersView
     {
         public string FilterText => txtFilter.Text;
-        public bool OnlyActiveUsers => chkActive.Checked; // ? 1 : 0;
+        public bool OnlyActiveUsers => chkActive.Checked;
 
         private UserDto _selectedUser;
         public UserDto SelectedUser => _selectedUser;

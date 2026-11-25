@@ -12,10 +12,8 @@ public interface IUserReadService
     /// <summary>
     /// Registra un nuevo usuario en el sistema tras validar sus datos.
     /// </summary>
-    /// <param name="isActive">Parametroque indica si el usuario esta activo o no.</param>
+    /// <param name="filter">Parametros de búsqueda.</param>
     /// <returns>Devuelve una lista con los usuarios encontrados en el Respoitorio.</returns>
-    List<UserDto>? GetUsersByActive(bool onlyActive = true);
-
-    List<UserDto> FindUsersByName(string name, bool onlyActive = true);
+    List<UserDto>? SearchUsers(UserFilterDto filter);
 
 }

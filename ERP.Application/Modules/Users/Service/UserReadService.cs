@@ -16,23 +16,12 @@ public sealed class UserReadService : IUserReadService
         _userReadRepository = userReadRepository ?? throw new ArgumentNullException(nameof(userReadRepository));
     }
 
-    public List<UserDto> GetUsersByActive(bool onlyActive = true)
+    public List<UserDto> SearchUsers(UserFilterDto filter)
     {
         if (!_sessionContext.IsAuthenticated)
             throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
 
-        return _userReadRepository.GetByActiveStatus(onlyActive);
-    }
-
-    public List<UserDto> FindUsersByName(string name, bool onlyActive = true)
-    {
-        if (!_sessionContext.IsAuthenticated)
-            throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
-
-        if (string.IsNullOrWhiteSpace(name))
-            return GetUsersByActive(onlyActive);
-
-        return _userReadRepository.FindByName(name, onlyActive);
+        return _userReadRepository.Search(filter);
     }
 }
 

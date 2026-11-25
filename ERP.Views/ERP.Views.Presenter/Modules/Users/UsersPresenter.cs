@@ -32,13 +32,13 @@ public sealed class UsersPresenter
     }
 
     // TODO: el sessionContext para los permisos.
-
+    // TODO: arreglar los nombres de los filtros.
     private void OnApplyFilter(object? sender, EventArgs e)
     {
-        string filter = this._view.FilterText;
-        bool onlyActive = this._view.OnlyActiveUsers;
+        string filter = this._view.FilterText; // este es nombre?
+        bool active = this._view.OnlyActiveUsers;
 
-        var filteredUsers = this._userReadService.GetUsersByActive(onlyActive);
+        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(active));
 
         this._view.SetUsersList(filteredUsers);
     }

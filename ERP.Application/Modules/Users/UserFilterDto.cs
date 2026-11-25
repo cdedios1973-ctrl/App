@@ -1,0 +1,44 @@
+﻿using System;
+
+/// <summary>
+/// FilterDto de la tabla maestra 'User' (Vista).
+/// </summary>
+
+namespace ERP.Application.Modules.Users;
+
+public sealed record class UserFilterDto
+{
+    public long Id { get; init;}
+    public string? Name { get; init; }
+    public string? Surname { get; init; }
+    public string? Address { get; init; }
+    public string? CountryIdentity { get; init; }
+    public long Role { get; init; }
+    public bool Active { get; init; }
+
+    /// <summary>
+    /// Inicializa una nueva instancia de la clase <see cref="UserFilterDto"/>.
+    /// </summary>
+    /// <param name="id">User.Id (PK)</param>
+    /// <param name="name">User.Name (++)</param>
+    /// <param name="surname">User.Surname (++)</param>
+    /// <param name="address">User.Address</param>
+    /// <param name="countryIdentity">User.CountryIdentity (*)</param>
+    /// <param name="role">User.Fk_Role</param>
+    /// <param name="active">User.Active</param>
+    public UserFilterDto(bool active, 
+        long id = 0, long role = 0, 
+        string? name = null, 
+        string? surname = null, 
+        string? address = null, 
+        string? countryIdentity = null) 
+    {
+        this.Active = active;
+        this.Id = id;
+        this.Role = role;
+        this.Name = name;
+        this.Surname = surname;
+        this.Address = address;
+        this.CountryIdentity = countryIdentity;
+    }
+}

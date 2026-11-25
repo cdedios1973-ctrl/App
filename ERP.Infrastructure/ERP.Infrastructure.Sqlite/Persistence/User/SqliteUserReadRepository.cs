@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
 using ERP.Application.Common.Interfaces;
 using ERP.Application.Modules.Users;
 using ERP.Application.Modules.Users.Repository;
@@ -13,8 +14,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
     private readonly IConnectionStringService _connectionStringService;
     private readonly ISessionContext _sessionContext;
 
-    // Seleccionamos columnas explícitas en lugar de SELECT * para evitar romper el mapeo si añades columnas luego
-    private const string BaseSelectSql = """
+    private const string BASE_SQL = """
         SELECT Id, Name, Surname, Address, CountryIdentity, Role, Active 
         FROM User
         """;
@@ -28,35 +28,34 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         _sessionContext = sessionContext;
     }
 
-    public List<UserDto> GetByActiveStatus(bool isActive = true)
+    public List<UserDto> Search(UserFilterDto filter)
     {
         EnsureAuthenticated();
 
-        const string sql = $"{BaseSelectSql} WHERE Active = @Active;";
+        var sql = new StringBuilder(BASE_SQL);
+        sql.Append(" WHERE 1=1 ");
 
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
-        using var cmd = new SqliteCommand(sql, connection);
-        cmd.Parameters.Add("@Active", SqliteType.Integer).Value = isActive ? 1 : 0;
+        using var cmd = new SqliteCommand();
+        cmd.Connection = connection;
 
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            sql.Append(" AND Name LIKE @Name");
+            cmd.Parameters.Add("@Name", SqliteType.Text).Value = $"%{filter.Name.Trim()}%";
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Surname))
+        {
+            sql.Append(" AND Surname LIKE @Surname");
+            cmd.Parameters.Add("@Surname", SqliteType.Text).Value = $"%{filter.Surname.Trim()}%";
+        }
+
+        cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.Active ? 1 : 0;
+
+        cmd.CommandText = sql.ToString();
         connection.Open();
-        using var reader = cmd.ExecuteReader();
 
-        return MapUsers(reader);
-    }
-
-    public List<UserDto> FindByName(string name, bool onlyActive = true)
-    {
-        EnsureAuthenticated();
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-
-        const string sql = $"{BaseSelectSql} WHERE Active = @Active AND Name LIKE @Name;";
-
-        using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
-        using var cmd = new SqliteCommand(sql, connection);
-        cmd.Parameters.Add("@Active", SqliteType.Integer).Value = onlyActive ? 1 : 0;
-        cmd.Parameters.Add("@Name", SqliteType.Text).Value = $"%{name.Trim()}%";
-
-        connection.Open();
         using var reader = cmd.ExecuteReader();
 
         return MapUsers(reader);
