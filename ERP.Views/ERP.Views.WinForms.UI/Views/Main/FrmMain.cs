@@ -227,6 +227,7 @@ public partial class FrmMain : Form, IMainView
     }
 
     #region Form Move
+
     private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Left)
@@ -249,6 +250,7 @@ public partial class FrmMain : Form, IMainView
     {
         _moving = false;
     }
+
     #endregion
 
 }

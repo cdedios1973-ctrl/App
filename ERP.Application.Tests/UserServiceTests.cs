@@ -66,7 +66,7 @@ namespace ERP.Application.Tests.Services
         {
             // Arrange: Simulamos usuario no logueado (ID = 0)
             _mockSessionContext.Setup(s => s.GetCurrentUserId()).Returns(0);
-            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", "ADMIN", 1);
+            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", 1, true);
 
             // Act
             OperationResult result = _userService.InsertUser(dto);
@@ -91,7 +91,7 @@ namespace ERP.Application.Tests.Services
         public void InsertUser_WhenCountryIdentityAlreadyExists_ShouldReturnFailureAndNotInsert()
         {
             // Arrange: Cambiamos el comportamiento del mock para este test concreto (devuelve true)
-            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", "ADMIN", 1);
+            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", 1, true);
             _mockReadRepository
                 .Setup(r => r.SearchByCountryIdentity(It.Is<UserFilterDto>(f => f.CountryIdentity == "12345678Z")))
                 .Returns(true);
@@ -110,7 +110,7 @@ namespace ERP.Application.Tests.Services
         public void InsertUser_WithValidDto_ShouldCallRepositoryInsertAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", "", 0);
+            var dto = new UserDto(0, "Ana", "García", "Calle Mayor 1", "12345678Z", 0, true);
             _mockWriteRepository.Setup(r => r.Insert(It.IsAny<User>())).Returns(true);
 
             // Act
@@ -142,7 +142,7 @@ namespace ERP.Application.Tests.Services
         public void UpdateUser_WithValidDto_ShouldCallRepositoryUpdateAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(5, "Luis", "Pérez", "Av. Andalucía 4", "87654321X", "WHAREHOUSE", 1);
+            var dto = new UserDto(5, "Luis", "Pérez", "Av. Andalucía 4", "87654321X", 3, true);
             _mockWriteRepository.Setup(r => r.Update(It.IsAny<User>())).Returns(true);
 
             // Act
@@ -165,7 +165,7 @@ namespace ERP.Application.Tests.Services
         public void DeleteUser_WhenIdIsZeroOrNegative_ShouldReturnFailureAndNotCallRepository(long invalidId)
         {
             // Arrange
-            var dto = new UserDto(invalidId, "Test", "User", "Dirección", "00000000T", "ACCOUNTING", 1);
+            var dto = new UserDto(invalidId, "Test", "User", "Dirección", "00000000T", 2, false);
 
             // Act
             OperationResult result = _userService.DeleteUser(dto);
@@ -179,7 +179,7 @@ namespace ERP.Application.Tests.Services
         public void DeleteUser_WithValidId_ShouldCallRepositoryDeleteAndReturnSuccess()
         {
             // Arrange
-            var dto = new UserDto(10, "Elena", "Ruiz", "Plaza Nueva 2", "11223344A", "MANAGEMENT", 1);
+            var dto = new UserDto(10, "Elena", "Ruiz", "Plaza Nueva 2", "11223344A", 2, true);
             _mockWriteRepository.Setup(r => r.Delete(It.IsAny<User>())).Returns(true);
 
             // Act

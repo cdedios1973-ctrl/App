@@ -13,8 +13,8 @@ public sealed class User
     private readonly string _surname;
     private readonly string _address;
     private readonly string _countryIdentity;
-    private readonly string _fk_role;
-    private readonly int _active = 0;
+    private readonly long _fk_role;
+    private readonly bool _active = false;
     public long Id
     { get { return this._id; } }
     public string Name
@@ -25,12 +25,12 @@ public sealed class User
     { get { return this._address; } }
     public string CountryIdentity
     { get { return this._countryIdentity; } }
-    public string Fk_Role
+    public long Fk_Role
     { get { return this._fk_role; } }
-    public int Active
+    public bool Active
     { get { return this.Active; } }
 
-    public User(long id, string name, string surname, string address, string countryIdentity, string fk_role, int active) 
+    public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool active) 
     {
         this._id = id;
         this._name = name;

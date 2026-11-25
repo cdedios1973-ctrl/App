@@ -115,8 +115,8 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
                 surname: reader.GetString(surnameIndex),
                 address: reader.GetString(addressIndex),
                 countryIdentity: reader.GetString(countryIdIndex),
-                fk_role: reader.GetString(roleIdIndex),
-                active: reader.GetInt32(activeIndex)));
+                fk_role: reader.GetInt64(roleIdIndex),
+                active: reader.GetInt32(activeIndex) == 1));
         }
 
         return users;

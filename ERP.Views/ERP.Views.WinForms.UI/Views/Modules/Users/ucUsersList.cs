@@ -2,7 +2,6 @@
 using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
-using ERP.Views.WinForms.UI.Views.Users;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,10 +14,6 @@ using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Controls.Entity
 {
-    // TODO : El boton añadir pasa al detalle ID = 0, para llamar despues a InsertService
-    //          Si se ha editado una ficha UpdateService
-    // TODO : pasar lista de dto de roles para el combo.
-
     public partial class ucUsersList : UserControl, IUsersView
     {
 
@@ -28,7 +23,7 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public event EventHandler? ViewClosed;
         public event EventHandler? ApplyFilterClick;
         public event EventHandler? ViewLoaded;
-        public string SurnameFilter => txtSurname.Text;
+        public string SurnameFilter => txtSearch.Text;
         public bool ActiveUsers => chkActive.Checked;
 
         private UserDto _selectedUser;
@@ -39,8 +34,29 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public ucUsersList()
         {
             InitializeComponent();
+
             this.Load += (s, e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
             this.btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+
+            this.btnAdd.Click += (s, e) =>
+            {
+                _selectedUser = new UserDto(0, "", "","", "", 0, true);
+                ShowUserDetail(_selectedUser);
+            };
+
+            this.btnSave.Click += (s, e) =>
+            {
+                SaveClick?.Invoke(this, EventArgs.Empty);
+                OcultarDetalle();
+            };
+
+            this.btnDelete.Click += (s, e) =>
+            {
+                DeleteClick?.Invoke(this, EventArgs.Empty);
+                OcultarDetalle();
+            };
+
+            this.btnCancelDetail.Click += (s, e) => OcultarDetalle();
         }
 
         public void SetUsers(List<UserDto> users)
@@ -66,18 +82,9 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public void SetRoles(List<RolesDto> roles)
         {
             this._roles = roles;
-        }
-
-        public void ShowUserDetail(UserDto dto)
-        {
-
-            using var frm = new FrmUser(this._roles, dto)
-            {
-                
-            };
-            frm.ShowDialog();
-            // TODO : capturar el resultado y llamar a los metodos.
-            //var frm = new FrmUser(dto).ShowDialog();
+            this.cboRol.DisplayMember = "Name";
+            this.cboRol.ValueMember = "Id";
+            this.cboRol.DataSource = roles;
         }
 
         public void DisplayErrors(List<string> errores)
@@ -88,6 +95,29 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         public void CloseForm()
         {
             throw new NotImplementedException();
+        }
+
+        public void ShowUserDetail(UserDto dto)
+        {
+            this._selectedUser = dto;
+
+            this.txtCountryIdentity.Text = this._selectedUser.CountryIdentity;
+            this.txtName.Text = this._selectedUser.Name;
+            this.txtSurname.Text = this._selectedUser.Surname;
+            this.txtAddress.Text = this._selectedUser.Address;
+            this.chkActive.Checked = this._selectedUser.Active;
+            this.cboRol.SelectedValue = Convert.ToInt64(this._selectedUser.Fk_Role);
+
+            btnDelete.Visible = dto.Id > 0;
+
+            pnlList.Visible = false;
+            pnlDetail.Visible = true;
+        }
+
+        private void OcultarDetalle()
+        {
+            pnlDetail.Visible = false;
+            pnlList.Visible = true;
         }
     }
 }
