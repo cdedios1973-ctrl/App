@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using ERP.Application.Modules.Rol.Repository;
+using ERP.Domain.Interfaces.Authentication;
+
+namespace ERP.Application.Modules.Rol.Service;
+
+public sealed class RolesrReadService : IRolesReadService
+{
+    private readonly ISessionContext _sessionContext;
+    private readonly IRolesReadRepository _rolReadRepository;
+
+    public RolesrReadService(ISessionContext sessionContext, IRolesReadRepository rolReadRepository)
+    {
+        this._sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
+        this._rolReadRepository = rolReadRepository ?? throw new ArgumentNullException(nameof(rolReadRepository));
+    }
+
+    public List<RolesDto> SearchRoles(RolesFilterDto filter)
+    {
+        if (!_sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
+
+        return this._rolReadRepository.Search(filter);
+    }
+}
+

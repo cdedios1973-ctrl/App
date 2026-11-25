@@ -5,7 +5,7 @@ using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Entity;
 using ERP.Domain.Interfaces.Authentication;
 
-// TODO : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
+// TODO : DONE, need test : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
 //          aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
 
 namespace ERP.Application.Modules.Users.Service;
@@ -14,17 +14,14 @@ public sealed class UserWriteService : IUserWriteService
 {
     private readonly ISessionContext _sessionContext;
     private readonly IUserWriteRepository _userRepository;
+    private readonly IUserReadRepository _userReadRepository;
 
-    public UserWriteService(IUserWriteRepository userReposity, ISessionContext sessionContext)
+    // TODO : DONE, need test  : Inyectar el IUserReadRepository para poder buscar si existe el campo clave antes de insertar.
+    public UserWriteService(ISessionContext sessionContext, IUserWriteRepository userReposity, IUserReadRepository userReadRepository)
     {
-        if (userReposity == null)
-            throw new ArgumentNullException(nameof(userReposity));
-
-        if(sessionContext == null) 
-            throw new SecurityException(nameof(sessionContext));
-
-        this._sessionContext = sessionContext;
-        this._userRepository = userReposity;
+        this._sessionContext = sessionContext ?? throw new SecurityException(nameof(sessionContext));
+        this._userRepository = userReposity ?? throw new ArgumentNullException(nameof(userReposity));
+        this._userReadRepository = userReadRepository ?? throw new ArgumentNullException(nameof(userReadRepository));
     }
 
     public OperationResult InsertUser(UserDto user)
@@ -36,9 +33,8 @@ public sealed class UserWriteService : IUserWriteService
         if (validation.Count > 0)
             return OperationResult.Failure(validation);
 
-        // TODO : Crear la consulta en el repositorio
-        // if(this._this._userReadRepository.Exist(new UserQuery(user.CountryIdentity));
-        //return OperationResult.Failure("Ya existe un usuario con este Identificador.");
+        if((this._userReadRepository.SearchByCountryIdentity(new UserFilterDto(0, 0, null, null, null, null, user.CountryIdentity))))
+            return OperationResult.Failure("Ya existe un usuario con este Identificador.");
 
         User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.Active);
         bool suceess = this._userRepository.Insert(userEntity);

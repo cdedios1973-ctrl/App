@@ -28,6 +28,33 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         _sessionContext = sessionContext;
     }
 
+    public bool SearchByCountryIdentity(UserFilterDto filter)
+    {
+
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(filter.CountryIdentity);
+
+        EnsureAuthenticated();
+
+        const string sql = """
+                SELECT COUNT(1) 
+                FROM Users 
+                WHERE UPPER(TRIM(CountryIdentity)) = UPPER(TRIM(@CountryIdentity));
+                """;
+
+        using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
+        using var cmd = new SqliteCommand();
+        
+        cmd.Connection = connection;
+        cmd.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = $"%{filter.CountryIdentity.Trim()}%";
+
+        cmd.CommandText = sql;
+        connection.Open();
+
+        var count = Convert.ToInt64(cmd.ExecuteScalar());
+        return count > 0;
+
+    }
+
     public List<UserDto> Search(UserFilterDto filter)
     {
         EnsureAuthenticated();
@@ -51,7 +78,8 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
             cmd.Parameters.Add("@Surname", SqliteType.Text).Value = $"%{filter.Surname.Trim()}%";
         }
 
-        cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.Active ? 1 : 0;
+        if(filter.Active != null)
+            cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.Active.Value ? 1 : 0;
 
         cmd.CommandText = sql.ToString();
         connection.Open();
@@ -93,4 +121,6 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
         return users;
     }
+
+
 }

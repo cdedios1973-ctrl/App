@@ -14,5 +14,6 @@ public interface IUserReadRepository
     /// <param name="filter">El filtro.</param>
     /// <returns>Devuelve una lista de usuarios (dto).</returns>
     List<UserDto> Search(UserFilterDto filter);
+    bool SearchByCountryIdentity(UserFilterDto filter);
 
 }

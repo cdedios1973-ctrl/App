@@ -37,7 +37,7 @@ public sealed class UsersPresenter
         string surnameFilter = this._view.SurnameFilter;
         bool active = this._view.ActiveUsers;
 
-        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(active, 0, 0, null, surnameFilter?.Trim()));
+        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, active, null, surnameFilter?.Trim()));
 
         this._view.SetUsersList(filteredUsers);
     }

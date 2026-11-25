@@ -1,0 +1,23 @@
+﻿using System;
+
+namespace ERP.Application.Modules.Rol;
+
+public sealed record class RolesDto
+{
+    public long Id { get; init; }
+    public string Name { get; init; }
+    public string Description { get; init; }
+
+    /// <summary>
+    /// Inicializa una nueva instancia <see cref="RolesDto"/>.
+    /// </summary>
+    /// <param name="id">Roles.Id (PK)</param>
+    /// <param name="name">Roles.Name</param>
+    /// <param name="description">Roles.Description</param>
+    public RolesDto(long id, string name, string description)
+    {
+        this.Id = id;
+        this.Name = name;
+        this.Description = description;
+    }
+}
