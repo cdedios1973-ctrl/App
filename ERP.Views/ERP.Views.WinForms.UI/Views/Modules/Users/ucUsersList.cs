@@ -1,4 +1,5 @@
-﻿using ERP.Application.Modules.Users;
+﻿using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 using ERP.Views.WinForms.UI.Views.Users;
@@ -20,25 +21,29 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
 
     public partial class ucUsersList : UserControl, IUsersView
     {
-        public string SurnameFilter => txtSurname.Text;
-        public bool ActiveUsers => chkActive.Checked;
-
-        private UserDto _selectedUser;
-        public UserDto SelectedUser => _selectedUser;
-
-        public ucUsersList()
-        {
-            InitializeComponent();
-            btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
-        }
 
         public event EventHandler? SaveClick;
         public event EventHandler? DeleteClick;
         public event EventHandler? CloseClick;
         public event EventHandler? ViewClosed;
         public event EventHandler? ApplyFilterClick;
+        public event EventHandler? ViewLoaded;
+        public string SurnameFilter => txtSurname.Text;
+        public bool ActiveUsers => chkActive.Checked;
 
-        public void SetUsersList(List<UserDto> users)
+        private UserDto _selectedUser;
+        public UserDto SelectedUser => _selectedUser;
+
+        private List<RolesDto> _roles;
+
+        public ucUsersList()
+        {
+            InitializeComponent();
+            this.Load += (s, e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
+            this.btnFilter.Click += (s, e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void SetUsers(List<UserDto> users)
         {
             while (flpAdmin.Controls.Count > 0) flpAdmin.Controls[0].Dispose();
             flpAdmin.Controls.Clear();
@@ -56,28 +61,23 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
                 };
                 flpAdmin.Controls.Add(card);
             }
-            
-            /*
-            foreach (var user in users)
-            {
-                var btn = new Button
-                { Text = $"{user.Name} {user.Surname}", Width = 200, Height = 35 };
-                btn.Click += (s, e) =>
-                { _selectedUser = user; this.ShowUserDetail(user); };
-                flpAdmin.Controls.Add(btn);
-            }
-            */
+        }
+
+        public void SetRoles(List<RolesDto> roles)
+        {
+            this._roles = roles;
         }
 
         public void ShowUserDetail(UserDto dto)
         {
-            // TODO : capturar el resultado y llamar a los metodos.
-            var frm = new FrmUser(dto).ShowDialog();
-        }
 
-        public void LoadUserForm(UserDto userDto)
-        {
-            throw new NotImplementedException();
+            using var frm = new FrmUser(this._roles, dto)
+            {
+                
+            };
+            frm.ShowDialog();
+            // TODO : capturar el resultado y llamar a los metodos.
+            //var frm = new FrmUser(dto).ShowDialog();
         }
 
         public void DisplayErrors(List<string> errores)

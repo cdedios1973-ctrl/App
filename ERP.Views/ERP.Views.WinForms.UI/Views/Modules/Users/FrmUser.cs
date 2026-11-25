@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
 
 namespace ERP.Views.WinForms.UI.Views.Users
@@ -17,18 +17,27 @@ namespace ERP.Views.WinForms.UI.Views.Users
         public UserDto? ResultDto { get; private set; }
         private readonly long? _userId;
 
-        public FrmUser(UserDto? userData = null)
+        public FrmUser(List<RolesDto> roles, UserDto ? userData = null)
         {
             InitializeComponent();
+
+            this.cboRol.DisplayMember = "Name";
+            this.cboRol.ValueMember = "Id";
+
+            if(roles != null)
+                this.cboRol.DataSource = roles;
 
             if (userData != null)
             {
                 this._userId = userData.Id;
-                txtCountryIdentity.Text = userData.CountryIdentity;
-                txtName.Text = userData.Name;
-                txtSurname.Text = userData.Surname;
-                txtAddress.Text = userData.Address;
+                this.txtCountryIdentity.Text = userData.CountryIdentity;
+                this.txtName.Text = userData.Name;
+                this.txtSurname.Text = userData.Surname;
+                this.txtAddress.Text = userData.Address;
+                this.chkActive.Checked = userData.Active == 1 ? true : false;
+                this.cboRol.SelectedValue = userData.Fk_Role;
             }
+
             this.btnClose.Click += BtnClose_Click;
             this.FormClosing += FrmUser_FormClosed;
         }

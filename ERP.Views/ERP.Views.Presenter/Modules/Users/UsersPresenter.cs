@@ -2,6 +2,7 @@
 using ERP.Application.Common;
 using ERP.Application.Modules.Users;
 using ERP.Application.Modules.Users.Service;
+using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Rol.Service;
 using ERP.Domain.Interfaces.Authentication;
 
@@ -29,6 +30,7 @@ public sealed class UsersPresenter
         this._rolesReadService = rolesReadService ?? throw new ArgumentNullException(nameof(rolesReadService));
 
         this._view.ApplyFilterClick += OnApplyFilter;
+        this._view.ViewLoaded += OnViewLoaded;
     }
 
     // TODO: el sessionContext para los permisos.
@@ -38,8 +40,15 @@ public sealed class UsersPresenter
         bool active = this._view.ActiveUsers;
 
         var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, active, null, surnameFilter?.Trim()));
+        this._view.SetUsers(filteredUsers);
+    }
 
-        this._view.SetUsersList(filteredUsers);
+    private void OnViewLoaded(object? sender, EventArgs e)
+    {
+        var users = this._userReadService.SearchUsers(new UserFilterDto(0, 0, true, null, "a"));
+        var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0,"%",""));
+        this._view.SetUsers(users);
+        this._view.SetRoles(roles);
     }
 
     public void ExecuteRegister(UserDto userRawData)

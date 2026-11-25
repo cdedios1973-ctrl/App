@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using ERP.Application.Modules.Users.Repository;
+using ERP.Application.Modules.Rol.Repository;
 using ERP.Application.Authentication.Repository;
 using ERP.Application.DemoSetup.Repository;
 using ERP.Infrastructure.Sqlite;
@@ -17,9 +18,13 @@ internal static class RepositoryServicesModule
         services.AddTransient<ICreateRepository, SqLiteDbInstaller>();
         // 2. Repositorios R/W.
         services.AddTransient<IAuthUserReadRepository, SqliteAuthUserRepository>();
-        // 2.1 Usuarios.
+        // 2.1 Roles.
+        services.AddTransient<IRolesReadRepository, SqliteRolesReadRepository>();
+        services.AddTransient<IRolesWriteRepository, SqliteRolesWriteRepository>();
+        // 2.2 Usuarios.
         services.AddTransient<IUserReadRepository, SqliteUserReadRepository>();
         services.AddTransient<IUserWriteRepository, SqliteUserWriteRepository>();
+
 
         return services;
     }

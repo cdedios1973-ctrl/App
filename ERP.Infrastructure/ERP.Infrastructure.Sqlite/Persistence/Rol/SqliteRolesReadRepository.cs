@@ -1,0 +1,105 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Microsoft.Data.Sqlite;
+using ERP.Application.Common.Interfaces;
+using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.Rol.Repository;
+using ERP.Domain.Interfaces.Authentication;
+
+namespace ERP.Infrastructure.Sqlite;
+
+internal sealed class SqliteRolesReadRepository : IRolesReadRepository
+{
+    private readonly ISessionContext _sessionContext;
+    private readonly IConnectionStringService _connectionStringService;
+
+    private const string BASE_SQL = """
+        SELECT Id, Name, Description 
+        FROM Roles
+        """;
+
+    public SqliteRolesReadRepository(ISessionContext sessionContext, IConnectionStringService connectionStringService)
+    {
+        this._sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
+        this._connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
+    }
+
+    public bool SearchByRolName(RolesFilterDto filter)
+    {
+        ArgumentNullException.ThrowIfNullOrWhiteSpace(filter.Name);
+
+        EnsureAuthenticated();
+
+        const string sql = """
+                SELECT COUNT(1) 
+                FROM Roles 
+                WHERE UPPER(TRIM(Name)) = UPPER(TRIM(@Name));
+                """;
+
+        using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
+        using var cmd = new SqliteCommand();
+        
+        cmd.Connection = connection;
+        cmd.Parameters.Add("@Name", SqliteType.Text).Value = $"%{filter.Name.Trim()}%";
+
+        cmd.CommandText = sql;
+        connection.Open();
+
+        var count = Convert.ToInt64(cmd.ExecuteScalar());
+        return count > 0;
+
+    }
+
+    public List<RolesDto> Search(RolesFilterDto filter)
+    {
+        EnsureAuthenticated();
+
+        var sql = new StringBuilder(BASE_SQL);
+        sql.Append(" WHERE 1=1 ");
+
+        using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
+        using var cmd = new SqliteCommand();
+        cmd.Connection = connection;
+
+        if (!string.IsNullOrWhiteSpace(filter.Name))
+        {
+            sql.Append(" AND Name LIKE @Name");
+            cmd.Parameters.Add("@Name", SqliteType.Text).Value = $"%{filter.Name.Trim()}%";
+        }
+
+        cmd.CommandText = sql.ToString();
+        connection.Open();
+
+        using var reader = cmd.ExecuteReader();
+
+        return MapUsers(reader);
+    }
+
+    private void EnsureAuthenticated()
+    {
+        if (!_sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
+    }
+
+    private static List<RolesDto> MapUsers(SqliteDataReader reader)
+    {
+        List<RolesDto> roles = [];
+
+        int idIndex = reader.GetOrdinal("Id");
+        int nameIndex = reader.GetOrdinal("Name");
+        int descriptionIndex = reader.GetOrdinal("Description");
+
+        while (reader.Read())
+        {
+            roles.Add(new RolesDto(
+                id: reader.GetInt64(idIndex),
+                name: reader.GetString(nameIndex),
+                description: reader.GetString(descriptionIndex)));
+        }
+
+        return roles;
+    }
+
+
+}
