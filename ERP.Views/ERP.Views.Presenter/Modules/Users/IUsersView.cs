@@ -7,14 +7,24 @@ namespace ERP.Views.Presenter.Modules.Users;
 
 public interface IUsersView
 {
-    string SurnameFilter { get; }
-    bool ActiveUsers { get; }
+    // Filtros
+    string FilterSurname { get; }
+    bool FilterActive { get; }
 
-    UserDto SelectedUser { get; }
+    // Campos del formulario (lectura y escritura para alta/edición)
+    long UserId { get; set; }
+    string Name { get; set; }
+    string Surname { get; set; }
+    string Address { get; set; }
+    string CountryIdentity { get; set; }
+    long SelectedRoleId { get; set; }
+    bool Active { get; set; }
+
+    UserDto? SelectedUser { get; }
 
     event EventHandler? InsertClick;
-    event EventHandler<UserDto>? UpdateClick;
-    event EventHandler<UserDto>? DeleteClick;
+    event EventHandler? UpdateClick;
+    event EventHandler? DeleteClick;
     event EventHandler? CloseClick;
     event EventHandler? ApplyFilterClick;
     event EventHandler? ViewClosed;

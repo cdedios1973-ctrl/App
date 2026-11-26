@@ -5,7 +5,6 @@ using ERP.Application.Modules.Users.Service;
 using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Rol.Service;
 using ERP.Domain.Interfaces.Authentication;
-using System.Diagnostics;
 
 /// <summary>
 /// 
@@ -21,7 +20,7 @@ public sealed class UsersPresenter
     private readonly IRolesReadService _rolesReadService;
     private readonly IUserWriteService _userWriteService;
 
-    public UsersPresenter(IUsersView userView, ISessionContext sessionContext, 
+    public UsersPresenter(IUsersView userView, ISessionContext sessionContext,
         IUserWriteService userWriteService, IUserReadService userReadService,
         IRolesReadService rolesReadService)
     {
@@ -51,17 +50,14 @@ public sealed class UsersPresenter
 
     private void OnApplyFilter(object? sender, EventArgs e)
     {
-        string surnameFilter = this._view.SurnameFilter;
-        bool active = this._view.ActiveUsers;
-
-        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, active, null, surnameFilter?.Trim()));
+        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, this._view.FilterActive, null, this._view.FilterSurname?.Trim()));
         this._view.SetUsers(filteredUsers);
     }
 
     private void OnViewLoaded(object? sender, EventArgs e)
     {
         var users = this._userReadService.SearchUsers(new UserFilterDto(0, 0, true, null, "a"));
-        var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0,"%",""));
+        var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0, "%", ""));
         this._view.SetUsers(users);
         this._view.SetRoles(roles);
     }
@@ -69,48 +65,35 @@ public sealed class UsersPresenter
     //private async void OnInsertClick(object? sender, UserDto userDto)
     private void OnInsertClick(object? sender, EventArgs e)
     {
-
-        // El Presenter tiene el control total de qué recoge y cómo arma el DTO
-        var newUser = new UserDto( 
-            id: 0,
-            countryIdentity: this._view.CountryIdentity.Trim(),
-            name: this._view.UserName.Trim(),
-            surname: this._view.UserSurname.Trim(),
-            address: this._view.UserAddress.Trim(),
-            fk_Role: this._view.SelectedRoleId,
-            active: this._view.IsUserActive
-        );
-
+        // Manejar resultado...
+        var newUser = MapRawData(this._view);
         OperationResult result = this._userWriteService.InsertUser(newUser);
-        // ...
     }
 
-    private void OnUpdateClick(object? sender, UserDto userDto)
+    private void OnUpdateClick(object? sender, EventArgs e)
     {
-        OperationResult result = this._userWriteService.UpdateUser(userDto);
         // Manejar resultado...
+        var editUser = MapRawData(this._view);
+        OperationResult result = this._userWriteService.UpdateUser(editUser);
     }
 
-    private void OnDeleteClick(object? sender, UserDto userDto)
+    private void OnDeleteClick(object? sender, EventArgs e)
     {
-        OperationResult result = this._userWriteService.DeleteUser(userDto);
         // Manejar resultado...
+        var deleteUser = MapRawData(this._view);
+        OperationResult result = this._userWriteService.DeleteUser(deleteUser);
     }
 
-
-    public void ExecuteRegister(UserDto userRawData)
+    private static UserDto MapRawData(IUsersView view)
     {
-
-        OperationResult result = this._userWriteService.InsertUser(userRawData);
-
-        if (result.IsSuccess)
-        {
-            // this._view.
-            // Todo fue bien: avisar a la vista de que se guardó
-        }
-        else
-        {
-            // Algo falló: pasar result.Errors a la vista para pintarlos
-        }
+        return new UserDto(
+            id: view.UserId,
+            name: view.Name.Trim(),
+            surname: view.Surname.Trim(),
+            address: view.Address.Trim(),
+            countryIdentity: view.CountryIdentity.Trim(),
+            fk_role: view.SelectedRoleId,
+            active: view.Active
+            );
     }
 }

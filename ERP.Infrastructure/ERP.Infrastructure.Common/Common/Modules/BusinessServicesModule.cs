@@ -18,7 +18,7 @@ internal static class BusinessServicesModule
         services.AddTransient<IUserReadService, UserReadService>();
         services.AddTransient<IUserWriteService, UserWriteService>();
 
-        services.AddTransient<IRolesReadService, RolesrReadService>();
+        services.AddTransient<IRolesReadService, RolesReadService>();
         services.AddTransient<IRolesWriteService, RolesWriteService>();
 
         return services;

@@ -14,7 +14,7 @@ namespace ERP.Application.Tests.Services
     {
         private readonly Mock<ISessionContext> _mockSessionContext;
         private readonly Mock<IRolesReadRepository> _mockRolReadRepository;
-        private readonly RolesrReadService _rolesService;
+        private readonly RolesReadService _rolesService;
 
         public RolesReadServiceTests()
         {
@@ -24,21 +24,21 @@ namespace ERP.Application.Tests.Services
             // Por defecto, simulamos que el usuario SÍ está autenticado
             _mockSessionContext.Setup(s => s.IsAuthenticated).Returns(true);
 
-            _rolesService = new RolesrReadService(_mockSessionContext.Object, _mockRolReadRepository.Object);
+            _rolesService = new RolesReadService(_mockSessionContext.Object, _mockRolReadRepository.Object);
         }
 
         [Fact]
         public void Constructor_WhenSessionContextIsNull_ShouldThrowArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() =>
-                new RolesrReadService(null!, _mockRolReadRepository.Object));
+                new RolesReadService(null!, _mockRolReadRepository.Object));
         }
 
         [Fact]
         public void Constructor_WhenRolReadRepositoryIsNull_ShouldThrowArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() =>
-                new RolesrReadService(_mockSessionContext.Object, null!));
+                new RolesReadService(_mockSessionContext.Object, null!));
         }
 
         [Fact]

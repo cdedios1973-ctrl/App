@@ -4,6 +4,7 @@ using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Infrastructure.Common.Security;
 
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public sealed class WindowsEnvironmentContext : IEnvironmentContext
 {
     //private readonly WindowsPrincipal _principal;
