@@ -12,13 +12,13 @@ public interface IUsersView
     bool FilterActive { get; }
 
     // Campos del formulario (lectura y escritura para alta/edición)
-    long UserId { get; set; }
-    string Name { get; set; }
-    string Surname { get; set; }
-    string Address { get; set; }
-    string CountryIdentity { get; set; }
-    long SelectedRoleId { get; set; }
-    bool Active { get; set; }
+    long UserId { get; }
+    string User_Name { get; }
+    string Surname { get; }
+    string Address { get; }
+    string CountryIdentity { get; }
+    long SelectedRoleId { get; }
+    bool Active { get; }
 
     UserDto? SelectedUser { get; }
 

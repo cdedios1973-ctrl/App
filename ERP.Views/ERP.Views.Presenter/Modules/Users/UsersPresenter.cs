@@ -24,17 +24,17 @@ public sealed class UsersPresenter
         IUserWriteService userWriteService, IUserReadService userReadService,
         IRolesReadService rolesReadService)
     {
-        this._view = userView;
+        this._view = userView ?? throw new ArgumentNullException(nameof(userView));
         this._sessionContext = sessionContext ?? throw new UnauthorizedAccessException(nameof(sessionContext));
         this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
         this._userWriteService = userWriteService ?? throw new ArgumentNullException(nameof(userWriteService));
         this._rolesReadService = rolesReadService ?? throw new ArgumentNullException(nameof(rolesReadService));
 
-        this._view.ApplyFilterClick += OnApplyFilter;
-        this._view.ViewLoaded += OnViewLoaded;
         this._view.InsertClick += OnInsertClick;
         this._view.UpdateClick += OnUpdateClick;
         this._view.DeleteClick += OnDeleteClick;
+        this._view.ApplyFilterClick += OnApplyFilter;
+        this._view.ViewLoaded += OnViewLoaded;
         this._view.CloseClick += OnCloseClick;
     }
 
@@ -56,7 +56,7 @@ public sealed class UsersPresenter
 
     private void OnViewLoaded(object? sender, EventArgs e)
     {
-        var users = this._userReadService.SearchUsers(new UserFilterDto(0, 0, true, null, "a"));
+        var users = this._userReadService.SearchUsers(new UserFilterDto(0, 0, true, null, null));
         var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0, "%", ""));
         this._view.SetUsers(users);
         this._view.SetRoles(roles);
@@ -88,7 +88,7 @@ public sealed class UsersPresenter
     {
         return new UserDto(
             id: view.UserId,
-            name: view.Name.Trim(),
+            name: view.User_Name.Trim(),
             surname: view.Surname.Trim(),
             address: view.Address.Trim(),
             countryIdentity: view.CountryIdentity.Trim(),

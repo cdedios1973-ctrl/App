@@ -33,23 +33,22 @@
             lblSep001 = new Label();
             txtSearch = new TextBox();
             lblSearch = new Label();
-            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             chkFilterActive = new CheckBox();
             btnFilter = new Button();
             pnlList = new Panel();
             btnAdd = new Button();
             pnlContainer = new Panel();
             pnlDetail = new Panel();
-            label1 = new Label();
+            txtId = new TextBox();
+            lblId = new Label();
+            lblPnlSep001 = new Label();
             lblFrmTitle = new Label();
             txtCountryIdentity = new TextBox();
             chkUserActive = new CheckBox();
             pnlActions = new Panel();
             btnSaveInsert = new Button();
             btnCancelDetail = new Button();
-            button3 = new Button();
             btnSaveUpdate = new Button();
-            button1 = new Button();
             btnDelete = new Button();
             btnSave = new Button();
             lblRol = new Label();
@@ -61,6 +60,7 @@
             cboRol = new ComboBox();
             lblAddress = new Label();
             lblSurname = new Label();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             pnlList.SuspendLayout();
             pnlContainer.SuspendLayout();
             pnlDetail.SuspendLayout();
@@ -128,15 +128,6 @@
             lblSearch.Text = "buscar por 'apellidos'";
             lblSearch.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // icardUser1
-            // 
-            icardUser1.Dock = DockStyle.Top;
-            icardUser1.Location = new Point(0, 0);
-            icardUser1.Margin = new Padding(14, 0, 25, 15);
-            icardUser1.Name = "icardUser1";
-            icardUser1.Size = new Size(81, 115);
-            icardUser1.TabIndex = 18;
-            // 
             // chkFilterActive
             // 
             chkFilterActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -166,11 +157,11 @@
             // pnlList
             // 
             pnlList.BackColor = Color.Transparent;
-            pnlList.Controls.Add(btnAdd);
             pnlList.Controls.Add(icardUser1);
+            pnlList.Controls.Add(btnAdd);
             pnlList.Location = new Point(65, 45);
             pnlList.Name = "pnlList";
-            pnlList.Size = new Size(81, 160);
+            pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
             // 
             // btnAdd
@@ -185,7 +176,7 @@
             btnAdd.ForeColor = Color.White;
             btnAdd.Location = new Point(0, 131);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(81, 29);
+            btnAdd.Size = new Size(104, 29);
             btnAdd.TabIndex = 19;
             btnAdd.Tag = "btnAdd";
             btnAdd.Text = " Añadir";
@@ -209,7 +200,9 @@
             // 
             // pnlDetail
             // 
-            pnlDetail.Controls.Add(label1);
+            pnlDetail.Controls.Add(txtId);
+            pnlDetail.Controls.Add(lblId);
+            pnlDetail.Controls.Add(lblPnlSep001);
             pnlDetail.Controls.Add(lblFrmTitle);
             pnlDetail.Controls.Add(txtCountryIdentity);
             pnlDetail.Controls.Add(chkUserActive);
@@ -229,14 +222,37 @@
             pnlDetail.TabIndex = 24;
             pnlDetail.Visible = false;
             // 
-            // label1
+            // txtId
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label1.BackColor = Color.Silver;
-            label1.Location = new Point(65, 30);
-            label1.Name = "label1";
-            label1.Size = new Size(704, 1);
-            label1.TabIndex = 42;
+            txtId.BackColor = Color.WhiteSmoke;
+            txtId.BorderStyle = BorderStyle.FixedSingle;
+            txtId.Enabled = false;
+            txtId.Font = new Font("Segoe UI", 11.25F);
+            txtId.Location = new Point(248, 42);
+            txtId.Name = "txtId";
+            txtId.ReadOnly = true;
+            txtId.Size = new Size(202, 27);
+            txtId.TabIndex = 99;
+            txtId.TabStop = false;
+            // 
+            // lblId
+            // 
+            lblId.Font = new Font("Segoe UI", 11.25F);
+            lblId.Location = new Point(125, 42);
+            lblId.Name = "lblId";
+            lblId.Size = new Size(117, 23);
+            lblId.TabIndex = 44;
+            lblId.Text = "ID:";
+            lblId.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblPnlSep001
+            // 
+            lblPnlSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblPnlSep001.BackColor = Color.Silver;
+            lblPnlSep001.Location = new Point(65, 30);
+            lblPnlSep001.Name = "lblPnlSep001";
+            lblPnlSep001.Size = new Size(704, 1);
+            lblPnlSep001.TabIndex = 42;
             // 
             // lblFrmTitle
             // 
@@ -252,7 +268,7 @@
             // txtCountryIdentity
             // 
             txtCountryIdentity.Font = new Font("Segoe UI", 11.25F);
-            txtCountryIdentity.Location = new Point(248, 58);
+            txtCountryIdentity.Location = new Point(248, 84);
             txtCountryIdentity.Name = "txtCountryIdentity";
             txtCountryIdentity.Size = new Size(202, 27);
             txtCountryIdentity.TabIndex = 0;
@@ -266,7 +282,7 @@
             chkUserActive.CheckState = CheckState.Checked;
             chkUserActive.FlatStyle = FlatStyle.Flat;
             chkUserActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkUserActive.Location = new Point(549, 239);
+            chkUserActive.Location = new Point(549, 265);
             chkUserActive.Name = "chkUserActive";
             chkUserActive.Size = new Size(120, 25);
             chkUserActive.TabIndex = 5;
@@ -279,12 +295,10 @@
             pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlActions.Controls.Add(btnSaveInsert);
             pnlActions.Controls.Add(btnCancelDetail);
-            pnlActions.Controls.Add(button3);
             pnlActions.Controls.Add(btnSaveUpdate);
-            pnlActions.Controls.Add(button1);
-            pnlActions.Controls.Add(btnDelete);
             pnlActions.Controls.Add(btnSave);
-            pnlActions.Location = new Point(197, 301);
+            pnlActions.Controls.Add(btnDelete);
+            pnlActions.Location = new Point(197, 327);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
@@ -318,31 +332,13 @@
             btnCancelDetail.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             btnCancelDetail.FlatStyle = FlatStyle.Flat;
             btnCancelDetail.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCancelDetail.Location = new Point(362, 7);
+            btnCancelDetail.Location = new Point(362, 6);
             btnCancelDetail.Name = "btnCancelDetail";
-            btnCancelDetail.Size = new Size(110, 29);
+            btnCancelDetail.Size = new Size(110, 31);
             btnCancelDetail.TabIndex = 8;
             btnCancelDetail.Tag = "";
             btnCancelDetail.Text = " &Volver";
             btnCancelDetail.UseVisualStyleBackColor = false;
-            // 
-            // button3
-            // 
-            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button3.BackColor = Color.FromArgb(230, 230, 230);
-            button3.FlatAppearance.BorderColor = Color.Gray;
-            button3.FlatAppearance.BorderSize = 0;
-            button3.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.Black;
-            button3.Location = new Point(246, 6);
-            button3.Name = "button3";
-            button3.Size = new Size(110, 31);
-            button3.TabIndex = 7;
-            button3.Tag = "";
-            button3.Text = " &Eliminar";
-            button3.UseVisualStyleBackColor = false;
             // 
             // btnSaveUpdate
             // 
@@ -358,26 +354,9 @@
             btnSaveUpdate.Name = "btnSaveUpdate";
             btnSaveUpdate.Size = new Size(110, 31);
             btnSaveUpdate.TabIndex = 6;
-            btnSaveUpdate.Tag = "btnSave";
+            btnSaveUpdate.Tag = "";
             btnSaveUpdate.Text = " &Actualizar";
             btnSaveUpdate.UseVisualStyleBackColor = false;
-            // 
-            // button1
-            // 
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            button1.BackColor = Color.FromArgb(230, 230, 230);
-            button1.FlatAppearance.BorderColor = Color.Gray;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(573, 6);
-            button1.Name = "button1";
-            button1.Size = new Size(110, 0);
-            button1.TabIndex = 31;
-            button1.Tag = "";
-            button1.Text = " Cerrar";
-            button1.UseVisualStyleBackColor = false;
             // 
             // btnDelete
             // 
@@ -389,10 +368,10 @@
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDelete.ForeColor = Color.Black;
-            btnDelete.Location = new Point(120, -53);
+            btnDelete.Location = new Point(246, 6);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(110, 31);
-            btnDelete.TabIndex = 30;
+            btnDelete.TabIndex = 7;
             btnDelete.Tag = "";
             btnDelete.Text = " Eliminar";
             btnDelete.UseVisualStyleBackColor = false;
@@ -418,7 +397,7 @@
             // lblRol
             // 
             lblRol.Font = new Font("Segoe UI", 11.25F);
-            lblRol.Location = new Point(125, 238);
+            lblRol.Location = new Point(125, 264);
             lblRol.Name = "lblRol";
             lblRol.Size = new Size(117, 23);
             lblRol.TabIndex = 33;
@@ -428,7 +407,7 @@
             // lblName
             // 
             lblName.Font = new Font("Segoe UI", 11.25F);
-            lblName.Location = new Point(125, 103);
+            lblName.Location = new Point(125, 129);
             lblName.Name = "lblName";
             lblName.Size = new Size(117, 23);
             lblName.TabIndex = 38;
@@ -438,7 +417,7 @@
             // lblIdentity
             // 
             lblIdentity.Font = new Font("Segoe UI", 11.25F);
-            lblIdentity.Location = new Point(125, 60);
+            lblIdentity.Location = new Point(125, 86);
             lblIdentity.Name = "lblIdentity";
             lblIdentity.Size = new Size(117, 23);
             lblIdentity.TabIndex = 30;
@@ -449,7 +428,7 @@
             // 
             txtSurname.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSurname.Font = new Font("Segoe UI", 11.25F);
-            txtSurname.Location = new Point(248, 145);
+            txtSurname.Location = new Point(248, 171);
             txtSurname.Name = "txtSurname";
             txtSurname.Size = new Size(421, 27);
             txtSurname.TabIndex = 2;
@@ -457,7 +436,7 @@
             // txtName
             // 
             txtName.Font = new Font("Segoe UI", 11.25F);
-            txtName.Location = new Point(248, 101);
+            txtName.Location = new Point(248, 127);
             txtName.Name = "txtName";
             txtName.Size = new Size(202, 27);
             txtName.TabIndex = 1;
@@ -466,17 +445,18 @@
             // 
             txtAddress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtAddress.Font = new Font("Segoe UI", 11.25F);
-            txtAddress.Location = new Point(248, 191);
+            txtAddress.Location = new Point(248, 217);
             txtAddress.Name = "txtAddress";
             txtAddress.Size = new Size(421, 27);
             txtAddress.TabIndex = 3;
             // 
             // cboRol
             // 
+            cboRol.BackColor = Color.White;
             cboRol.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRol.Font = new Font("Segoe UI", 11.25F);
             cboRol.FormattingEnabled = true;
-            cboRol.Location = new Point(248, 236);
+            cboRol.Location = new Point(248, 262);
             cboRol.Name = "cboRol";
             cboRol.Size = new Size(202, 28);
             cboRol.TabIndex = 4;
@@ -484,7 +464,7 @@
             // lblAddress
             // 
             lblAddress.Font = new Font("Segoe UI", 11.25F);
-            lblAddress.Location = new Point(125, 193);
+            lblAddress.Location = new Point(125, 219);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(117, 23);
             lblAddress.TabIndex = 36;
@@ -494,12 +474,20 @@
             // lblSurname
             // 
             lblSurname.Font = new Font("Segoe UI", 11.25F);
-            lblSurname.Location = new Point(125, 147);
+            lblSurname.Location = new Point(125, 173);
             lblSurname.Name = "lblSurname";
             lblSurname.Size = new Size(117, 23);
             lblSurname.TabIndex = 34;
             lblSurname.Text = "Apellidos:";
             lblSurname.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // icardUser1
+            // 
+            icardUser1.Location = new Point(1, 0);
+            icardUser1.Margin = new Padding(14, 0, 25, 15);
+            icardUser1.Name = "icardUser1";
+            icardUser1.Size = new Size(104, 122);
+            icardUser1.TabIndex = 20;
             // 
             // ucUsersList
             // 
@@ -536,7 +524,6 @@
         private TextBox txtCountryIdentity;
         private CheckBox chkUserActive;
         private Panel pnlActions;
-        private Button button1;
         private Button btnDelete;
         private Button btnSave;
         private Label lblRol;
@@ -550,9 +537,10 @@
         private Label lblSurname;
         private Label lblFrmTitle;
         private Button btnCancelDetail;
-        private Button button3;
         private Button btnSaveUpdate;
-        private Label label1;
+        private Label lblPnlSep001;
         private Button btnSaveInsert;
+        private TextBox txtId;
+        private Label lblId;
     }
 }
