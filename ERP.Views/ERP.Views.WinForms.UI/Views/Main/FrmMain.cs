@@ -130,7 +130,7 @@ public partial class FrmMain : Form, IMainView
             Size = new Size(110, 26),
             TextAlign = ContentAlignment.MiddleCenter,
             Cursor = Cursors.Hand,
-            Margin = new Padding(0, 2, 5, 0),
+            Margin = new Padding(0, 1, 5, 0),
             Font = new Font("Segoe UI", 9F, FontStyle.Regular)
         };
 
@@ -177,7 +177,6 @@ public partial class FrmMain : Form, IMainView
         _ => moduleKey
     };
 
-    // Si tienes el botón 'X' en el diseñador conectado a este método, lo mantenemos enganchado
     private void btnCerrarModulo_Click(object? sender, EventArgs e)
     {
         if (!string.IsNullOrEmpty(_activeModuleKey))
@@ -198,6 +197,7 @@ public partial class FrmMain : Form, IMainView
 
     private void mnuBill_Click(object? sender, EventArgs e)
     {
+        pnlSubBilling.Visible = !pnlSubBilling.Visible;
     }
 
 

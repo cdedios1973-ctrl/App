@@ -39,20 +39,22 @@
             tsmClose = new ToolStripMenuItem();
             statusBar = new StatusStrip();
             pnlMenu = new Panel();
-            flowLayoutPanel2 = new FlowLayoutPanel();
+            flpMainMenu = new FlowLayoutPanel();
             mnuAdmin = new Label();
             pnlSubAdmin = new Panel();
             btnCompany = new Button();
             btnRoles = new Button();
             btnUsers = new Button();
             mnuBill = new Label();
+            pnlSubBilling = new Panel();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
             mnuStock = new Label();
             mnuConfig = new Label();
-            lblWindow001 = new Label();
             label7 = new Label();
             label2 = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
-            itemCardControl1 = new ERP.Views.WinForms.UI.CardsControls.ItemCardControl();
             pnlBreads = new Panel();
             flpNavigation = new FlowLayoutPanel();
             btnDashboard = new Button();
@@ -77,9 +79,9 @@
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlMenu.SuspendLayout();
-            flowLayoutPanel2.SuspendLayout();
+            flpMainMenu.SuspendLayout();
             pnlSubAdmin.SuspendLayout();
-            flowLayoutPanel1.SuspendLayout();
+            pnlSubBilling.SuspendLayout();
             pnlBreads.SuspendLayout();
             pnlHome.SuspendLayout();
             flowLayoutPanel3.SuspendLayout();
@@ -157,7 +159,7 @@
             // 
             // mnuMain
             // 
-            mnuMain.BackColor = Color.FromArgb(248, 249, 250);
+            mnuMain.BackColor = Color.FromArgb(224, 224, 224);
             mnuMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
             mnuMain.Location = new Point(0, 34);
             mnuMain.Name = "mnuMain";
@@ -180,6 +182,7 @@
             // 
             // statusBar
             // 
+            statusBar.BackColor = Color.Silver;
             statusBar.Location = new Point(0, 746);
             statusBar.Name = "statusBar";
             statusBar.Size = new Size(1027, 22);
@@ -188,9 +191,8 @@
             // 
             // pnlMenu
             // 
-            pnlMenu.BackColor = Color.FromArgb(229, 229, 229);
-            pnlMenu.Controls.Add(flowLayoutPanel2);
-            pnlMenu.Controls.Add(lblWindow001);
+            pnlMenu.BackColor = Color.FromArgb(218, 224, 230);
+            pnlMenu.Controls.Add(flpMainMenu);
             pnlMenu.Controls.Add(label7);
             pnlMenu.Controls.Add(label2);
             pnlMenu.Controls.Add(flowLayoutPanel1);
@@ -200,23 +202,26 @@
             pnlMenu.Size = new Size(206, 643);
             pnlMenu.TabIndex = 3;
             // 
-            // flowLayoutPanel2
+            // flpMainMenu
             // 
-            flowLayoutPanel2.Controls.Add(mnuAdmin);
-            flowLayoutPanel2.Controls.Add(pnlSubAdmin);
-            flowLayoutPanel2.Controls.Add(mnuBill);
-            flowLayoutPanel2.Controls.Add(mnuStock);
-            flowLayoutPanel2.Controls.Add(mnuConfig);
-            flowLayoutPanel2.FlowDirection = FlowDirection.TopDown;
-            flowLayoutPanel2.Location = new Point(8, 72);
-            flowLayoutPanel2.Name = "flowLayoutPanel2";
-            flowLayoutPanel2.Size = new Size(192, 248);
-            flowLayoutPanel2.TabIndex = 10;
-            flowLayoutPanel2.WrapContents = false;
+            flpMainMenu.Controls.Add(mnuAdmin);
+            flpMainMenu.Controls.Add(pnlSubAdmin);
+            flpMainMenu.Controls.Add(mnuBill);
+            flpMainMenu.Controls.Add(pnlSubBilling);
+            flpMainMenu.Controls.Add(mnuStock);
+            flpMainMenu.Controls.Add(mnuConfig);
+            flpMainMenu.FlowDirection = FlowDirection.TopDown;
+            flpMainMenu.Location = new Point(3, 65);
+            flpMainMenu.Name = "flpMainMenu";
+            flpMainMenu.Size = new Size(197, 427);
+            flpMainMenu.TabIndex = 10;
+            flpMainMenu.WrapContents = false;
             // 
             // mnuAdmin
             // 
-            mnuAdmin.Font = new Font("Segoe UI", 11.25F);
+            mnuAdmin.BackColor = Color.FromArgb(218, 224, 230);
+            mnuAdmin.Cursor = Cursors.Hand;
+            mnuAdmin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuAdmin.ForeColor = Color.FromArgb(64, 64, 64);
             mnuAdmin.Location = new Point(3, 0);
             mnuAdmin.Name = "mnuAdmin";
@@ -232,25 +237,27 @@
             pnlSubAdmin.Controls.Add(btnCompany);
             pnlSubAdmin.Controls.Add(btnRoles);
             pnlSubAdmin.Controls.Add(btnUsers);
-            pnlSubAdmin.Location = new Point(45, 26);
-            pnlSubAdmin.Margin = new Padding(45, 3, 3, 3);
+            pnlSubAdmin.Location = new Point(20, 27);
+            pnlSubAdmin.Margin = new Padding(20, 4, 0, 4);
             pnlSubAdmin.Name = "pnlSubAdmin";
             pnlSubAdmin.RightToLeft = RightToLeft.No;
-            pnlSubAdmin.Size = new Size(146, 109);
+            pnlSubAdmin.Size = new Size(163, 92);
             pnlSubAdmin.TabIndex = 11;
             pnlSubAdmin.Visible = false;
             // 
             // btnCompany
             // 
-            btnCompany.BackColor = Color.FromArgb(221, 221, 221);
+            btnCompany.BackColor = Color.FromArgb(218, 224, 230);
+            btnCompany.Cursor = Cursors.Hand;
+            btnCompany.Dock = DockStyle.Top;
             btnCompany.FlatAppearance.BorderColor = Color.Gray;
             btnCompany.FlatAppearance.BorderSize = 0;
-            btnCompany.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            btnCompany.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
             btnCompany.FlatStyle = FlatStyle.Flat;
             btnCompany.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCompany.Location = new Point(4, 75);
+            btnCompany.Location = new Point(0, 60);
             btnCompany.Name = "btnCompany";
-            btnCompany.Size = new Size(139, 30);
+            btnCompany.Size = new Size(163, 30);
             btnCompany.TabIndex = 9;
             btnCompany.Tag = "btnCompany";
             btnCompany.Text = "⌂ Empresa";
@@ -259,15 +266,17 @@
             // 
             // btnRoles
             // 
-            btnRoles.BackColor = Color.FromArgb(221, 221, 221);
+            btnRoles.BackColor = Color.FromArgb(218, 224, 230);
+            btnRoles.Cursor = Cursors.Hand;
+            btnRoles.Dock = DockStyle.Top;
             btnRoles.FlatAppearance.BorderColor = Color.Gray;
             btnRoles.FlatAppearance.BorderSize = 0;
-            btnRoles.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            btnRoles.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
             btnRoles.FlatStyle = FlatStyle.Flat;
             btnRoles.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnRoles.Location = new Point(4, 39);
+            btnRoles.Location = new Point(0, 30);
             btnRoles.Name = "btnRoles";
-            btnRoles.Size = new Size(139, 30);
+            btnRoles.Size = new Size(163, 30);
             btnRoles.TabIndex = 8;
             btnRoles.Tag = "btnRoles";
             btnRoles.Text = "⚿ Roles ";
@@ -276,15 +285,17 @@
             // 
             // btnUsers
             // 
-            btnUsers.BackColor = Color.FromArgb(229, 229, 229);
+            btnUsers.BackColor = Color.FromArgb(218, 224, 230);
+            btnUsers.Cursor = Cursors.Hand;
+            btnUsers.Dock = DockStyle.Top;
             btnUsers.FlatAppearance.BorderColor = Color.Gray;
             btnUsers.FlatAppearance.BorderSize = 0;
-            btnUsers.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            btnUsers.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
             btnUsers.FlatStyle = FlatStyle.Flat;
             btnUsers.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnUsers.Location = new Point(4, 3);
+            btnUsers.Location = new Point(0, 0);
             btnUsers.Name = "btnUsers";
-            btnUsers.Size = new Size(139, 30);
+            btnUsers.Size = new Size(163, 30);
             btnUsers.TabIndex = 7;
             btnUsers.Tag = "btnUsers";
             btnUsers.Text = " Usuarios";
@@ -293,21 +304,96 @@
             // 
             // mnuBill
             // 
-            mnuBill.Font = new Font("Segoe UI", 11.25F);
+            mnuBill.BackColor = Color.FromArgb(218, 224, 230);
+            mnuBill.Cursor = Cursors.Hand;
+            mnuBill.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuBill.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuBill.Location = new Point(3, 138);
+            mnuBill.Location = new Point(3, 123);
             mnuBill.Name = "mnuBill";
             mnuBill.Padding = new Padding(13, 0, 0, 0);
             mnuBill.Size = new Size(189, 23);
             mnuBill.TabIndex = 12;
             mnuBill.Text = "☷  Facturación";
             mnuBill.TextAlign = ContentAlignment.MiddleLeft;
+            mnuBill.Click += mnuBill_Click;
+            // 
+            // pnlSubBilling
+            // 
+            pnlSubBilling.Controls.Add(button1);
+            pnlSubBilling.Controls.Add(button2);
+            pnlSubBilling.Controls.Add(button3);
+            pnlSubBilling.Location = new Point(20, 150);
+            pnlSubBilling.Margin = new Padding(20, 4, 0, 4);
+            pnlSubBilling.Name = "pnlSubBilling";
+            pnlSubBilling.RightToLeft = RightToLeft.No;
+            pnlSubBilling.Size = new Size(163, 92);
+            pnlSubBilling.TabIndex = 15;
+            pnlSubBilling.Visible = false;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(218, 224, 230);
+            button1.Cursor = Cursors.Hand;
+            button1.Dock = DockStyle.Top;
+            button1.FlatAppearance.BorderColor = Color.Gray;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button1.Location = new Point(0, 60);
+            button1.Name = "button1";
+            button1.Size = new Size(163, 30);
+            button1.TabIndex = 9;
+            button1.Tag = "";
+            button1.Text = " Facturas";
+            button1.TextAlign = ContentAlignment.MiddleLeft;
+            button1.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(218, 224, 230);
+            button2.Cursor = Cursors.Hand;
+            button2.Dock = DockStyle.Top;
+            button2.FlatAppearance.BorderColor = Color.Gray;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button2.Location = new Point(0, 30);
+            button2.Name = "button2";
+            button2.Size = new Size(163, 30);
+            button2.TabIndex = 8;
+            button2.Tag = "";
+            button2.Text = " Albaranes";
+            button2.TextAlign = ContentAlignment.MiddleLeft;
+            button2.UseVisualStyleBackColor = false;
+            // 
+            // button3
+            // 
+            button3.BackColor = Color.FromArgb(218, 224, 230);
+            button3.Cursor = Cursors.Hand;
+            button3.Dock = DockStyle.Top;
+            button3.FlatAppearance.BorderColor = Color.Gray;
+            button3.FlatAppearance.BorderSize = 0;
+            button3.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
+            button3.FlatStyle = FlatStyle.Flat;
+            button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button3.Location = new Point(0, 0);
+            button3.Name = "button3";
+            button3.Size = new Size(163, 30);
+            button3.TabIndex = 7;
+            button3.Tag = "";
+            button3.Text = " Pedidos";
+            button3.TextAlign = ContentAlignment.MiddleLeft;
+            button3.UseVisualStyleBackColor = false;
             // 
             // mnuStock
             // 
-            mnuStock.Font = new Font("Segoe UI", 11.25F);
+            mnuStock.BackColor = Color.FromArgb(218, 224, 230);
+            mnuStock.Cursor = Cursors.Hand;
+            mnuStock.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuStock.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuStock.Location = new Point(3, 161);
+            mnuStock.Location = new Point(3, 246);
             mnuStock.Name = "mnuStock";
             mnuStock.Padding = new Padding(13, 0, 0, 0);
             mnuStock.Size = new Size(189, 23);
@@ -317,9 +403,11 @@
             // 
             // mnuConfig
             // 
-            mnuConfig.Font = new Font("Segoe UI", 11.25F);
+            mnuConfig.BackColor = Color.FromArgb(218, 224, 230);
+            mnuConfig.Cursor = Cursors.Hand;
+            mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuConfig.Location = new Point(3, 184);
+            mnuConfig.Location = new Point(3, 269);
             mnuConfig.Name = "mnuConfig";
             mnuConfig.Padding = new Padding(13, 0, 0, 0);
             mnuConfig.Size = new Size(189, 23);
@@ -327,29 +415,13 @@
             mnuConfig.Text = "⚙ Configuración";
             mnuConfig.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // lblWindow001
-            // 
-            lblWindow001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblWindow001.BackColor = Color.FromArgb(230, 230, 230);
-            lblWindow001.Cursor = Cursors.Hand;
-            lblWindow001.FlatStyle = FlatStyle.Flat;
-            lblWindow001.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
-            lblWindow001.ForeColor = Color.FromArgb(64, 64, 64);
-            lblWindow001.Location = new Point(68, 419);
-            lblWindow001.Name = "lblWindow001";
-            lblWindow001.Size = new Size(85, 23);
-            lblWindow001.TabIndex = 9;
-            lblWindow001.Text = "⊞ Inicio";
-            lblWindow001.TextAlign = ContentAlignment.MiddleCenter;
-            lblWindow001.Visible = false;
-            // 
             // label7
             // 
             label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            label7.BackColor = Color.FromArgb(230, 230, 230);
+            label7.BackColor = Color.FromArgb(218, 224, 230);
             label7.Font = new Font("Segoe UI", 11.25F);
             label7.ForeColor = Color.FromArgb(64, 64, 64);
-            label7.Location = new Point(0, 459);
+            label7.Location = new Point(0, 495);
             label7.Name = "label7";
             label7.Size = new Size(203, 23);
             label7.TabIndex = 7;
@@ -358,39 +430,31 @@
             // 
             // label2
             // 
+            label2.BackColor = Color.FromArgb(218, 224, 230);
+            label2.FlatStyle = FlatStyle.Flat;
             label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.FromArgb(64, 64, 64);
-            label2.Location = new Point(20, 41);
+            label2.Location = new Point(0, 37);
             label2.Name = "label2";
-            label2.Size = new Size(156, 23);
+            label2.Size = new Size(206, 23);
             label2.TabIndex = 2;
-            label2.Text = "☰ ERP Menu";
+            label2.Text = "  ☰ ERP Menu";
             label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.BackColor = Color.FromArgb(229, 229, 229);
-            flowLayoutPanel1.Controls.Add(itemCardControl1);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 484);
+            flowLayoutPanel1.Location = new Point(0, 521);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(12);
-            flowLayoutPanel1.Size = new Size(206, 159);
+            flowLayoutPanel1.Size = new Size(206, 122);
             flowLayoutPanel1.TabIndex = 0;
-            // 
-            // itemCardControl1
-            // 
-            itemCardControl1.BackColor = Color.White;
-            itemCardControl1.Location = new Point(20, 20);
-            itemCardControl1.Margin = new Padding(8);
-            itemCardControl1.Name = "itemCardControl1";
-            itemCardControl1.Size = new Size(65, 92);
-            itemCardControl1.TabIndex = 0;
             // 
             // pnlBreads
             // 
-            pnlBreads.BackColor = Color.FromArgb(245, 246, 247);
+            pnlBreads.BackColor = Color.FromArgb(224, 224, 224);
             pnlBreads.BorderStyle = BorderStyle.FixedSingle;
             pnlBreads.CausesValidation = false;
             pnlBreads.Controls.Add(flpNavigation);
@@ -403,16 +467,18 @@
             // 
             // flpNavigation
             // 
-            flpNavigation.Location = new Point(205, 5);
+            flpNavigation.BackColor = Color.WhiteSmoke;
+            flpNavigation.Location = new Point(205, 7);
             flpNavigation.Name = "flpNavigation";
-            flpNavigation.Padding = new Padding(5);
-            flpNavigation.Size = new Size(816, 34);
+            flpNavigation.Padding = new Padding(5, 1, 5, 5);
+            flpNavigation.Size = new Size(816, 30);
             flpNavigation.TabIndex = 18;
             flpNavigation.WrapContents = false;
             // 
             // btnDashboard
             // 
-            btnDashboard.BackColor = Color.FromArgb(230, 230, 230);
+            btnDashboard.BackColor = Color.LightGray;
+            btnDashboard.Cursor = Cursors.Hand;
             btnDashboard.FlatAppearance.BorderColor = Color.Gray;
             btnDashboard.FlatAppearance.BorderSize = 0;
             btnDashboard.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
@@ -639,9 +705,9 @@
             mnuMain.ResumeLayout(false);
             mnuMain.PerformLayout();
             pnlMenu.ResumeLayout(false);
-            flowLayoutPanel2.ResumeLayout(false);
+            flpMainMenu.ResumeLayout(false);
             pnlSubAdmin.ResumeLayout(false);
-            flowLayoutPanel1.ResumeLayout(false);
+            pnlSubBilling.ResumeLayout(false);
             pnlBreads.ResumeLayout(false);
             pnlHome.ResumeLayout(false);
             pnlHome.PerformLayout();
@@ -665,16 +731,14 @@
         private Panel pnlBreads;
         private Label lblModulePath;
         private FlowLayoutPanel flowLayoutPanel1;
-        private CardsControls.ItemCardControl itemCardControl1;
         private Label lblTitle;
         private Button btnDashboard;
         private Label mnuAdmin;
         private Label label2;
-        private Label lblWindow001;
         private Label label7;
         private Panel pnlWorkZone;
         private FlowLayoutPanel flpNavigation;
-        private FlowLayoutPanel flowLayoutPanel2;
+        private FlowLayoutPanel flpMainMenu;
         private Panel pnlSubAdmin;
         private Button btnUsers;
         private Button btnRoles;
@@ -699,5 +763,9 @@
         private Label lbl002;
         private Label lblSep001;
         private Label lbl01;
+        private Panel pnlSubBilling;
+        private Button button1;
+        private Button button2;
+        private Button button3;
     }
 }
