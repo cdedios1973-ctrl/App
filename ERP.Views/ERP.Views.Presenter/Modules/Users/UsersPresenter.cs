@@ -30,8 +30,7 @@ public sealed class UsersPresenter
         this._userWriteService = userWriteService ?? throw new ArgumentNullException(nameof(userWriteService));
         this._rolesReadService = rolesReadService ?? throw new ArgumentNullException(nameof(rolesReadService));
 
-        this._view.InsertClick += OnInsertClick;
-        this._view.UpdateClick += OnUpdateClick;
+        this._view.SaveClick += OnSaveClick;
         this._view.DeleteClick += OnDeleteClick;
         this._view.ApplyFilterClick += OnApplyFilter;
         this._view.ViewLoaded += OnViewLoaded;
@@ -48,8 +47,7 @@ public sealed class UsersPresenter
 
     private void OnViewClosed(object? sender, EventArgs e)
     {
-        this._view.InsertClick -= OnInsertClick;
-        this._view.UpdateClick -= OnUpdateClick;
+        this._view.SaveClick -= OnSaveClick;
         this._view.DeleteClick -= OnDeleteClick;
         this._view.ApplyFilterClick -= OnApplyFilter;
         this._view.ViewLoaded -= OnViewLoaded;
@@ -62,24 +60,22 @@ public sealed class UsersPresenter
         this._view.SetUsers(filteredUsers);
     }
 
-    //private async void OnInsertClick(object? sender, UserDto userDto)
-    private void OnInsertClick(object? sender, EventArgs e)
+    //private async void OnSaveClick(object? sender, UserDto userDto)
+    private void OnSaveClick(object? sender, EventArgs e)
     {
-        // Manejar resultado...
-        var newUser = MapRawData(this._view);
-        OperationResult result = this._userWriteService.InsertUser(newUser);
-    }
+        // TODO: Manejar resultado...
+        var dto = MapRawData(this._view);
 
-    private void OnUpdateClick(object? sender, EventArgs e)
-    {
-        // Manejar resultado...
-        var editUser = MapRawData(this._view);
-        OperationResult result = this._userWriteService.UpdateUser(editUser);
+        OperationResult? result;
+
+        if (this._view.UserId == 0)
+            result = this._userWriteService.InsertUser(dto);
+        else
+            result = this._userWriteService.UpdateUser(dto);
     }
 
     private void OnDeleteClick(object? sender, EventArgs e)
     {
-        // Manejar resultado...
         var deleteUser = MapRawData(this._view);
         OperationResult result = this._userWriteService.DeleteUser(deleteUser);
     }

@@ -22,14 +22,13 @@ public interface IUsersView
 
     UserDto? SelectedUser { get; }
 
-    event EventHandler? InsertClick;
-    event EventHandler? UpdateClick;
+    event EventHandler? SaveClick;
     event EventHandler? DeleteClick;
     event EventHandler? ApplyFilterClick;
     event EventHandler? ViewLoaded;
     event EventHandler? ViewClosed;
 
-    void SetUsers(List<UserDto> users);
-    void SetRoles(List<RolesDto> roles);
+    void SetUsers(List<UserDto>? users);
+    void SetRoles(List<RolesDto>? roles);
 
 }

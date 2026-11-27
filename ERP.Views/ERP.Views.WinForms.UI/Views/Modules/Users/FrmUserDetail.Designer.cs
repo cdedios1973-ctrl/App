@@ -36,7 +36,6 @@
             chkUserActive = new CheckBox();
             pnlActions = new Panel();
             btnClose = new Button();
-            btnSaveInsert = new Button();
             btnSaveUpdate = new Button();
             btnDelete = new Button();
             lblRol = new Label();
@@ -137,14 +136,13 @@
             // 
             pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlActions.Controls.Add(btnClose);
-            pnlActions.Controls.Add(btnSaveInsert);
             pnlActions.Controls.Add(btnSaveUpdate);
             pnlActions.Controls.Add(btnDelete);
-            pnlActions.Location = new Point(216, 291);
+            pnlActions.Location = new Point(241, 291);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
-            pnlActions.Size = new Size(480, 38);
+            pnlActions.Size = new Size(455, 38);
             pnlActions.TabIndex = 41;
             // 
             // btnClose
@@ -156,31 +154,13 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(365, 4);
+            btnClose.Location = new Point(342, 4);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(110, 31);
             btnClose.TabIndex = 33;
             btnClose.Tag = "";
             btnClose.Text = " Cerrar";
             btnClose.UseVisualStyleBackColor = false;
-            btnClose.Click += btnClose_Click;
-            // 
-            // btnSaveInsert
-            // 
-            btnSaveInsert.BackColor = Color.FromArgb(230, 230, 230);
-            btnSaveInsert.FlatAppearance.BorderColor = Color.Gray;
-            btnSaveInsert.FlatAppearance.BorderSize = 0;
-            btnSaveInsert.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
-            btnSaveInsert.FlatStyle = FlatStyle.Flat;
-            btnSaveInsert.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSaveInsert.ForeColor = Color.Black;
-            btnSaveInsert.Location = new Point(3, 3);
-            btnSaveInsert.Name = "btnSaveInsert";
-            btnSaveInsert.Size = new Size(110, 31);
-            btnSaveInsert.TabIndex = 32;
-            btnSaveInsert.Tag = "";
-            btnSaveInsert.Text = " &Crear";
-            btnSaveInsert.UseVisualStyleBackColor = false;
             // 
             // btnSaveUpdate
             // 
@@ -191,12 +171,12 @@
             btnSaveUpdate.FlatStyle = FlatStyle.Flat;
             btnSaveUpdate.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSaveUpdate.ForeColor = Color.White;
-            btnSaveUpdate.Location = new Point(119, 4);
+            btnSaveUpdate.Location = new Point(3, 3);
             btnSaveUpdate.Name = "btnSaveUpdate";
             btnSaveUpdate.Size = new Size(110, 31);
             btnSaveUpdate.TabIndex = 6;
             btnSaveUpdate.Tag = "";
-            btnSaveUpdate.Text = " &Actualizar";
+            btnSaveUpdate.Text = " &Guardar";
             btnSaveUpdate.UseVisualStyleBackColor = false;
             // 
             // btnDelete
@@ -208,7 +188,7 @@
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDelete.ForeColor = Color.Black;
-            btnDelete.Location = new Point(235, 4);
+            btnDelete.Location = new Point(119, 3);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(110, 31);
             btnDelete.TabIndex = 7;
@@ -332,7 +312,6 @@
         private CheckBox chkUserActive;
         private Panel pnlActions;
         private Button btnClose;
-        private Button btnSaveInsert;
         private Button btnSaveUpdate;
         private Button btnDelete;
         private Label lblRol;

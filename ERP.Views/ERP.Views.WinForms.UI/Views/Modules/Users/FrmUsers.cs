@@ -17,10 +17,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
     public partial class FrmUsers : Form, IUsersView
     {
         // Eventos del presenter
-        public event EventHandler? InsertClick;
-        public event EventHandler? UpdateClick;
+        public event EventHandler? SaveClick;
         public event EventHandler? DeleteClick;
-        public event EventHandler? CloseClick;
         public event EventHandler? ApplyFilterClick;
         public event EventHandler? ViewClosed;
         public event EventHandler? ViewLoaded;
@@ -47,11 +45,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public bool? FilterActive => (bool?)cboStatus.SelectedValue;
 
         // Listas de entrada
-        private UserDto _selectedUser;
-        public UserDto SelectedUser => _selectedUser;
-
-        private List<RolesDto> _roles;
-
+        private UserDto? _selectedUser;
+        public UserDto? SelectedUser => _selectedUser;
+        private List<RolesDto>? _roles;
 
         public FrmUsers()
         {
@@ -65,9 +61,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.FormClosing += OnFormClosing;
             this.btnFilter.Click += OnBtnFilterClick;
             this.btnInsert.Click += OnBtnInsertClick;
-            //this.btnSaveInsert.Click += OnBtnSaveInsertClick;
-            //this.btnSaveUpdate.Click += OnBtnSaveUpdateClick;
-            //this.btnDelete.Click += OnBtnDeleteClick;
 
             cboStatus.DataSource = new[]
             {
@@ -86,31 +79,21 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
-        private void OnFormClosing(object? sender, EventArgs e) => ViewClosed?.Invoke(this, EventArgs.Empty);
+        private void OnFormClosing(object? sender, EventArgs e)
+        {
+            ViewClosed?.Invoke(this, EventArgs.Empty);
+            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
+        }
+
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
             _selectedUser = new UserDto(0, "", "", "", "", 0, true);
             ShowUserDetail(_selectedUser);
         }
 
-        public void OnBtnSaveInsertClick(object? sender, EventArgs e)
-        {
-            InsertClick?.Invoke(this, EventArgs.Empty);
-        }
+        private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
 
-        private void OnBtnSaveUpdateClick(object? sender, EventArgs e)
-        {
-            UpdateClick?.Invoke(this, EventArgs.Empty);
-        }
-
-        // TODO : Ventana de confirmacion de eliminacion
-        private void OnBtnDeleteClick(object? sender, EventArgs e)
-        {
-            if (_selectedUser != null)
-                DeleteClick?.Invoke(this, EventArgs.Empty);
-        }
-
-        public void SetUsers(List<UserDto> users)
+        public void SetUsers(List<UserDto>? users)
         {
             while (flpUsers.Controls.Count > 0) flpUsers.Controls[0].Dispose();
             flpUsers.Controls.Clear();
@@ -130,9 +113,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             }
         }
 
-        public void SetRoles(List<RolesDto> roles)
+        public void SetRoles(List<RolesDto>? roles)
         {
+            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
             this._roles = roles;
+            this.cboStatus.SelectedIndexChanged += OnCboStatusSelectedIndexChanged;
         }
 
         public void DisplayErrors(List<string> errores)
@@ -152,15 +137,16 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.Active = dto.Active;
 
             using var modal = new FrmUserDetail(this, this._roles);
-            if (modal.ShowDialog(this) == DialogResult.OK)
-            {
-                if (this.UserId == 0)
-                    InsertClick?.Invoke(this, EventArgs.Empty);
-                else
-                    UpdateClick?.Invoke(this, EventArgs.Empty);
 
+            var result = modal.ShowDialog(this);
+
+            if (result == DialogResult.OK)
+                SaveClick?.Invoke(this, EventArgs.Empty);
+            else if (result == DialogResult.Abort)
+                DeleteClick?.Invoke(this, EventArgs.Empty);
+
+            if (result != DialogResult.Cancel)
                 ApplyFilterClick?.Invoke(this, EventArgs.Empty);
-            }
         }
     }
 }

@@ -113,7 +113,7 @@
             flpUsers.Margin = new Padding(0);
             flpUsers.Name = "flpUsers";
             flpUsers.Padding = new Padding(15, 20, 5, 5);
-            flpUsers.Size = new Size(605, 177);
+            flpUsers.Size = new Size(605, 185);
             flpUsers.TabIndex = 13;
             // 
             // pnlList
