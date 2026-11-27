@@ -26,17 +26,25 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public event EventHandler? ViewLoaded;
 
         // Datos del formulario
-        public long UserId => Convert.ToInt64(txtId.Text);
-        public string User_Name => txtName.Text;
-        public string Surname => txtSurname.Text;
-        public string Address => txtAddress.Text;
-        public string CountryIdentity => txtCountryIdentity.Text;
-        public long SelectedRoleId => Convert.ToInt64(cboRol.SelectedValue);
-        public bool Active => chkUserActive.Checked;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public long UserId { get; set; } = 0;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public string User_Name { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        public string Surname { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        public string Address { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        public string CountryIdentity { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        public long SelectedRoleId { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        public bool Active { get; set; }
+
 
         // Filtros de Busqueda
         public string FilterSurname => txtSearch.Text;
-        public bool FilterActive => chkFilterActive.Checked;
+        public bool? FilterActive => (bool?)cboStatus.SelectedValue;
 
         // Listas de entrada
         private UserDto _selectedUser;
@@ -48,18 +56,32 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public FrmUsers()
         {
             InitializeComponent();
-            this.SubscribeEvents();
+            this.InitializeForm();
         }
 
-        private void SubscribeEvents()
+        private void InitializeForm()
         {
             this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
             this.btnFilter.Click += OnBtnFilterClick;
             this.btnInsert.Click += OnBtnInsertClick;
-            this.btnSaveInsert.Click += OnBtnSaveInsertClick;
-            this.btnSaveUpdate.Click += OnBtnSaveUpdateClick;
-            this.btnDelete.Click += OnBtnDeleteClick;
+            //this.btnSaveInsert.Click += OnBtnSaveInsertClick;
+            //this.btnSaveUpdate.Click += OnBtnSaveUpdateClick;
+            //this.btnDelete.Click += OnBtnDeleteClick;
+
+            cboStatus.DataSource = new[]
+            {
+                new { Text = "Activos",   Value = (bool?)true },
+                new { Text = "Inactivos", Value = (bool?)false },
+                new { Text = "Todos",     Value = (bool?)null }
+            };
+            cboStatus.DisplayMember = "Text";
+            cboStatus.ValueMember = "Value";
+
+            flpUsers.HorizontalScroll.Maximum = 0;
+            flpUsers.AutoScroll = false;
+            flpUsers.VerticalScroll.Visible = false;
+            flpUsers.AutoScroll = true;
         }
 
         private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
@@ -71,7 +93,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             ShowUserDetail(_selectedUser);
         }
 
-        private void OnBtnSaveInsertClick(object? sender, EventArgs e)
+        public void OnBtnSaveInsertClick(object? sender, EventArgs e)
         {
             InsertClick?.Invoke(this, EventArgs.Empty);
         }
@@ -90,8 +112,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         public void SetUsers(List<UserDto> users)
         {
-            while (flpAdmin.Controls.Count > 0) flpAdmin.Controls[0].Dispose();
-            flpAdmin.Controls.Clear();
+            while (flpUsers.Controls.Count > 0) flpUsers.Controls[0].Dispose();
+            flpUsers.Controls.Clear();
 
             if (users == null) return;
 
@@ -104,16 +126,13 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
                     _selectedUser = user;
                     this.ShowUserDetail(user);
                 };
-                flpAdmin.Controls.Add(card);
+                flpUsers.Controls.Add(card);
             }
         }
 
         public void SetRoles(List<RolesDto> roles)
         {
             this._roles = roles;
-            this.cboRol.DisplayMember = "Name";
-            this.cboRol.ValueMember = "Id";
-            this.cboRol.DataSource = roles;
         }
 
         public void DisplayErrors(List<string> errores)
@@ -124,19 +143,24 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public void ShowUserDetail(UserDto dto)
         {
             this._selectedUser = dto;
-            this.txtId.Text = this._selectedUser.Id.ToString();
-            this.txtCountryIdentity.Text = this._selectedUser.CountryIdentity;
-            this.txtName.Text = this._selectedUser.Name;
-            this.txtSurname.Text = this._selectedUser.Surname;
-            this.txtAddress.Text = this._selectedUser.Address;
-            this.chkUserActive.Checked = this._selectedUser.Active;
-            this.cboRol.SelectedValue = Convert.ToInt64(this._selectedUser.Fk_Role);
+            this.UserId = dto.Id;
+            this.User_Name = dto.Name;
+            this.Surname = dto.Surname;
+            this.Address = dto.Address;
+            this.CountryIdentity = dto.CountryIdentity;
+            this.SelectedRoleId = dto.Fk_Role;
+            this.Active = dto.Active;
 
-            bool isEditing = dto.Id > 0;
+            using var modal = new FrmUserDetail(this, this._roles);
+            if (modal.ShowDialog(this) == DialogResult.OK)
+            {
+                if (this.UserId == 0)
+                    InsertClick?.Invoke(this, EventArgs.Empty);
+                else
+                    UpdateClick?.Invoke(this, EventArgs.Empty);
 
-            btnSaveInsert.Enabled = !isEditing;
-            btnSaveUpdate.Enabled = isEditing;
-            btnDelete.Enabled = isEditing;
+                ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 }

@@ -37,7 +37,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
         const string sql = """
                 SELECT COUNT(1) 
-                FROM Users 
+                FROM User 
                 WHERE UPPER(TRIM(CountryIdentity)) = UPPER(TRIM(@CountryIdentity));
                 """;
 
@@ -71,15 +71,16 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
             sql.Append(" AND Name LIKE @Name");
             cmd.Parameters.Add("@Name", SqliteType.Text).Value = $"%{filter.Name.Trim()}%";
         }
-
         if (!string.IsNullOrWhiteSpace(filter.Surname))
         {
             sql.Append(" AND Surname LIKE @Surname");
             cmd.Parameters.Add("@Surname", SqliteType.Text).Value = $"%{filter.Surname.Trim()}%";
         }
-
-        if(filter.Active != null)
+        if (filter.Active != null)
+        {
+            sql.Append(" AND Active LIKE @Active");
             cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.Active.Value ? 1 : 0;
+        }
 
         cmd.CommandText = sql.ToString();
         connection.Open();

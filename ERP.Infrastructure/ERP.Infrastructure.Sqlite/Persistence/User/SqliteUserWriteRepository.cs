@@ -28,8 +28,8 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         ArgumentNullException.ThrowIfNull(user);
 
         const string sqlInsert = """
-            INSERT INTO User (Name, Surname, Address, CountryIdentity) 
-            VALUES (@Name, @Surname, @Address, @CountryIdentity); 
+            INSERT INTO User (Name, Surname, Address, CountryIdentity, Fk_Role, Active) 
+            VALUES (@Name, @Surname, @Address, @CountryIdentity, @Fk_Role, @Active); 
             SELECT last_insert_rowid();
             """;
 
@@ -43,6 +43,8 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         command.Parameters.Add("@Surname", SqliteType.Text).Value = user.Surname;
         command.Parameters.Add("@Address", SqliteType.Text).Value = user.Address;
         command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
+        command.Parameters.Add("@Fk_Role", SqliteType.Integer).Value = user.Fk_Role;
+        command.Parameters.Add("@Active", SqliteType.Integer).Value = user.Active ? 1 :0;
 
         long lid = Convert.ToInt64(command.ExecuteScalar());
 
@@ -61,9 +63,12 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     {
         ArgumentNullException.ThrowIfNull(user);
 
+        //CountryIdentity = @CountryIdentity,
         const string sqlUpdate = """
             UPDATE User 
-            SET Name = @Name, Surname = @Surname, Address = @Address, CountryIdentity = @CountryIdentity 
+            SET Name = @Name, Surname = @Surname, Address = @Address, 
+            Fk_Role = @Fk_Role,
+            Active = @Active
             WHERE ID = @Id;
             """;
 
@@ -77,7 +82,9 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         command.Parameters.Add("@Name", SqliteType.Text).Value = user.Name;
         command.Parameters.Add("@Surname", SqliteType.Text).Value = user.Surname;
         command.Parameters.Add("@Address", SqliteType.Text).Value = user.Address;
-        command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
+        //command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
+        command.Parameters.Add("@Fk_Role", SqliteType.Integer).Value = user.Fk_Role;
+        command.Parameters.Add("@Active", SqliteType.Integer).Value = user.Active ? 1 : 0;
 
         bool isSuccess = command.ExecuteNonQuery() > 0;
 

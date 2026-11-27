@@ -9,16 +9,16 @@ public interface IUsersView
 {
     // Filtros
     string FilterSurname { get; }
-    bool FilterActive { get; }
+    bool? FilterActive { get; }
 
     // Campos del formulario
-    long UserId { get; }
-    string User_Name { get; }
-    string Surname { get; }
-    string Address { get; }
-    string CountryIdentity { get; }
-    long SelectedRoleId { get; }
-    bool Active { get; }
+    long UserId { get; set; }
+    string User_Name { get; set; }
+    string Surname { get; set; }
+    string Address { get; set; }
+    string CountryIdentity { get; set; }
+    long SelectedRoleId { get; set; }
+    bool Active { get; set; }
 
     UserDto? SelectedUser { get; }
 

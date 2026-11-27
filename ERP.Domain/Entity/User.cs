@@ -28,7 +28,7 @@ public sealed class User
     public long Fk_Role
     { get { return this._fk_role; } }
     public bool Active
-    { get { return this.Active; } }
+    { get { return this._active; } }
 
     public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool active) 
     {
