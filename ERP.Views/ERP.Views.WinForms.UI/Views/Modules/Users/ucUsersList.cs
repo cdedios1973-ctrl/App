@@ -85,6 +85,8 @@ namespace ERP.Views.WinForms.UI.Controls.Entity
         {
             if (_selectedUser != null)
             {
+                // TODO : Ventana de confirmacion de eliminacion
+
                 DeleteClick?.Invoke(this, EventArgs.Empty);
                 HideUserDetail();
             }

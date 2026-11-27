@@ -11,7 +11,7 @@ public interface IUsersView
     string FilterSurname { get; }
     bool FilterActive { get; }
 
-    // Campos del formulario (lectura y escritura para alta/edición)
+    // Campos del formulario
     long UserId { get; }
     string User_Name { get; }
     string Surname { get; }
@@ -25,13 +25,11 @@ public interface IUsersView
     event EventHandler? InsertClick;
     event EventHandler? UpdateClick;
     event EventHandler? DeleteClick;
-    event EventHandler? CloseClick;
     event EventHandler? ApplyFilterClick;
-    event EventHandler? ViewClosed;
     event EventHandler? ViewLoaded;
+    event EventHandler? ViewClosed;
 
     void SetUsers(List<UserDto> users);
     void SetRoles(List<RolesDto> roles);
-    void CloseForm();
 
 }

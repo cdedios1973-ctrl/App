@@ -58,8 +58,7 @@
             pnlBreads = new Panel();
             flpNavigation = new FlowLayoutPanel();
             btnDashboard = new Button();
-            pnlWorkZone = new Panel();
-            pnlHome = new Panel();
+            pnlDashboard = new Panel();
             flowLayoutPanel3 = new FlowLayoutPanel();
             icardConfig1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardConfig();
             flowLayoutPanel4 = new FlowLayoutPanel();
@@ -83,7 +82,7 @@
             pnlSubAdmin.SuspendLayout();
             pnlSubBilling.SuspendLayout();
             pnlBreads.SuspendLayout();
-            pnlHome.SuspendLayout();
+            pnlDashboard.SuspendLayout();
             flowLayoutPanel3.SuspendLayout();
             flowLayoutPanel4.SuspendLayout();
             flpAdmin.SuspendLayout();
@@ -491,32 +490,23 @@
             btnDashboard.Text = "⊞ Inicio";
             btnDashboard.UseVisualStyleBackColor = false;
             // 
-            // pnlWorkZone
+            // pnlDashboard
             // 
-            pnlWorkZone.Dock = DockStyle.Bottom;
-            pnlWorkZone.Location = new Point(206, 729);
-            pnlWorkZone.Name = "pnlWorkZone";
-            pnlWorkZone.Padding = new Padding(20, 5, 20, 20);
-            pnlWorkZone.Size = new Size(821, 17);
-            pnlWorkZone.TabIndex = 16;
-            // 
-            // pnlHome
-            // 
-            pnlHome.Controls.Add(flowLayoutPanel3);
-            pnlHome.Controls.Add(flowLayoutPanel4);
-            pnlHome.Controls.Add(flpAdmin);
-            pnlHome.Controls.Add(lblSep003);
-            pnlHome.Controls.Add(lbl003);
-            pnlHome.Controls.Add(lblSep002);
-            pnlHome.Controls.Add(lbl002);
-            pnlHome.Controls.Add(lblSep001);
-            pnlHome.Controls.Add(lbl01);
-            pnlHome.Dock = DockStyle.Fill;
-            pnlHome.Location = new Point(206, 103);
-            pnlHome.Name = "pnlHome";
-            pnlHome.Padding = new Padding(20);
-            pnlHome.Size = new Size(821, 626);
-            pnlHome.TabIndex = 0;
+            pnlDashboard.Controls.Add(flowLayoutPanel3);
+            pnlDashboard.Controls.Add(flowLayoutPanel4);
+            pnlDashboard.Controls.Add(flpAdmin);
+            pnlDashboard.Controls.Add(lblSep003);
+            pnlDashboard.Controls.Add(lbl003);
+            pnlDashboard.Controls.Add(lblSep002);
+            pnlDashboard.Controls.Add(lbl002);
+            pnlDashboard.Controls.Add(lblSep001);
+            pnlDashboard.Controls.Add(lbl01);
+            pnlDashboard.Dock = DockStyle.Fill;
+            pnlDashboard.Location = new Point(206, 103);
+            pnlDashboard.Name = "pnlDashboard";
+            pnlDashboard.Padding = new Padding(20);
+            pnlDashboard.Size = new Size(821, 643);
+            pnlDashboard.TabIndex = 0;
             // 
             // flowLayoutPanel3
             // 
@@ -686,8 +676,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1027, 768);
-            Controls.Add(pnlHome);
-            Controls.Add(pnlWorkZone);
+            Controls.Add(pnlDashboard);
             Controls.Add(pnlMenu);
             Controls.Add(statusBar);
             Controls.Add(pnlBreads);
@@ -709,8 +698,8 @@
             pnlSubAdmin.ResumeLayout(false);
             pnlSubBilling.ResumeLayout(false);
             pnlBreads.ResumeLayout(false);
-            pnlHome.ResumeLayout(false);
-            pnlHome.PerformLayout();
+            pnlDashboard.ResumeLayout(false);
+            pnlDashboard.PerformLayout();
             flowLayoutPanel3.ResumeLayout(false);
             flowLayoutPanel4.ResumeLayout(false);
             flpAdmin.ResumeLayout(false);
@@ -736,7 +725,6 @@
         private Label mnuAdmin;
         private Label label2;
         private Label label7;
-        private Panel pnlWorkZone;
         private FlowLayoutPanel flpNavigation;
         private FlowLayoutPanel flpMainMenu;
         private Panel pnlSubAdmin;
@@ -746,7 +734,7 @@
         private Label mnuBill;
         private Label mnuStock;
         private Label mnuConfig;
-        private Panel pnlHome;
+        private Panel pnlDashboard;
         private FlowLayoutPanel flowLayoutPanel3;
         private Controls.ItemCards.icardConfig icardConfig1;
         private FlowLayoutPanel flowLayoutPanel4;

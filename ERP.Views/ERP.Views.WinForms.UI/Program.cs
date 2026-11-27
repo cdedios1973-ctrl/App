@@ -3,8 +3,8 @@ using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
-using ERP.Views.WinForms.UI.Controls.Entity;
 using ERP.Views.WinForms.UI.Views.Main;
+using ERP.Views.WinForms.UI.Views.Modules.Users;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -38,8 +38,8 @@ internal static class Program
             services.AddTransient<SystemMonitorPresenter>();
 
             // Formulario : Mantenimiento de Usuario
-            services.AddScoped<ucUsersList>();
-            services.AddScoped<IUsersView>(provider => provider.GetRequiredService<ucUsersList>());
+            services.AddScoped<FrmUsers>();
+            services.AddScoped<IUsersView>(provider => provider.GetRequiredService<FrmUsers>());
             services.AddTransient<UsersPresenter>();
 
             // Formulario : Principal

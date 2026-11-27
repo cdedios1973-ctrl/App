@@ -9,118 +9,109 @@ namespace ERP.Views.WinForms.UI.Views.Main;
 
 public partial class FrmMain : Form, IMainView
 {
-    private readonly Dictionary<string, UserControl> _loadedViews = new();
-    private string? _activeModuleKey;
-
     private bool _moving = false;
     private Point _initialPos;
 
     // Eventos de IMainView hacia MainPresenter
-    public event EventHandler? OnLoadView;
     public event EventHandler<string>? OpenModuleRequested;
     public event EventHandler<string>? CloseModuleRequested;
+    public event EventHandler? DashboardRequested;
     public event EventHandler? CloseApplicationRequested;
 
     public FrmMain()
     {
         InitializeComponent();
 
-        // Eventos visuales de la ventana
+        // 1. Eventos visuales y de ventana
         pnlTitle.MouseDown += pnlTitle_MouseDown;
         pnlTitle.MouseMove += pnlTitle_MouseMove;
         pnlTitle.MouseUp += pnlTitle_MouseUp;
-        btnMinimize.Click += Btn_MinimizeClick;
+        btnMinimize.Click += (s, e) => WindowState = FormWindowState.Minimized;
+        btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
+        tsmClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
         FormClosed += FrmMain_FormClosed;
 
-        // Peticiones de usuario
-        Load += (s, e) => OnLoadView?.Invoke(this, EventArgs.Empty);
-        tsmClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
-        btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
+        // 2. Sincronización automática cuando cambia el hijo MDI activo
+        MdiChildActivate += OnMdiChildActivated;
 
-        // Botones del menú lateral
-        btnDashboard.Click += BtnDashboard_Click;
+        // 3. Navegación (Menú lateral y Dashboard)
+        btnDashboard.Click += (s, e) => DashboardRequested?.Invoke(this, EventArgs.Empty);
         btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
 
-        // Tarjetas de navegación
         BindModuleCard(icardUser, "USERS");
         BindModuleCard(icardRoles, "ROLES");
         BindModuleCard(icardBussiness, "COMPANY");
     }
 
-    private void BtnDashboard_Click(object? sender, EventArgs e)
-    {
-        this.pnlWorkZone.Height = 10;
-        RefreshHeader("Inicio");
-    }
-
-
     // =========================================================================
     // ÓRDENES DESDE EL PRESENTER (IMainView)
     // =========================================================================
 
-    public void AddModuleView(string moduleKey, object moduleView)
+    public void UpdateNavigationButtons(IReadOnlyList<string> openedModules)
     {
-        if (moduleView is not UserControl control || _loadedViews.ContainsKey(moduleKey))
-            return;
+        flpNavigation.SuspendLayout();
 
-        //control.Dock = DockStyle.Fill;
-        _loadedViews[moduleKey] = control;
-        pnlWorkZone.Controls.Add(control);
-
-        AddNavigationTab(moduleKey);
-    }
-
-    public void ShowModuleView(string moduleKey)
-    {
-        if (!_loadedViews.TryGetValue(moduleKey, out var viewToShow))
-            return;
-
-        // Ocultar la vista anterior
-        if (!string.IsNullOrEmpty(_activeModuleKey) &&
-            _activeModuleKey != moduleKey &&
-            _loadedViews.TryGetValue(_activeModuleKey, out var currentView))
+        while (flpNavigation.Controls.Count > 0)
         {
-            currentView.Hide();
+            var ctrl = flpNavigation.Controls[0];
+            flpNavigation.Controls.RemoveAt(0);
+            ctrl.Dispose();
         }
 
-        _activeModuleKey = moduleKey;
-        viewToShow.Show();
-        viewToShow.BringToFront();
+        string? activeKey = ActiveMdiChild?.Tag?.ToString();
 
-        UpdateNavigationTabsStyle(moduleKey);
-        RefreshHeader("Inicio", GetModuleDisplayName(moduleKey));
-        pnlWorkZone.Height = (pnlHome.Height - 27);
+        foreach (var moduleKey in openedModules)
+        {
+            // Clase auxiliar (NavigationTabItem)
+            var tab = CreateNavigationTab(moduleKey, moduleKey == activeKey);
+            flpNavigation.Controls.Add(tab);
+        }
+
+        flpNavigation.ResumeLayout();
     }
 
-    public void RemoveModuleView(string moduleKey)
+    public void ShowDashboard()
     {
-        if (!_loadedViews.Remove(moduleKey, out var viewToRemove))
-            return;
-
-        pnlWorkZone.Controls.Remove(viewToRemove);
-        RemoveNavigationTab(moduleKey);
-
-        if (_activeModuleKey == moduleKey)
-            _activeModuleKey = null;
+        RefreshHeader("Inicio");
+        UpdateActiveTabVisual(null);
     }
 
-    public bool CloseFormConfirmation(string message, string title)
-    {
-        return MessageBox.Show(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
-    }
+    public bool CloseFormConfirmation(string message, string title) =>
+        MessageBox.Show(message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
-    public void CloseMainForm()
-    {
-        Close();
-    }
+    public void CloseMainForm() => Close();
 
     // =========================================================================
-    // GESTIÓN VISUAL DE PESTAÑAS Y CABECERA (SOLO UI)
+    // SINCRONIZACIÓN VISUAL MDI (SOLO UI)
     // =========================================================================
 
-    private void AddNavigationTab(string moduleKey)
+    private void OnMdiChildActivated(object? sender, EventArgs e)
+    {
+        if (ActiveMdiChild?.Tag is string activeKey)
+        {
+            pnlDashboard.Visible = false;
+            RefreshHeader("Inicio", GetModuleDisplayName(activeKey));
+            UpdateActiveTabVisual(activeKey);
+        }
+        else
+        {
+            pnlDashboard.Visible = true;
+            RefreshHeader("Inicio");
+            UpdateActiveTabVisual(null);
+        }
+    }
+
+    private void btnCerrarModulo_Click(object? sender, EventArgs e)
+    {
+        if (ActiveMdiChild?.Tag is string activeKey)
+        {
+            CloseModuleRequested?.Invoke(this, activeKey);
+        }
+    }
+
+    private Control CreateNavigationTab(string moduleKey, bool isActive)
     {
         var lbl = new Label
         {
@@ -131,27 +122,16 @@ public partial class FrmMain : Form, IMainView
             TextAlign = ContentAlignment.MiddleCenter,
             Cursor = Cursors.Hand,
             Margin = new Padding(0, 1, 5, 0),
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular)
+            Font = new Font("Segoe UI", 9F, FontStyle.Regular),
+            BackColor = isActive ? Color.FromArgb(230, 230, 230) : Color.Transparent,
+            ForeColor = isActive ? Color.Black : Color.DimGray
         };
 
         lbl.Click += (s, e) => OpenModuleRequested?.Invoke(this, moduleKey);
-        lbl.MouseEnter += (s, e) => { if (_activeModuleKey != moduleKey) lbl.BackColor = Color.FromArgb(242, 242, 242); };
-        lbl.MouseLeave += (s, e) => { if (_activeModuleKey != moduleKey) lbl.BackColor = Color.Transparent; };
-
-        flpNavigation.Controls.Add(lbl);
+        return lbl;
     }
 
-    private void RemoveNavigationTab(string moduleKey)
-    {
-        var lbl = flpNavigation.Controls.OfType<Label>().FirstOrDefault(l => l.Tag?.ToString() == moduleKey);
-        if (lbl != null)
-        {
-            flpNavigation.Controls.Remove(lbl);
-            lbl.Dispose();
-        }
-    }
-
-    private void UpdateNavigationTabsStyle(string activeKey)
+    private void UpdateActiveTabVisual(string? activeKey)
     {
         foreach (Label lbl in flpNavigation.Controls.OfType<Label>())
         {
@@ -170,41 +150,18 @@ public partial class FrmMain : Form, IMainView
 
     private static string GetModuleDisplayName(string moduleKey) => moduleKey switch
     {
-        "DASHBOARD" => "Dashboard",
         "USERS" => "Usuarios",
         "COMPANY" => "Empresa",
         "ROLES" => "Roles",
         _ => moduleKey
     };
 
-    private void btnCerrarModulo_Click(object? sender, EventArgs e)
-    {
-        if (!string.IsNullOrEmpty(_activeModuleKey))
-        {
-            CloseModuleRequested?.Invoke(this, _activeModuleKey);
-        }
-    }
-
-    private void Btn_MinimizeClick(object? sender, EventArgs e)
-    {
-        WindowState = FormWindowState.Minimized;
-    }
-
-    private void mnuAdmin_Click(object? sender, EventArgs e)
-    {
-        pnlSubAdmin.Visible = !pnlSubAdmin.Visible;
-    }
-
-    private void mnuBill_Click(object? sender, EventArgs e)
-    {
-        pnlSubBilling.Visible = !pnlSubBilling.Visible;
-    }
-
+    private void mnuAdmin_Click(object? sender, EventArgs e) => pnlSubAdmin.Visible = !pnlSubAdmin.Visible;
+    private void mnuBill_Click(object? sender, EventArgs e) => pnlSubBilling.Visible = !pnlSubBilling.Visible;
 
     private void BindModuleCard(Control cardContainer, string moduleKey)
     {
         void OnCardClick(object? sender, EventArgs e) => OpenModuleRequested?.Invoke(this, moduleKey);
-
         cardContainer.Click += OnCardClick;
         cardContainer.Cursor = Cursors.Hand;
 
@@ -215,18 +172,15 @@ public partial class FrmMain : Form, IMainView
         }
     }
 
+    #region Form Move & Cleanup
+
     private void FrmMain_FormClosed(object? sender, FormClosedEventArgs e)
     {
         pnlTitle.MouseDown -= pnlTitle_MouseDown;
         pnlTitle.MouseMove -= pnlTitle_MouseMove;
         pnlTitle.MouseUp -= pnlTitle_MouseUp;
-        btnMinimize.Click -= Btn_MinimizeClick;
-        FormClosed -= FrmMain_FormClosed;
-
-        _loadedViews.Clear();
+        MdiChildActivate -= OnMdiChildActivated;
     }
-
-    #region Form Move
 
     private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
@@ -246,11 +200,7 @@ public partial class FrmMain : Form, IMainView
         }
     }
 
-    private void pnlTitle_MouseUp(object? sender, MouseEventArgs e)
-    {
-        _moving = false;
-    }
+    private void pnlTitle_MouseUp(object? sender, MouseEventArgs e) => _moving = false;
 
     #endregion
-
 }

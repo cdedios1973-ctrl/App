@@ -36,6 +36,7 @@
             chkFilterActive = new CheckBox();
             btnFilter = new Button();
             pnlList = new Panel();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             btnAdd = new Button();
             pnlContainer = new Panel();
             pnlDetail = new Panel();
@@ -50,7 +51,6 @@
             btnCancelDetail = new Button();
             btnSaveUpdate = new Button();
             btnDelete = new Button();
-            btnSave = new Button();
             lblRol = new Label();
             lblName = new Label();
             lblIdentity = new Label();
@@ -60,7 +60,6 @@
             cboRol = new ComboBox();
             lblAddress = new Label();
             lblSurname = new Label();
-            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
             pnlList.SuspendLayout();
             pnlContainer.SuspendLayout();
             pnlDetail.SuspendLayout();
@@ -90,7 +89,7 @@
             flpAdmin.Margin = new Padding(0);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
-            flpAdmin.Size = new Size(597, 486);
+            flpAdmin.Size = new Size(597, 160);
             flpAdmin.TabIndex = 13;
             // 
             // lblSep001
@@ -164,6 +163,14 @@
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
             // 
+            // icardUser1
+            // 
+            icardUser1.Location = new Point(1, 0);
+            icardUser1.Margin = new Padding(14, 0, 25, 15);
+            icardUser1.Name = "icardUser1";
+            icardUser1.Size = new Size(104, 122);
+            icardUser1.TabIndex = 20;
+            // 
             // btnAdd
             // 
             btnAdd.BackColor = Color.FromArgb(0, 120, 212);
@@ -184,7 +191,6 @@
             // 
             // pnlContainer
             // 
-            pnlContainer.Controls.Add(pnlDetail);
             pnlContainer.Controls.Add(txtSearch);
             pnlContainer.Controls.Add(lblSep001);
             pnlContainer.Controls.Add(flpAdmin);
@@ -192,6 +198,7 @@
             pnlContainer.Controls.Add(lblSearch);
             pnlContainer.Controls.Add(btnFilter);
             pnlContainer.Controls.Add(chkFilterActive);
+            pnlContainer.Controls.Add(pnlDetail);
             pnlContainer.Dock = DockStyle.Fill;
             pnlContainer.Location = new Point(0, 0);
             pnlContainer.Name = "pnlContainer";
@@ -216,9 +223,9 @@
             pnlDetail.Controls.Add(cboRol);
             pnlDetail.Controls.Add(lblAddress);
             pnlDetail.Controls.Add(lblSurname);
-            pnlDetail.Location = new Point(0, 0);
+            pnlDetail.Location = new Point(0, 223);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(821, 603);
+            pnlDetail.Size = new Size(821, 380);
             pnlDetail.TabIndex = 24;
             pnlDetail.Visible = false;
             // 
@@ -296,7 +303,6 @@
             pnlActions.Controls.Add(btnSaveInsert);
             pnlActions.Controls.Add(btnCancelDetail);
             pnlActions.Controls.Add(btnSaveUpdate);
-            pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
             pnlActions.Location = new Point(197, 327);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
@@ -375,24 +381,6 @@
             btnDelete.Tag = "";
             btnDelete.Text = " Eliminar";
             btnDelete.UseVisualStyleBackColor = false;
-            // 
-            // btnSave
-            // 
-            btnSave.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnSave.BackColor = Color.FromArgb(0, 120, 212);
-            btnSave.FlatAppearance.BorderColor = Color.Gray;
-            btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
-            btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(4, -53);
-            btnSave.Name = "btnSave";
-            btnSave.Size = new Size(110, 31);
-            btnSave.TabIndex = 7;
-            btnSave.Tag = "btnSave";
-            btnSave.Text = " Guardar";
-            btnSave.UseVisualStyleBackColor = false;
             // 
             // lblRol
             // 
@@ -481,21 +469,13 @@
             lblSurname.Text = "Apellidos:";
             lblSurname.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // icardUser1
-            // 
-            icardUser1.Location = new Point(1, 0);
-            icardUser1.Margin = new Padding(14, 0, 25, 15);
-            icardUser1.Name = "icardUser1";
-            icardUser1.Size = new Size(104, 122);
-            icardUser1.TabIndex = 20;
-            // 
             // ucUsersList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            Controls.Add(btnClose);
             Controls.Add(pnlContainer);
+            Controls.Add(btnClose);
             Name = "ucUsersList";
             Size = new Size(821, 603);
             pnlList.ResumeLayout(false);
@@ -525,7 +505,6 @@
         private CheckBox chkUserActive;
         private Panel pnlActions;
         private Button btnDelete;
-        private Button btnSave;
         private Label lblRol;
         private Label lblName;
         private Label lblIdentity;

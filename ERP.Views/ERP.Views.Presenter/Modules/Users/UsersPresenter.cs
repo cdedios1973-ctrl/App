@@ -35,23 +35,7 @@ public sealed class UsersPresenter
         this._view.DeleteClick += OnDeleteClick;
         this._view.ApplyFilterClick += OnApplyFilter;
         this._view.ViewLoaded += OnViewLoaded;
-        this._view.CloseClick += OnCloseClick;
-    }
-
-    private void OnCloseClick(object? sender, EventArgs e)
-    {
-        this._view.InsertClick -= OnInsertClick;
-        this._view.UpdateClick -= OnUpdateClick;
-        this._view.DeleteClick -= OnDeleteClick;
-        this._view.ApplyFilterClick -= OnApplyFilter;
-        this._view.ViewLoaded -= OnViewLoaded;
-        this._view.CloseClick -= OnCloseClick;
-    }
-
-    private void OnApplyFilter(object? sender, EventArgs e)
-    {
-        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, this._view.FilterActive, null, this._view.FilterSurname?.Trim()));
-        this._view.SetUsers(filteredUsers);
+        this._view.ViewClosed += OnViewClosed;
     }
 
     private void OnViewLoaded(object? sender, EventArgs e)
@@ -60,6 +44,22 @@ public sealed class UsersPresenter
         var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0, "%", ""));
         this._view.SetUsers(users);
         this._view.SetRoles(roles);
+    }
+
+    private void OnViewClosed(object? sender, EventArgs e)
+    {
+        this._view.InsertClick -= OnInsertClick;
+        this._view.UpdateClick -= OnUpdateClick;
+        this._view.DeleteClick -= OnDeleteClick;
+        this._view.ApplyFilterClick -= OnApplyFilter;
+        this._view.ViewLoaded -= OnViewLoaded;
+        this._view.ViewClosed -= OnViewClosed;
+    }
+
+    private void OnApplyFilter(object? sender, EventArgs e)
+    {
+        var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, this._view.FilterActive, null, this._view.FilterSurname?.Trim()));
+        this._view.SetUsers(filteredUsers);
     }
 
     //private async void OnInsertClick(object? sender, UserDto userDto)
