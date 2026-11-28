@@ -14,23 +14,14 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
     private readonly IConnectionStringService _connectionStringService;
     private readonly ISessionContext _sessionContext;
 
-    private const string BASE_SQL = """
-        SELECT Id, Name, Surname, Address, CountryIdentity, Fk_Role, Active 
-        FROM User
-        """;
-
     public SqliteUserReadRepository(IConnectionStringService connectionStringService, ISessionContext sessionContext)
     {
-        ArgumentNullException.ThrowIfNull(connectionStringService);
-        ArgumentNullException.ThrowIfNull(sessionContext);
-
-        _connectionStringService = connectionStringService;
-        _sessionContext = sessionContext;
+        this._sessionContext = sessionContext ?? throw new UnauthorizedAccessException(nameof(sessionContext));
+        this._connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
     }
 
     public bool SearchByCountryIdentity(UserFilterDto filter)
     {
-
         ArgumentNullException.ThrowIfNullOrWhiteSpace(filter.CountryIdentity);
 
         EnsureAuthenticated();
@@ -45,7 +36,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         using var cmd = new SqliteCommand();
         
         cmd.Connection = connection;
-        cmd.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = $"%{filter.CountryIdentity.Trim()}%";
+        cmd.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = filter.CountryIdentity.Trim();
 
         cmd.CommandText = sql;
         connection.Open();
@@ -58,6 +49,12 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
     public List<UserDto> Search(UserFilterDto filter)
     {
         EnsureAuthenticated();
+
+        const string BASE_SQL = """
+            SELECT
+            [Id], [Name], [Surname], [Address], [CountryIdentity], [Fk_Role], [Active]
+            FROM [User]
+            """;
 
         var sql = new StringBuilder(BASE_SQL);
         sql.Append(" WHERE 1=1 ");
@@ -122,6 +119,4 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
         return users;
     }
-
-
 }

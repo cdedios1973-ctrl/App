@@ -16,6 +16,10 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
     public partial class FrmUserDetail : Form
     {
         private readonly IUsersView _parentView;
+        
+        // 1. Evento en FrmUserDetail
+        public event EventHandler? SaveRequested;
+        public event EventHandler? DeleteRequested;
 
         public FrmUserDetail(IUsersView parentView)
         {
@@ -25,7 +29,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this(parentView)
         {
-            
             this.InitializeForm();
             this.cboRol.DataSource = roles;
         }
@@ -47,19 +50,38 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
                 this.cboRol.SelectedIndex = 0;
 
             this.btnDelete.Enabled = (this._parentView.UserId > 0);
-
-            this.btnSaveUpdate.Click += BtnSave_Click;
-            this.btnDelete.Click += BtnDelete_Click;
-            this.btnClose.Click += BtnClose_Click;
+            this.btnSave.Click += btnSave_Click;
+            this.btnDelete.Click += btnDelete_Click;
+            this.btnClose.Click += btnClose_Click;
             this.FormClosed += FrmUserDetail_FormClosed;
         }
 
         private void FrmUserDetail_FormClosed(object? sender, FormClosedEventArgs e)
         {
-            this.btnSaveUpdate.Click -= BtnSave_Click;
-            this.btnDelete.Click -= BtnDelete_Click;
-            this.btnClose.Click -= BtnClose_Click;
+            this.btnSave.Click -= btnSave_Click;
+            this.btnDelete.Click -= btnDelete_Click;
+            this.btnClose.Click -= btnClose_Click;
             this.FormClosed -= FrmUserDetail_FormClosed;
+        }
+
+        private void btnSave_Click(object? sender, EventArgs e)
+        {
+            this.SetUserData();
+            SaveRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void btnDelete_Click(object? sender, EventArgs e)
+        {
+            var confirm = MessageBox.Show( "¿Seguro que deseas eliminar este usuario?",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.Yes)
+                DeleteRequested?.Invoke(this, EventArgs.Empty);
+        }
+        private void btnClose_Click(object? sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
         }
 
         private void SetUserData()
@@ -71,28 +93,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this._parentView.CountryIdentity = this.txtCountryIdentity.Text;
             this._parentView.SelectedRoleId = Convert.ToInt64(this.cboRol.SelectedValue);
             this._parentView.Active = this.chkUserActive.Checked;
-        }
-
-        private void BtnSave_Click(object? sender, EventArgs e)
-        {
-            this.SetUserData();
-            this.DialogResult = DialogResult.OK;
-        }
-
-        private void BtnDelete_Click(object? sender, EventArgs e)
-        {
-            var confirm = MessageBox.Show(
-                "¿Seguro que deseas eliminar este usuario?",
-                "Confirmar eliminación",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-
-            if (confirm == DialogResult.Yes)
-                this.DialogResult = DialogResult.Abort;
-        }
-
-        private void BtnClose_Click(object? sender, EventArgs e)
-        {
-            this.DialogResult = DialogResult.Cancel;
         }
     }
 }

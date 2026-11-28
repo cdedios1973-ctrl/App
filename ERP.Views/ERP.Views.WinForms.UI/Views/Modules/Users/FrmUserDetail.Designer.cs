@@ -36,7 +36,7 @@
             chkUserActive = new CheckBox();
             pnlActions = new Panel();
             btnClose = new Button();
-            btnSaveUpdate = new Button();
+            btnSave = new Button();
             btnDelete = new Button();
             lblRol = new Label();
             lblName = new Label();
@@ -136,7 +136,7 @@
             // 
             pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlActions.Controls.Add(btnClose);
-            pnlActions.Controls.Add(btnSaveUpdate);
+            pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
             pnlActions.Location = new Point(241, 291);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
@@ -162,22 +162,22 @@
             btnClose.Text = " Cerrar";
             btnClose.UseVisualStyleBackColor = false;
             // 
-            // btnSaveUpdate
+            // btnSave
             // 
-            btnSaveUpdate.BackColor = Color.FromArgb(0, 120, 212);
-            btnSaveUpdate.FlatAppearance.BorderColor = Color.Gray;
-            btnSaveUpdate.FlatAppearance.BorderSize = 0;
-            btnSaveUpdate.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
-            btnSaveUpdate.FlatStyle = FlatStyle.Flat;
-            btnSaveUpdate.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnSaveUpdate.ForeColor = Color.White;
-            btnSaveUpdate.Location = new Point(3, 3);
-            btnSaveUpdate.Name = "btnSaveUpdate";
-            btnSaveUpdate.Size = new Size(110, 31);
-            btnSaveUpdate.TabIndex = 6;
-            btnSaveUpdate.Tag = "";
-            btnSaveUpdate.Text = " &Guardar";
-            btnSaveUpdate.UseVisualStyleBackColor = false;
+            btnSave.BackColor = Color.FromArgb(0, 120, 212);
+            btnSave.FlatAppearance.BorderColor = Color.Gray;
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
+            btnSave.FlatStyle = FlatStyle.Flat;
+            btnSave.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSave.ForeColor = Color.White;
+            btnSave.Location = new Point(3, 3);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(110, 31);
+            btnSave.TabIndex = 6;
+            btnSave.Tag = "";
+            btnSave.Text = " &Guardar";
+            btnSave.UseVisualStyleBackColor = false;
             // 
             // btnDelete
             // 
@@ -312,7 +312,7 @@
         private CheckBox chkUserActive;
         private Panel pnlActions;
         private Button btnClose;
-        private Button btnSaveUpdate;
+        private Button btnSave;
         private Button btnDelete;
         private Label lblRol;
         private Label lblName;

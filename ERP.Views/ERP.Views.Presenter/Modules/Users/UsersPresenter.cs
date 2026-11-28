@@ -11,7 +11,7 @@ using ERP.Domain.Interfaces.Authentication;
 /// </summary>
 namespace ERP.Views.Presenter.Modules.Users;
 
-// TODO: el sessionContext para los permisos.
+// TODO : Async
 public sealed class UsersPresenter
 {
     private readonly IUsersView _view;
@@ -63,21 +63,38 @@ public sealed class UsersPresenter
     //private async void OnSaveClick(object? sender, UserDto userDto)
     private void OnSaveClick(object? sender, EventArgs e)
     {
-        // TODO: Manejar resultado...
-        var dto = MapRawData(this._view);
+        try
+        {
+            var dto = MapRawData(this._view);
+            OperationResult? result;
 
-        OperationResult? result;
+            if (this._view.UserId == 0)
+                result = this._userWriteService.InsertUser(dto);
+            else
+                result = this._userWriteService.UpdateUser(dto);
 
-        if (this._view.UserId == 0)
-            result = this._userWriteService.InsertUser(dto);
-        else
-            result = this._userWriteService.UpdateUser(dto);
+            if (!result.IsSuccess)
+                this._view.DisplayErrors(result.Errors);
+        }
+        catch (Exception ex)
+        {
+            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+        }
     }
 
     private void OnDeleteClick(object? sender, EventArgs e)
     {
-        var deleteUser = MapRawData(this._view);
-        OperationResult result = this._userWriteService.DeleteUser(deleteUser);
+        try
+        {
+            var deleteUser = MapRawData(this._view);
+            OperationResult result = this._userWriteService.DeleteUser(deleteUser);
+            if (!result.IsSuccess)
+                this._view.DisplayErrors(result.Errors);
+        }
+        catch (Exception ex)
+        {
+            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+        }
     }
 
     private static UserDto MapRawData(IUsersView view)

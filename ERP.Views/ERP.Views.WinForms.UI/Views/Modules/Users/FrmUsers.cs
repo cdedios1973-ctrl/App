@@ -49,6 +49,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public UserDto? SelectedUser => _selectedUser;
         private List<RolesDto>? _roles;
 
+        private bool _operationFailed;
+
         public FrmUsers()
         {
             InitializeComponent();
@@ -79,6 +81,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+
         private void OnFormClosing(object? sender, EventArgs e)
         {
             ViewClosed?.Invoke(this, EventArgs.Empty);
@@ -87,11 +91,16 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
-            _selectedUser = new UserDto(0, "", "", "", "", 0, true);
-            ShowUserDetail(_selectedUser);
+            this._selectedUser = new UserDto(0, "", "", "", "", 0, true);
+            ShowUserDetail(this._selectedUser);
         }
 
-        private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        public void SetRoles(List<RolesDto>? roles)
+        {
+            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
+            this._roles = roles;
+            this.cboStatus.SelectedIndexChanged += OnCboStatusSelectedIndexChanged;
+        }
 
         public void SetUsers(List<UserDto>? users)
         {
@@ -113,18 +122,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             }
         }
 
-        public void SetRoles(List<RolesDto>? roles)
-        {
-            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
-            this._roles = roles;
-            this.cboStatus.SelectedIndexChanged += OnCboStatusSelectedIndexChanged;
-        }
-
-        public void DisplayErrors(List<string> errores)
-        {
-            throw new NotImplementedException();
-        }
-
         public void ShowUserDetail(UserDto dto)
         {
             this._selectedUser = dto;
@@ -136,17 +133,39 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.SelectedRoleId = dto.Fk_Role;
             this.Active = dto.Active;
 
-            using var modal = new FrmUserDetail(this, this._roles);
-
-            var result = modal.ShowDialog(this);
-
-            if (result == DialogResult.OK)
+            using var modal = new FrmUserDetail(this, _roles);
+            modal.SaveRequested += (s, e) =>
+            {
+                this._operationFailed = false;
                 SaveClick?.Invoke(this, EventArgs.Empty);
-            else if (result == DialogResult.Abort)
+                if (!this._operationFailed)
+                {
+                    modal.DialogResult = DialogResult.OK;
+                    modal.Close();
+                }
+            };
+            modal.DeleteRequested += (s, e) =>
+            {
+                this._operationFailed = false;
                 DeleteClick?.Invoke(this, EventArgs.Empty);
 
+                if (!this._operationFailed)
+                {
+                    modal.DialogResult = DialogResult.Abort;
+                    modal.Close();
+                }
+            };
+
+            var result = modal.ShowDialog(this);
             if (result != DialogResult.Cancel)
                 ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void DisplayErrors(List<string> errores)
+        {
+            this._operationFailed = true;
+            MessageBox.Show("Han ocurrido los siguientes errores:\n" + string.Join("\n", errores),
+                            "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 }

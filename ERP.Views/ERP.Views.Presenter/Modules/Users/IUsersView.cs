@@ -30,5 +30,6 @@ public interface IUsersView
 
     void SetUsers(List<UserDto>? users);
     void SetRoles(List<RolesDto>? roles);
+    void DisplayErrors(List<string> errores);
 
 }
