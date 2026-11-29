@@ -52,7 +52,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
         const string BASE_SQL = """
             SELECT
-            [Id], [Name], [Surname], [Address], [CountryIdentity], [Fk_Role], [Active]
+            [Id], [Name], [Surname], [Address], [CountryIdentity], [Fk_Role], [IsActive]
             FROM [User]
             """;
 
@@ -73,10 +73,10 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
             sql.Append(" AND Surname LIKE @Surname");
             cmd.Parameters.Add("@Surname", SqliteType.Text).Value = $"%{filter.Surname.Trim()}%";
         }
-        if (filter.Active != null)
+        if (filter.IsActive != null)
         {
-            sql.Append(" AND Active LIKE @Active");
-            cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.Active.Value ? 1 : 0;
+            sql.Append(" AND Active LIKE @IsActive");
+            cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.IsActive.Value ? 1 : 0;
         }
 
         cmd.CommandText = sql.ToString();
@@ -103,7 +103,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         int addressIndex = reader.GetOrdinal("Address");
         int countryIdIndex = reader.GetOrdinal("CountryIdentity");
         int roleIdIndex = reader.GetOrdinal("Fk_Role");
-        int activeIndex = reader.GetOrdinal("Active");
+        int activeIndex = reader.GetOrdinal("IsActive");
 
         while (reader.Read())
         {
@@ -114,7 +114,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
                 address: reader.GetString(addressIndex),
                 countryIdentity: reader.GetString(countryIdIndex),
                 fk_role: reader.GetInt64(roleIdIndex),
-                active: reader.GetInt32(activeIndex) == 1));
+                isActive: reader.GetInt32(activeIndex) == 1));
         }
 
         return users;

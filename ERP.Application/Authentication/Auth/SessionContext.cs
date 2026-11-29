@@ -12,11 +12,8 @@ public sealed class SessionContext : ISessionContext
 {
     private AuthUser? _currentUser;
 
-    // TODO: sintaxis : public bool IsAuthenticated => _currentUser is not null;
     public bool IsAuthenticated 
-    {
-        get { return (this._currentUser != null); }
-    }
+    { get { return (this._currentUser != null); } }
 
     public void SetUser(long userId, string userName, string machineName, string role)
     {

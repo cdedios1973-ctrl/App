@@ -19,8 +19,7 @@ public sealed class UserDto
     private readonly string _address;
     private readonly string _countryIdentity;
     private readonly long _fk_role;
-    private readonly bool _active;
-
+    private readonly bool _isActive;
     public long Id
     { get { return this._id; } }
     public string Name
@@ -33,8 +32,8 @@ public sealed class UserDto
     { get { return this._countryIdentity; } }
     public long Fk_Role
     { get { return this._fk_role; } }
-    public bool Active
-    { get { return this._active; } }
+    public bool IsActive
+    { get { return this._isActive; } }
 
     /// <summary>
     /// Inicializa una nueva instancia de la clase <see cref="UserDto"/>.
@@ -45,8 +44,8 @@ public sealed class UserDto
     /// <param name="address">User.Address</param>
     /// <param name="countryIdentity">User.CountryIdentity (*)</param>
     /// <param name="fk_role">User.Fk_Role</param>
-    /// <param name="active">User.Active</param>
-    public UserDto(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool active) 
+    /// <param name="isActive">User.IsActive</param>
+    public UserDto(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool isActive)
     {
         this._id = id;
         this._name = name;
@@ -54,6 +53,6 @@ public sealed class UserDto
         this._address = address;
         this._countryIdentity = countryIdentity;
         this._fk_role = fk_role;
-        this._active = active;
+        this._isActive = isActive;
     }
 }

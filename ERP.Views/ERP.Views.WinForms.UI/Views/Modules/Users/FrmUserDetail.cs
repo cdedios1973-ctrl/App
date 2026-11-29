@@ -16,7 +16,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
     public partial class FrmUserDetail : Form
     {
         private readonly IUsersView _parentView;
-        
         // 1. Evento en FrmUserDetail
         public event EventHandler? SaveRequested;
         public event EventHandler? DeleteRequested;
@@ -44,7 +43,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.txtAddress.Text = this._parentView.Address;
             this.txtCountryIdentity.Text = this._parentView.CountryIdentity;
             this.cboRol.SelectedValue = this._parentView.SelectedRoleId;
-            this.chkUserActive.Checked = this._parentView.Active;
+            this.chkUserActive.Checked = this._parentView.IsActive;
 
             if (this._parentView.UserId == 0 && this.cboRol.Items.Count > 0)
                 this.cboRol.SelectedIndex = 0;
@@ -92,7 +91,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this._parentView.Address = this.txtAddress.Text;
             this._parentView.CountryIdentity = this.txtCountryIdentity.Text;
             this._parentView.SelectedRoleId = Convert.ToInt64(this.cboRol.SelectedValue);
-            this._parentView.Active = this.chkUserActive.Checked;
+            this._parentView.IsActive = this.chkUserActive.Checked;
         }
     }
 }

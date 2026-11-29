@@ -37,7 +37,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
         public long SelectedRoleId { get; set; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
-        public bool Active { get; set; }
+        public bool IsActive { get; set; }
 
 
         // Filtros de Busqueda
@@ -67,7 +67,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             cboStatus.DataSource = new[]
             {
                 new { Text = "Activos",   Value = (bool?)true },
-                new { Text = "Inactivos", Value = (bool?)false },
+                new { Text = "Eliminados", Value = (bool?)false },
                 new { Text = "Todos",     Value = (bool?)null }
             };
             cboStatus.DisplayMember = "Text";
@@ -131,7 +131,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.Address = dto.Address;
             this.CountryIdentity = dto.CountryIdentity;
             this.SelectedRoleId = dto.Fk_Role;
-            this.Active = dto.Active;
+            this.IsActive = dto.IsActive;
 
             using var modal = new FrmUserDetail(this, _roles);
             modal.SaveRequested += (s, e) =>

@@ -9,10 +9,10 @@ using ERP.Infrastructure.Services.Interfaces;
 // DONE : Despues del cambio del servicio de rutas, tengo que buscar en la lista de rutas de aplicacion por delegado.
 // DONE : Actualmente se está apuntando a un archivo fisico estatico en el disco.//
 // TODO : El nombre del archivo es estatico.
-// TODO : Al igual que el servicio de rutas este proceso se tiene que lanzar al inicio de la aplicacion, no hay rutas dinamicas al vuelo, solo se lee una vez
+// DONE : Al igual que el servicio de rutas este proceso se tiene que lanzar al inicio de la aplicacion, no hay rutas dinamicas al vuelo, solo se lee una vez
 //
 // TODO : Aplicar seguridad de Windows (System.Security.Principal) (Es prioritario, despues del inicio de aplicacion)
-// TODO : Podria usar streamreader en el xmldoc.Load(filepatth) (Pospuesto)
+// TODO : (Pospuesto) Podria usar streamreader en el xmldoc.Load(filepatth) 
 // ============================================================================
 
 namespace ERP.Infrastructure.Services.Reader;
@@ -40,7 +40,6 @@ internal sealed class AppXmlReader : IAppXmlReader
         if (string.IsNullOrEmpty(keyToSearch))
             throw new ArgumentException(MISSING_KEY, "Key");
 
-        // TODO : El nombre del archivo ahora mismo es estatico.
         string xmlPath = this._storageConfig.LocalXMLPath;
         string fileName = Path.Combine(xmlPath, "config.xml");
         string value = string.Empty;

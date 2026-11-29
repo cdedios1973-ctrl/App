@@ -1,4 +1,4 @@
-﻿INSERT OR IGNORE INTO [User] ([Id], [Name], [Surname], [Address], [Fk_Role], [Active], [CountryIdentity])
+﻿INSERT OR IGNORE INTO [User] ([Id], [Name], [Surname], [Address], [Fk_Role], [IsActive], [CountryIdentity])
 VALUES 
     (1, 'Admin', 'De La App', 'Calle Larios, Málaga', 1, 1, '01235678A'),
     (2, 'Laura', 'Martínez Uno', 'Avenida de Andalucía, Málaga', 2, 1, '11235678B'),

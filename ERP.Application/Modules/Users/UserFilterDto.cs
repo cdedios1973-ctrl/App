@@ -14,7 +14,7 @@ public sealed record class UserFilterDto
     public string? Address { get; init; }
     public string? CountryIdentity { get; init; }
     public long Fk_Role { get; init; }
-    public bool? Active { get; init; }
+    public bool? IsActive { get; init; }
 
     /// <summary>
     /// Inicializa una nueva instancia de la clase <see cref="UserFilterDto"/>.
@@ -25,10 +25,10 @@ public sealed record class UserFilterDto
     /// <param name="address">User.Address</param>
     /// <param name="countryIdentity">User.CountryIdentity (*)</param>
     /// <param name="fk_role">User.Fk_Role</param>
-    /// <param name="active">User.Active</param>
+    /// <param name="isActive">User.IsActive</param>
     public UserFilterDto(
         long id = 0, long fk_role = 0,
-        bool? active = null,
+        bool? isActive = null,
         string? name = null, 
         string? surname = null, 
         string? address = null, 
@@ -36,7 +36,7 @@ public sealed record class UserFilterDto
     {
         this.Id = id;
         this.Fk_Role = fk_role;
-        this.Active = active;
+        this.IsActive = isActive;
         this.Name = name;
         this.Surname = surname;
         this.Address = address;

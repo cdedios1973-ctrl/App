@@ -5,9 +5,6 @@ using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Entity;
 using ERP.Domain.Interfaces.Authentication;
 
-// TODO : DONE, need test : Antes de insertar Comprobar que no existe el usuario (NIF/CIF o identificador único),
-//          aunque debe estar protegido por la constrain, evitar el salto en el autonumerico.
-
 namespace ERP.Application.Modules.Users.Service;
 
 public sealed class UserWriteService : IUserWriteService
@@ -16,7 +13,6 @@ public sealed class UserWriteService : IUserWriteService
     private readonly IUserWriteRepository _userRepository;
     private readonly IUserReadRepository _userReadRepository;
 
-    // TODO : DONE, need test  : Inyectar el IUserReadRepository para poder buscar si existe el campo clave antes de insertar.
     public UserWriteService(ISessionContext sessionContext, IUserWriteRepository userReposity, IUserReadRepository userReadRepository)
     {
         this._sessionContext = sessionContext ?? throw new SecurityException(nameof(sessionContext));
@@ -36,7 +32,7 @@ public sealed class UserWriteService : IUserWriteService
         if((this._userReadRepository.SearchByCountryIdentity(new UserFilterDto(0, 0, null, null, null, null, user.CountryIdentity))))
             return OperationResult.Failure("Ya existe un usuario con este Identificador.");
 
-        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.Active);
+        User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.IsActive);
         bool suceess = this._userRepository.Insert(userEntity);
 
         return suceess
@@ -53,9 +49,8 @@ public sealed class UserWriteService : IUserWriteService
         if (validation.Count > 0)
             return OperationResult.Failure(validation);
 
-        // TODO : bloquear en la vista los datos que no son editables,
-        // ademas en repositorio se elimina del sqlitecommand los campos no editables.
-        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.Active);
+        // TODO : WARNING : bloquear en la vista los datos que no son editables, ademas en repositorio se elimina del sqlitecommand los campos no editables.
+        var entity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.IsActive);
         bool suceess = this._userRepository.Update(entity);
 
         return suceess
@@ -74,7 +69,7 @@ public sealed class UserWriteService : IUserWriteService
         bool suceess = false;
         if (user.Id > 0)
         {
-            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.Active);
+            User userEntity = new User(user.Id, user.Name, user.Surname, user.Address, user.CountryIdentity, user.Fk_Role, user.IsActive);
             suceess = this._userRepository.Delete(userEntity);
         }
         return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");

@@ -14,7 +14,8 @@ public sealed class User
     private readonly string _address;
     private readonly string _countryIdentity;
     private readonly long _fk_role;
-    private readonly bool _active = false;
+    private readonly bool _isActive = true;
+
     public long Id
     { get { return this._id; } }
     public string Name
@@ -27,10 +28,10 @@ public sealed class User
     { get { return this._countryIdentity; } }
     public long Fk_Role
     { get { return this._fk_role; } }
-    public bool Active
-    { get { return this._active; } }
+    public bool IsActive
+    { get { return this._isActive; } }
 
-    public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool active) 
+    public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool isActive) 
     {
         this._id = id;
         this._name = name;
@@ -38,6 +39,6 @@ public sealed class User
         this._address = address;
         this._countryIdentity = countryIdentity;
         this._fk_role = fk_role;
-        this._active = active;
+        this._isActive = isActive;
     }
 }

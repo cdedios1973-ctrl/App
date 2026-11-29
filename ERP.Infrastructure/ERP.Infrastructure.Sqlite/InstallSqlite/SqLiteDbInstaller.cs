@@ -58,7 +58,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
             
             Populate(schemas,"Table",connection, transaction);
 
-            // TODO : Quitar 'machineId' y el replace (junto al sql seed) si se quiere hacer con un seed personalizado y seguro 
+            // TODO : WARNING : Quitar 'machineId' y el replace (junto al sql seed) si se quiere hacer con un seed personalizado y seguro 
             string machineId = this._environmentContext.GetMachineIdentity();
             var tableData = new List<(string Nombre, string Sql)>
             {

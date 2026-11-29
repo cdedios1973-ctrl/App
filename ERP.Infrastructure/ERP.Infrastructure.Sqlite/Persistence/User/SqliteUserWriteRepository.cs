@@ -28,8 +28,8 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         ArgumentNullException.ThrowIfNull(user);
 
         const string sqlInsert = """
-            INSERT INTO User (Name, Surname, Address, CountryIdentity, Fk_Role, Active) 
-            VALUES (@Name, @Surname, @Address, @CountryIdentity, @Fk_Role, @Active); 
+            INSERT INTO User (Name, Surname, Address, CountryIdentity, Fk_Role, IsActive) 
+            VALUES (@Name, @Surname, @Address, @CountryIdentity, @Fk_Role, @IsActive); 
             SELECT last_insert_rowid();
             """;
 
@@ -44,7 +44,7 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         command.Parameters.Add("@Address", SqliteType.Text).Value = user.Address;
         command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
         command.Parameters.Add("@Fk_Role", SqliteType.Integer).Value = user.Fk_Role;
-        command.Parameters.Add("@Active", SqliteType.Integer).Value = user.Active ? 1 :0;
+        command.Parameters.Add("@IsActive", SqliteType.Integer).Value = user.IsActive ? 1 :0;
 
         long lid = Convert.ToInt64(command.ExecuteScalar());
 
@@ -68,7 +68,7 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
             UPDATE User 
             SET Name = @Name, Surname = @Surname, Address = @Address, 
             Fk_Role = @Fk_Role,
-            Active = @Active
+            IsActive = @IsActive
             WHERE ID = @Id;
             """;
 
@@ -84,7 +84,7 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         command.Parameters.Add("@Address", SqliteType.Text).Value = user.Address;
         //command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
         command.Parameters.Add("@Fk_Role", SqliteType.Integer).Value = user.Fk_Role;
-        command.Parameters.Add("@Active", SqliteType.Integer).Value = user.Active ? 1 : 0;
+        command.Parameters.Add("@IsActive", SqliteType.Integer).Value = user.IsActive ? 1 : 0;
 
         bool isSuccess = command.ExecuteNonQuery() > 0;
 
@@ -101,7 +101,7 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     {
         ArgumentNullException.ThrowIfNull(user);
 
-        const string sqlDelete = "UPDATE User SET Active = 0 WHERE ID = @Id;";
+        const string sqlDelete = "UPDATE User SET IsActive = 0 WHERE ID = @Id;";
 
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
         connection.Open();

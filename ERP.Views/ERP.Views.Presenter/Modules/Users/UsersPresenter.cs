@@ -11,7 +11,6 @@ using ERP.Domain.Interfaces.Authentication;
 /// </summary>
 namespace ERP.Views.Presenter.Modules.Users;
 
-// TODO : Async
 public sealed class UsersPresenter
 {
     private readonly IUsersView _view;
@@ -106,7 +105,7 @@ public sealed class UsersPresenter
             address: view.Address.Trim(),
             countryIdentity: view.CountryIdentity.Trim(),
             fk_role: view.SelectedRoleId,
-            active: view.Active
+            isActive: view.IsActive
             );
     }
 }

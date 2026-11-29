@@ -18,7 +18,7 @@ public interface IUsersView
     string Address { get; set; }
     string CountryIdentity { get; set; }
     long SelectedRoleId { get; set; }
-    bool Active { get; set; }
+    bool IsActive { get; set; }
 
     UserDto? SelectedUser { get; }
 

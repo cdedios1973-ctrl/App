@@ -31,7 +31,6 @@
             pnlDetail = new Panel();
             txtId = new TextBox();
             lblId = new Label();
-            lblPnlSep001 = new Label();
             txtCountryIdentity = new TextBox();
             chkUserActive = new CheckBox();
             pnlActions = new Panel();
@@ -47,17 +46,20 @@
             cboRol = new ComboBox();
             lblAddress = new Label();
             lblSurname = new Label();
+            pnlHeader = new Panel();
+            pbIcon = new PictureBox();
+            label1 = new Label();
             pnlDetail.SuspendLayout();
             pnlActions.SuspendLayout();
+            pnlHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             SuspendLayout();
             // 
             // pnlDetail
             // 
-            pnlDetail.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlDetail.BorderStyle = BorderStyle.FixedSingle;
             pnlDetail.Controls.Add(txtId);
             pnlDetail.Controls.Add(lblId);
-            pnlDetail.Controls.Add(lblPnlSep001);
             pnlDetail.Controls.Add(txtCountryIdentity);
             pnlDetail.Controls.Add(chkUserActive);
             pnlDetail.Controls.Add(pnlActions);
@@ -70,9 +72,10 @@
             pnlDetail.Controls.Add(cboRol);
             pnlDetail.Controls.Add(lblAddress);
             pnlDetail.Controls.Add(lblSurname);
-            pnlDetail.Location = new Point(2, 0);
+            pnlDetail.Dock = DockStyle.Fill;
+            pnlDetail.Location = new Point(0, 36);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(731, 349);
+            pnlDetail.Size = new Size(676, 343);
             pnlDetail.TabIndex = 25;
             // 
             // txtId
@@ -80,39 +83,31 @@
             txtId.BackColor = Color.WhiteSmoke;
             txtId.BorderStyle = BorderStyle.FixedSingle;
             txtId.Enabled = false;
-            txtId.Font = new Font("Segoe UI", 11.25F);
-            txtId.Location = new Point(241, 21);
+            txtId.Font = new Font("Segoe UI", 9.75F);
+            txtId.Location = new Point(185, 21);
             txtId.Name = "txtId";
             txtId.ReadOnly = true;
-            txtId.Size = new Size(202, 27);
+            txtId.Size = new Size(169, 25);
             txtId.TabIndex = 99;
             txtId.TabStop = false;
             // 
             // lblId
             // 
-            lblId.Font = new Font("Segoe UI", 11.25F);
-            lblId.Location = new Point(118, 21);
+            lblId.Font = new Font("Segoe UI", 9.75F);
+            lblId.Location = new Point(62, 21);
             lblId.Name = "lblId";
             lblId.Size = new Size(117, 23);
             lblId.TabIndex = 44;
             lblId.Text = "ID:";
             lblId.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // lblPnlSep001
-            // 
-            lblPnlSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblPnlSep001.BackColor = Color.Silver;
-            lblPnlSep001.Location = new Point(0, 0);
-            lblPnlSep001.Name = "lblPnlSep001";
-            lblPnlSep001.Size = new Size(726, 10);
-            lblPnlSep001.TabIndex = 42;
-            // 
             // txtCountryIdentity
             // 
-            txtCountryIdentity.Font = new Font("Segoe UI", 11.25F);
-            txtCountryIdentity.Location = new Point(241, 63);
+            txtCountryIdentity.BorderStyle = BorderStyle.FixedSingle;
+            txtCountryIdentity.Font = new Font("Segoe UI", 9.75F);
+            txtCountryIdentity.Location = new Point(185, 63);
             txtCountryIdentity.Name = "txtCountryIdentity";
-            txtCountryIdentity.Size = new Size(202, 27);
+            txtCountryIdentity.Size = new Size(169, 25);
             txtCountryIdentity.TabIndex = 0;
             // 
             // chkUserActive
@@ -123,8 +118,8 @@
             chkUserActive.Checked = true;
             chkUserActive.CheckState = CheckState.Checked;
             chkUserActive.FlatStyle = FlatStyle.Flat;
-            chkUserActive.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            chkUserActive.Location = new Point(453, 21);
+            chkUserActive.Font = new Font("Segoe UI", 9.75F);
+            chkUserActive.Location = new Point(465, 19);
             chkUserActive.Name = "chkUserActive";
             chkUserActive.Size = new Size(120, 25);
             chkUserActive.TabIndex = 5;
@@ -134,15 +129,15 @@
             // 
             // pnlActions
             // 
-            pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlActions.Controls.Add(btnClose);
             pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
-            pnlActions.Location = new Point(241, 291);
+            pnlActions.Location = new Point(185, 285);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
-            pnlActions.Size = new Size(455, 38);
+            pnlActions.Size = new Size(415, 38);
             pnlActions.TabIndex = 41;
             // 
             // btnClose
@@ -152,14 +147,14 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             btnClose.FlatStyle = FlatStyle.Flat;
-            btnClose.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnClose.Font = new Font("Segoe UI", 9.75F);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(342, 4);
+            btnClose.Location = new Point(290, 4);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(110, 31);
             btnClose.TabIndex = 33;
             btnClose.Tag = "";
-            btnClose.Text = " Cerrar";
+            btnClose.Text = " Cerrar";
             btnClose.UseVisualStyleBackColor = false;
             // 
             // btnSave
@@ -169,9 +164,9 @@
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
             btnSave.FlatStyle = FlatStyle.Flat;
-            btnSave.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSave.Font = new Font("Segoe UI", 9.75F);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(3, 3);
+            btnSave.Location = new Point(4, 3);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(110, 31);
             btnSave.TabIndex = 6;
@@ -186,9 +181,9 @@
             btnDelete.FlatAppearance.BorderSize = 0;
             btnDelete.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDelete.Font = new Font("Segoe UI", 9.75F);
             btnDelete.ForeColor = Color.Black;
-            btnDelete.Location = new Point(119, 3);
+            btnDelete.Location = new Point(120, 4);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(110, 31);
             btnDelete.TabIndex = 7;
@@ -198,8 +193,8 @@
             // 
             // lblRol
             // 
-            lblRol.Font = new Font("Segoe UI", 11.25F);
-            lblRol.Location = new Point(118, 243);
+            lblRol.Font = new Font("Segoe UI", 9.75F);
+            lblRol.Location = new Point(62, 243);
             lblRol.Name = "lblRol";
             lblRol.Size = new Size(117, 23);
             lblRol.TabIndex = 33;
@@ -208,8 +203,8 @@
             // 
             // lblName
             // 
-            lblName.Font = new Font("Segoe UI", 11.25F);
-            lblName.Location = new Point(118, 108);
+            lblName.Font = new Font("Segoe UI", 9.75F);
+            lblName.Location = new Point(62, 108);
             lblName.Name = "lblName";
             lblName.Size = new Size(117, 23);
             lblName.TabIndex = 38;
@@ -218,8 +213,8 @@
             // 
             // lblIdentity
             // 
-            lblIdentity.Font = new Font("Segoe UI", 11.25F);
-            lblIdentity.Location = new Point(118, 65);
+            lblIdentity.Font = new Font("Segoe UI", 9.75F);
+            lblIdentity.Location = new Point(62, 65);
             lblIdentity.Name = "lblIdentity";
             lblIdentity.Size = new Size(117, 23);
             lblIdentity.TabIndex = 30;
@@ -229,44 +224,48 @@
             // txtSurname
             // 
             txtSurname.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtSurname.Font = new Font("Segoe UI", 11.25F);
-            txtSurname.Location = new Point(241, 152);
+            txtSurname.BorderStyle = BorderStyle.FixedSingle;
+            txtSurname.Font = new Font("Segoe UI", 9.75F);
+            txtSurname.Location = new Point(185, 152);
             txtSurname.Name = "txtSurname";
-            txtSurname.Size = new Size(455, 27);
+            txtSurname.Size = new Size(400, 25);
             txtSurname.TabIndex = 2;
             // 
             // txtName
             // 
-            txtName.Font = new Font("Segoe UI", 11.25F);
-            txtName.Location = new Point(241, 106);
+            txtName.BorderStyle = BorderStyle.FixedSingle;
+            txtName.Font = new Font("Segoe UI", 9.75F);
+            txtName.Location = new Point(185, 106);
             txtName.Name = "txtName";
-            txtName.Size = new Size(202, 27);
+            txtName.Size = new Size(400, 25);
             txtName.TabIndex = 1;
             // 
             // txtAddress
             // 
             txtAddress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtAddress.Font = new Font("Segoe UI", 11.25F);
-            txtAddress.Location = new Point(241, 196);
+            txtAddress.BorderStyle = BorderStyle.FixedSingle;
+            txtAddress.Font = new Font("Segoe UI", 9.75F);
+            txtAddress.Location = new Point(185, 196);
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(455, 27);
+            txtAddress.Size = new Size(400, 25);
             txtAddress.TabIndex = 3;
             // 
             // cboRol
             // 
             cboRol.BackColor = Color.White;
             cboRol.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboRol.Font = new Font("Segoe UI", 11.25F);
+            cboRol.FlatStyle = FlatStyle.Flat;
+            cboRol.Font = new Font("Segoe UI", 9.75F);
             cboRol.FormattingEnabled = true;
-            cboRol.Location = new Point(241, 241);
+            cboRol.Location = new Point(185, 241);
             cboRol.Name = "cboRol";
-            cboRol.Size = new Size(202, 28);
+            cboRol.Size = new Size(202, 25);
             cboRol.TabIndex = 4;
             // 
             // lblAddress
             // 
-            lblAddress.Font = new Font("Segoe UI", 11.25F);
-            lblAddress.Location = new Point(118, 198);
+            lblAddress.Font = new Font("Segoe UI", 9.75F);
+            lblAddress.Location = new Point(62, 198);
             lblAddress.Name = "lblAddress";
             lblAddress.Size = new Size(117, 23);
             lblAddress.TabIndex = 36;
@@ -275,30 +274,65 @@
             // 
             // lblSurname
             // 
-            lblSurname.Font = new Font("Segoe UI", 11.25F);
-            lblSurname.Location = new Point(118, 152);
+            lblSurname.Font = new Font("Segoe UI", 9.75F);
+            lblSurname.Location = new Point(62, 152);
             lblSurname.Name = "lblSurname";
             lblSurname.Size = new Size(117, 23);
             lblSurname.TabIndex = 34;
             lblSurname.Text = "Apellidos:";
             lblSurname.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(200, 200, 200);
+            pnlHeader.BorderStyle = BorderStyle.FixedSingle;
+            pnlHeader.Controls.Add(pbIcon);
+            pnlHeader.Controls.Add(label1);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(676, 36);
+            pnlHeader.TabIndex = 26;
+            // 
+            // pbIcon
+            // 
+            pbIcon.Image = Properties.Resources.IconoUser;
+            pbIcon.Location = new Point(20, 1);
+            pbIcon.Name = "pbIcon";
+            pbIcon.Size = new Size(28, 32);
+            pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
+            pbIcon.TabIndex = 100;
+            pbIcon.TabStop = false;
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label1.Location = new Point(59, 7);
+            label1.Name = "label1";
+            label1.Size = new Size(541, 23);
+            label1.TabIndex = 0;
+            label1.Text = "Detalles del Usuari@";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FrmUserDetail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            ClientSize = new Size(737, 350);
+            BackColor = Color.FromArgb(242, 242, 242);
+            ClientSize = new Size(676, 379);
             Controls.Add(pnlDetail);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            Controls.Add(pnlHeader);
+            FormBorderStyle = FormBorderStyle.None;
             Name = "FrmUserDetail";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Detalles del Usuari@";
             TopMost = true;
             pnlDetail.ResumeLayout(false);
             pnlDetail.PerformLayout();
             pnlActions.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             ResumeLayout(false);
         }
 
@@ -307,7 +341,6 @@
         private Panel pnlDetail;
         private TextBox txtId;
         private Label lblId;
-        private Label lblPnlSep001;
         private TextBox txtCountryIdentity;
         private CheckBox chkUserActive;
         private Panel pnlActions;
@@ -323,5 +356,8 @@
         private ComboBox cboRol;
         private Label lblAddress;
         private Label lblSurname;
+        private Panel pnlHeader;
+        private Label label1;
+        private PictureBox pbIcon;
     }
 }
