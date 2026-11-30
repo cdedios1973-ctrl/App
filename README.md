@@ -1,48 +1,55 @@
-# Modern ERP Blueprint
+# Modern ERP Blueprint — Clean Architecture in .NET 9
+
+> *"What is simple and well-structured for the developer ends up being reliable and effortless for the client."*
 
 ---
 
-## 💻 Continuous Learning & Upskilling
+## 🎯 Engineering Philosophy
 
-This project is part of my ongoing technical upskilling and hands-on exploration of the modern .NET ecosystem.
-After taking time away from full-scale development, I wanted to refresh my skills by building something practical.
+I have been building full-stack enterprise software since **before the year 2000**. Across decades of evolving frameworks, one rule has never changed: **maintainability and low coupling beat quick hacks every single time.**
 
-My goal with this enterprise blueprint is to bridge my past experience in solving complex architectural problems with today's tools. 
-It serves as a living sandbox where I continuously experiment, refine my craft, and keep learning modern best practices.
-
-
-### Engineered for Maximum Throughput
-
-As part of this learning process, I focused on achieving ultra-low memory footprints and high-speed data access. 
-By leveraging native ADO.NET and pure, parameterized SQL/T-SQL, I am testing how to get predictable performance and optimal query execution speeds under heavy workloads.
+This repository is an enterprise ERP blueprint built from the ground up in **.NET 9** to demonstrate how legacy desktop environments (WinForms MDI) can be engineered with strict architectural discipline, zero UI-to-database coupling, and full test coverage.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 🖥️ UI Preview & Live Flow
 
-* **Language & Runtime:** C# / .NET 9.
-* **Architecture: Clean Architecture approach (Domain, Application, Infrastructure, Presentation) to practice building decoupled, testable, and maintainable code.
-* **Data Access Layer: High-speed native ADO.NET and optimized SQL/T-SQL for raw performance and direct database control.
-* **Presentation Layer: Modernized WinForms desktop UI running on .NET 9, designed for rapid data entry and high-density enterprise layouts.
+![Modern ERP MDI Workspace](docs/ui-preview.png)
 
+*(Drop your 20s `demo.mp4` right below this line when editing on GitHub)*
+
+---
+
+## 🏗️ Architecture & Engineering Standards
+
+Instead of burying business rules inside form events, the solution is strictly decoupled across **9 modular projects** following **Clean Architecture** and the **Model-View-Presenter (MVP)** pattern:
 
 ```text
-1. Domain         # Core enterprise business logic and models.
-2. Application    # Use Cases and application logic.
-3. Infrastructure # High-speed native ADO.NET and Sqlite.
-4. Presentation   # The WinForms user interface.
+├── Core/
+│   ├── Domain          # Enterprise entities, domain rules & contracts (zero external dependencies)
+│   └── Application     # Use Cases, segregated read/write services (CQRS-lite) & DTOs
+├── Infrastructure/
+│   ├── Sqlite          # Native ADO.NET & parameterized SQL repositories for predictable throughput
+│   └── Services        # Session context, system diagnostics & infrastructure adapters
+└── Presentation/
+    ├── Presenter       # Sealed MVP presenters with strict constructor Dependency Injection
+    └── Views           # WinForms MDI desktop shell & ViewModels completely decoupled from business logic
 ```
 
+### Key Technical Highlights
+* **Zero-ORM Overhead:** Built on native **ADO.NET** and parameterized **SQLite/SQL** for minimal memory footprint, deterministic execution, and full control over queries.
+* **Automated Test Suite:** Backed by unit and integration tests covering repositories, application services, and MVP presenters.
+* **High Maintainability Metrics:** Strict adherence to SOLID principles, interface segregation (`IUserReadService` / `IUserWriteService`), and high code maintainability scores.
+* **Self-Bootstrapping Diagnostics:** Includes a system monitor startup sequence that verifies database integrity and initializes schema/seed data on the fly.
 
 ---
 
 ## 🤝 Let's Connect
 
-Software engineering is a journey of constant learning. A look into this codebase reflects both my foundational experience and my current commitment to growing as an engineer.
+I specialize in **bringing structure, clean architecture, and reliability** to complex .NET codebases—keeping engineering standards high while making day-to-day collaboration smooth for the whole team.
 
-I am an adaptable developer who likes learning from others and thrives in collaborative environments. I am excited to bring my dedication and energy to a great engineering team.
+**Currently open to Senior / Tech Lead .NET opportunities across Spain (remote or open to relocation).**
 
-**I am actively looking to join a team based in Spain (with full availability to relocate).**
 
 *   **LinkedIn:** [Carlos De Dios Vergara](https://www.linkedin.com/in/carlos-de-dios-vergara-823b15351) 
 *   **Email:** cdedios1973@gmail.com
