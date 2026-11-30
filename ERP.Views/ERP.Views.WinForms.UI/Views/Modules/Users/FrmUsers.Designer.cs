@@ -35,7 +35,7 @@
             lblSep001 = new Label();
             flpUsers = new FlowLayoutPanel();
             pnlList = new Panel();
-            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.icardUser();
+            icardUser1 = new ERP.Views.WinForms.UI.Controls.ItemCards.IcardUser();
             btnInsert = new Button();
             lblSearch = new Label();
             btnFilter = new Button();
@@ -202,7 +202,7 @@
         private Label lblSep001;
         private FlowLayoutPanel flpUsers;
         private Panel pnlList;
-        private Controls.ItemCards.icardUser icardUser1;
+        private Controls.ItemCards.IcardUser icardUser1;
         private Button btnInsert;
         private Label lblSearch;
         private Button btnFilter;

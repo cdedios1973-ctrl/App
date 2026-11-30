@@ -66,4 +66,8 @@
 	  </None>
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Controls\ItemCards\Modules\Menu\" />
+	</ItemGroup>
+
 </Project>

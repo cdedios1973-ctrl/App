@@ -327,7 +327,6 @@
             Name = "FrmUserDetail";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
-            TopMost = true;
             pnlDetail.ResumeLayout(false);
             pnlDetail.PerformLayout();
             pnlActions.ResumeLayout(false);

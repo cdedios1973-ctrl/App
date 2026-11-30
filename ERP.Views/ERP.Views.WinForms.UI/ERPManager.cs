@@ -6,10 +6,13 @@ using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
+using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Modules.Users;
+using ERP.Views.WinForms.UI.Views.Modules.Rol;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
+
 
 namespace ERP.Views.WinForms.UI;
 
@@ -118,6 +121,10 @@ internal class ERPManager : ApplicationContext
                 case "USERS":
                     moduleForm = sp.GetRequiredService<FrmUsers>();
                     _ = sp.GetRequiredService<UsersPresenter>();
+                    break;
+                case "ROLES":
+                    moduleForm = sp.GetRequiredService<FrmRoles>();
+                    _ = sp.GetRequiredService<RolPresenter>();
                     break;
                 default:
                     throw new NotSupportedException($"Módulo no registrado: {moduleKey}");

@@ -1,6 +1,6 @@
 ﻿namespace ERP.Views.WinForms.UI.Controls.ItemCards
 {
-    partial class icardUser
+    partial class IcardUser
     {
         /// <summary> 
         /// Variable del diseñador necesaria.
@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(icardUser));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IcardUser));
             lblSubtitle = new Label();
             lblTitle = new Label();
             picIcon = new PictureBox();

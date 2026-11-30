@@ -75,8 +75,8 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         }
         if (filter.IsActive != null)
         {
-            sql.Append(" AND Active LIKE @IsActive");
-            cmd.Parameters.Add("@Active", SqliteType.Integer).Value = filter.IsActive.Value ? 1 : 0;
+            sql.Append(" AND IsActive LIKE @IsActive");
+            cmd.Parameters.Add("@IsActive", SqliteType.Integer).Value = filter.IsActive.Value ? 1 : 0;
         }
 
         cmd.CommandText = sql.ToString();

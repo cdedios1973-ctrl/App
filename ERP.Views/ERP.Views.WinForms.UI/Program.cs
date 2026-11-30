@@ -3,8 +3,10 @@ using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
+using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Modules.Users;
+using ERP.Views.WinForms.UI.Views.Modules.Rol;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -41,6 +43,12 @@ internal static class Program
             services.AddScoped<FrmUsers>();
             services.AddScoped<IUsersView>(provider => provider.GetRequiredService<FrmUsers>());
             services.AddTransient<UsersPresenter>();
+
+            // Formulario : Mantenimiento de Roles
+            services.AddScoped<FrmRoles>();
+            services.AddScoped<IRolView>(provider => provider.GetRequiredService<FrmRoles>());
+            services.AddTransient<RolPresenter>();
+
 
             // Formulario : Principal
             services.AddScoped<FrmMain>();

@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Controls.ItemCards
 {
-    public partial class icardUser : UserControl
+    public partial class IcardUser : UserControl
     {
-        public icardUser()
+        public IcardUser()
         {
             InitializeComponent();
 
