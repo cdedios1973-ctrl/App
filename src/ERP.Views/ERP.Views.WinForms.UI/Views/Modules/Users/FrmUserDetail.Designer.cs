@@ -297,9 +297,9 @@
             // pbIcon
             // 
             pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(20, 1);
+            pbIcon.Location = new Point(11, 1);
             pbIcon.Name = "pbIcon";
-            pbIcon.Size = new Size(28, 32);
+            pbIcon.Size = new Size(23, 30);
             pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
             pbIcon.TabIndex = 100;
             pbIcon.TabStop = false;

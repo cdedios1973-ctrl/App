@@ -16,8 +16,8 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
 
     public SqliteAuthUserRepository(IConnectionStringService connectionStringService, IEnvironmentContext environmentContext)
     {
-        this._connectionStringService = connectionStringService ?? throw new ArgumentException(nameof(connectionStringService));
-        this._environmentContext = environmentContext ?? throw new ArgumentException(nameof(environmentContext));
+        this._connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
+        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
     }
 
     public AuthUserDto? Find(UserLoginQueryDto userToLogin)

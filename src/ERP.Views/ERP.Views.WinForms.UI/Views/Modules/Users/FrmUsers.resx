@@ -117,4 +117,29 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAAAAEAIAAAAAAAAAQAAMMOAADDDgAAAAAAAAAA
+        AACDg4P/ubm5/7i4uP+4uLj/uLi4/7i4uP+4uLj/uLi4/7i4uP+4uLj/uLi4/7i4uP+4uLj/uLi4/7i4
+        uP+MjY3/r7Cv//j4+P/39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f39//39/f/9/f3//f3
+        9//4+Pj/sLKx/5+fn//39/f/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X1
+        9f/19fX/9/f3/5+goP+ur67/9vb2//X19f/19fX/9vb2//X19f/19fX/9fX1//X19f/19fX/9fX1//b2
+        9v/19fX/9fX1//b29v+wsbD/n5+f//f39//19fX/9vb2/+jo6P/t7e3/9vb2//X19f/19fX/9fX1/+7u
+        7v/n5+f/9fX1//X19f/39/f/n6Cg/66vrv/29vb/9fX1//j4+P+7u7v/tbW1//f39//39/f/9/f3//f3
+        9/++vr7/tLS0//X19f/19fX/9vb2/7CxsP+fn5//9/f3//X19f/29vb/4uLi/5qamv+7u7v/1dXV/9jY
+        2P+/v7//lpaW/9nZ2f/29vb/9fX1//f39/+foKD/rq+u//b29v/19fX/9fX1//b29v/V1dX/cnJy/4GB
+        gf+Hh4f/bm5u/87Ozv/29vb/9fX1//X19f/29vb/sLGw/5+fn//39/f/9fX1//X19f/19fX/tra2/6io
+        qP/q6ur/7Ozs/6ioqP+pqan/9PT0//X19f/19fX/9/f3/5+goP+ur67/9vb2//X19f/19fX/9fX1/7Gx
+        sf+xsbH/8vLy//Pz8/+2trb/pqam//Pz8//19fX/9fX1//b29v+wsbD/n5+f//f39//19fX/9fX1//b2
+        9v/h4eH/pqam/6CgoP+goKD/oqKi/9zc3P/29vb/9fX1//X19f/39/f/n6Cg/66vrv/29vb/9fX1//X1
+        9f/19fX/9vb2//Dw8P/g4OD/39/f/+/v7//29vb/9fX1//X19f/29vb/9/f3/7Gysf+fn5//9/f3//X1
+        9f/19fX/9fX1//X19f/19fX/9vb2//b29v/19fX/9fX1//Hx8f/n5+f/5ubm/+bm5v+VlZX/rq+u//b2
+        9v/19fX/9fX1//X19f/19fX/9fX1//X19f/19fX/9fX1//X19f/s7Oz/6Ojo/+Tk5P/Ozs7/kpOS/6Cg
+        oP/5+fn/9vb2//f39//39/f/9/f3//f39//39/f/9/f3//b29v/39/f/7e3t/+rq6v/Q0dD/wsLC/4qK
+        iv+NjI3/qKio/7/Av/+oqKj/ubu6/7CxsP+wsbD/ubu6/6ioqP+/wL//p6en/7e3t/+YmZn/mJmZ/5+f
+        n/+EhIT/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAA==
+</value>
+  </data>
 </root>

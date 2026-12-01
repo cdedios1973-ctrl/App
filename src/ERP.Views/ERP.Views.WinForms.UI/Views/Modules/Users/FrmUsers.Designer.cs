@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmUsers));
             pnlContainer = new Panel();
             lblActive = new Label();
             cboStatus = new ComboBox();
@@ -184,9 +185,9 @@
             ClientSize = new Size(777, 241);
             Controls.Add(pnlContainer);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "FrmUsers";
-            ShowIcon = false;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Mantenimiento de Usuarios";

@@ -31,8 +31,8 @@
             pnlContainer = new Panel();
             flpRoles = new FlowLayoutPanel();
             pnlList = new Panel();
-            btnInsert = new Button();
             icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
+            btnInsert = new Button();
             pnlContainer.SuspendLayout();
             pnlList.SuspendLayout();
             SuspendLayout();
@@ -67,6 +67,14 @@
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
             // 
+            // icardRoles1
+            // 
+            icardRoles1.Location = new Point(0, 0);
+            icardRoles1.Margin = new Padding(14, 0, 25, 15);
+            icardRoles1.Name = "icardRoles1";
+            icardRoles1.Size = new Size(104, 122);
+            icardRoles1.TabIndex = 20;
+            // 
             // btnInsert
             // 
             btnInsert.BackColor = Color.FromArgb(0, 120, 212);
@@ -85,21 +93,17 @@
             btnInsert.Text = " Añadir";
             btnInsert.UseVisualStyleBackColor = false;
             // 
-            // icardRoles1
-            // 
-            icardRoles1.Location = new Point(0, 0);
-            icardRoles1.Margin = new Padding(14, 0, 25, 15);
-            icardRoles1.Name = "icardRoles1";
-            icardRoles1.Size = new Size(104, 122);
-            icardRoles1.TabIndex = 20;
-            // 
             // FrmRoles
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             ClientSize = new Size(777, 241);
             Controls.Add(pnlContainer);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "FrmRoles";
+            ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Mantenimiento de Roles";
             pnlContainer.ResumeLayout(false);
