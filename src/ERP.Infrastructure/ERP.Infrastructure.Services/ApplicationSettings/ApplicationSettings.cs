@@ -11,20 +11,19 @@ internal sealed class ApplicationSettings
 {
     private readonly string _appPath = AppContext.BaseDirectory;
     private readonly IFileSystemService _fileSystemService;
+    private readonly IEnvironmentContext _environmentContext;
 
     public ApplicationSettings(IEnvironmentContext environmentContext, IFileSystemService fileSystemService)
     { 
-        if(environmentContext == null)
-            throw new ArgumentNullException(nameof(environmentContext));
-        
-        if(string.IsNullOrEmpty(environmentContext.GetCurrentUserIdentity()))
-            throw new UnauthorizedAccessException("Current user has no permission to lauch application");
-
+        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
         this._fileSystemService = fileSystemService ?? throw new ArgumentNullException(nameof(fileSystemService));
     }
 
     internal AppConfigEntity GetValues()
     {
+        if (string.IsNullOrEmpty(this._environmentContext.GetCurrentUserIdentity()))
+            throw new UnauthorizedAccessException("Current user has no permission to launch application");
+
         string filepath = Path.Combine(this._appPath, "appsettings.json");
         if (!this._fileSystemService.FileExists(filepath))
             throw new FileNotFoundException("No se encontró el archivo de configuración.", filepath);

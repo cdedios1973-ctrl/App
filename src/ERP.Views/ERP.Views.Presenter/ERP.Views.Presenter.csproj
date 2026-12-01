@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 	<IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
-	
+
   <ItemGroup>
     <ProjectReference Include="..\..\ERP.Application\ERP.Application.csproj" />
     <ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />

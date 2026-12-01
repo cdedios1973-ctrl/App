@@ -31,10 +31,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\ERP.Application\ERP.Application.csproj" />
-		<ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />
-		<ProjectReference Include="..\ERP.Infrastructure.Services\ERP.Infrastructure.Services.csproj" />
-		<ProjectReference Include="..\ERP.Infrastructure.Sqlite\ERP.Infrastructure.Sqlite.csproj" />
+	  <ProjectReference Include="..\..\ERP.Application\ERP.Application.csproj" />
+	  <ProjectReference Include="..\..\ERP.Domain\ERP.Domain.csproj" />
+	  <ProjectReference Include="..\ERP.Infrastructure.Services\ERP.Infrastructure.Services.csproj" />
+	  <ProjectReference Include="..\ERP.Infrastructure.Sqlite\ERP.Infrastructure.Sqlite.csproj" />
 	</ItemGroup>
 
 </Project>

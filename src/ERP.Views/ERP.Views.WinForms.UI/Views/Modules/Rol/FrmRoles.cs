@@ -14,9 +14,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
     public partial class FrmRoles : Form, IRolView
     {
-
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public long Role_Id { get; set; } = 0;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Role_Name { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Description { get; set; } = String.Empty;
 
         public RolesDto? SelectedRole => throw new NotImplementedException();
