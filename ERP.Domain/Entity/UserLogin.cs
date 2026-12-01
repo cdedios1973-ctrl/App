@@ -1,7 +1,7 @@
 ﻿using System;
 
 /// <summary>
-/// POCO de la tabla maestra 'UserLogin' (Logic - Persistence).
+/// POCO de la tabla maestra 'UserLogin'.
 /// </summary>
 
 namespace ERP.Domain.Entity;

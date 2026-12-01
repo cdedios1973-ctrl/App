@@ -13,17 +13,14 @@ internal sealed class LoginServicePresenter
     private readonly IEnvironmentContext _environmentContext;
     private readonly ILoginServiceView _view;
     private readonly ILoginService _loginService;
-
     public event EventHandler? SystemLoginSuccess;
 
     public LoginServicePresenter(IEnvironmentContext environmentContext, ILoginServiceView view, ILoginService loginservice)
     { 
-        if(environmentContext == null )
-            throw new UnauthorizedAccessException(nameof(environmentContext));
+        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
+        this._view = view ?? throw new ArgumentNullException(nameof(view));
+        this._loginService = loginservice ?? throw new ArgumentNullException(nameof(loginservice));
 
-        this._environmentContext = environmentContext;
-        this._view = view;
-        this._loginService = loginservice;
         this._view.LoginButtonClick += OnLoginButtonClick;
         this._view.CloseButtonClick += OnCloseButtonClick;
         this._view.ViewClosed += OnViewClosed; 

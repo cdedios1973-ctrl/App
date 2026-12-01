@@ -1,7 +1,7 @@
 ﻿using System;
 
 /// <summary>
-/// POCO de la tabla maestra 'User' (Logic - Persistence).
+/// POCO de la tabla maestra 'User'.
 /// Mantenenido en formato previo de Visual Studio
 /// </summary>
 

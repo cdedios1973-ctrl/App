@@ -14,14 +14,8 @@ public sealed class RolesWriteService : IRolesWriteService
 
     public RolesWriteService(ISessionContext sessionContext, IRolesWriteRepository rolRepository)
     {
-        if (rolRepository == null)
-            throw new ArgumentNullException(nameof(rolRepository));
-
-        if(sessionContext == null) 
-            throw new SecurityException(nameof(sessionContext));
-
-        this._sessionContext = sessionContext;
-        this._rolRepository = rolRepository;
+        this._sessionContext = sessionContext ?? throw new SecurityException(nameof(sessionContext));
+        this._rolRepository = rolRepository?? throw new ArgumentNullException(nameof(rolRepository));
     }
 
     public OperationResult InsertRol(RolesDto rol)

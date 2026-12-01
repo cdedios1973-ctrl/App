@@ -7,7 +7,7 @@
 /// </summary>
 namespace ERP.Domain.Queries;
 
-//[Serializable()] // TODO: Estudiar y cambiar a [JsonSerializable] cuando se migren los serializadores
+//[Serializable()] // TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
 public sealed record class UserTaskQueryDto
 {
     public long Id { get; init; } = 0;

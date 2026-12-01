@@ -10,7 +10,6 @@ namespace ERP.Views.Presenter.Modules.SystemMonitor;
 public sealed class SystemMonitorPresenter
 {
     public event EventHandler? SystemCheckCompleted;
-
     private readonly ISystemMonitorView _systemMonitor;
     private readonly IFileSystemService _fileSystemService;
     private readonly IDatabaseConfig _databaseConfig;
@@ -71,7 +70,7 @@ public sealed class SystemMonitorPresenter
                     this._statusNotifier.NotifyStatus("Opciones :", "  [F2] Iniciar Sesión           [F3] Salir", "Waiting");
                 }
             }
-            catch (Exception ex) // Exceptiones: BusinessRuleException y Exception
+            catch (Exception ex)
             {
                 this._statusNotifier.NotifyStatus("SQLite   : ", ex.Message, "ERROR");
                 this._statusNotifier.NotifyStatus("Opciones :", " [F1] Instalar base de datos    [F3] Salir", "Waiting");

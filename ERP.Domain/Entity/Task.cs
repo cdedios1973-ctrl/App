@@ -1,7 +1,7 @@
 ﻿using System;
 
 /// <summary>
-/// POCO de la tabla maestra 'Task' (Logic - Persistence).
+/// POCO de la tabla maestra 'Task'.
 /// </summary>
 namespace ERP.Domain.Entity;
 

@@ -18,13 +18,13 @@ public sealed class MainPresenter : IDisposable
 
     public MainPresenter(IMainView view, IUserReadService userReadService)
     {
-        _view = view ?? throw new ArgumentNullException(nameof(view));
-        _userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
+        this._view = view ?? throw new ArgumentNullException(nameof(view));
+        this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
 
-        _view.OpenModuleRequested += OnViewModuleRequested;
-        _view.CloseModuleRequested += OnViewCloseModuleRequested;
-        _view.DashboardRequested += OnViewDashboardRequested;
-        _view.CloseApplicationRequested += OnViewCloseApplicationRequested;
+        this._view.OpenModuleRequested += OnViewModuleRequested;
+        this._view.CloseModuleRequested += OnViewCloseModuleRequested;
+        this._view.DashboardRequested += OnViewDashboardRequested;
+        this._view.CloseApplicationRequested += OnViewCloseApplicationRequested;
     }
 
     private void OnViewModuleRequested(object? sender, string moduleKey)
@@ -33,11 +33,11 @@ public sealed class MainPresenter : IDisposable
 
         string key = moduleKey.ToUpperInvariant();
 
-        if (!_openedModules.Contains(key))
+        if (!this._openedModules.Contains(key))
         {
-            _openedModules.Add(key);
+            this._openedModules.Add(key);
             OpenModuleRequested?.Invoke(this, key);
-            _view.UpdateNavigationButtons(_openedModules);
+            this._view.UpdateNavigationButtons(this._openedModules);
         }
         else
             ActivateModuleRequested?.Invoke(this, key);
@@ -46,7 +46,7 @@ public sealed class MainPresenter : IDisposable
     private void OnViewDashboardRequested(object? sender, EventArgs e)
     {
         MinimizeAllModulesRequested?.Invoke(this, EventArgs.Empty);
-        _view.ShowDashboard();
+        this._view.ShowDashboard();
     }
 
     private void OnViewCloseModuleRequested(object? sender, string moduleKey)
@@ -55,29 +55,24 @@ public sealed class MainPresenter : IDisposable
         CloseModuleRequested?.Invoke(this, moduleKey.ToUpperInvariant());
     }
 
-    // Este método lo llamará ERPManager cuando el Form realmente se cierre (ej. pulsando la X)
     public void NotifyModuleClosed(string moduleKey)
     {
         if (_openedModules.Remove(moduleKey.ToUpperInvariant()))
-        {
-            _view.UpdateNavigationButtons(_openedModules);
-        }
+            this._view.UpdateNavigationButtons(_openedModules);
     }
 
     private void OnViewCloseApplicationRequested(object? sender, EventArgs e)
     {
-        if (_view.CloseFormConfirmation("¿Seguro que desea salir de la aplicación?", "Salir"))
-        {
-            _view.CloseMainForm();
-        }
+        if (this._view.CloseFormConfirmation("¿Seguro que desea salir de la aplicación?", "Salir"))
+            this._view.CloseMainForm();
     }
 
     public void Dispose()
     {
-        _view.OpenModuleRequested -= OnViewModuleRequested;
-        _view.CloseModuleRequested -= OnViewCloseModuleRequested;
-        _view.DashboardRequested -= OnViewDashboardRequested;
-        _view.CloseApplicationRequested -= OnViewCloseApplicationRequested;
-        _openedModules.Clear();
+        this._view.OpenModuleRequested -= OnViewModuleRequested;
+        this._view.CloseModuleRequested -= OnViewCloseModuleRequested;
+        this._view.DashboardRequested -= OnViewDashboardRequested;
+        this._view.CloseApplicationRequested -= OnViewCloseApplicationRequested;
+        this._openedModules.Clear();
     }
 }

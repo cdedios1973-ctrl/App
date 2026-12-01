@@ -16,13 +16,9 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 
     public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IAppStatusNotifier statusNotifier)
     {
-        ArgumentNullException.ThrowIfNull(databaseConfig);
-        ArgumentNullException.ThrowIfNull(environmentContext);
-        ArgumentNullException.ThrowIfNull(statusNotifier);
-
-        this._databaseConfig = databaseConfig;
-        this._environmentContext = environmentContext;
-        this._statusNotifier = statusNotifier;
+        this._databaseConfig = databaseConfig ?? throw new ArgumentNullException(nameof(databaseConfig));
+        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
+        this._statusNotifier = statusNotifier ?? throw new ArgumentNullException(nameof(statusNotifier));
     }
 
     public bool SQLiteCreate(string fullPath)

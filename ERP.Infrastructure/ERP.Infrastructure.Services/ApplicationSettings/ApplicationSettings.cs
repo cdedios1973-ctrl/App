@@ -30,7 +30,7 @@ internal sealed class ApplicationSettings
             throw new FileNotFoundException("No se encontró el archivo de configuración.", filepath);
 
         IConfiguration config = new ConfigurationBuilder()
-            .SetBasePath(_appPath)
+            .SetBasePath(this._appPath)
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)// reloadOnChange: true
             .Build();
 

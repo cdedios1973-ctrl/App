@@ -9,6 +9,8 @@ using ERP.Domain.Interfaces.Authentication;
 /// </summary>
 namespace ERP.Views.Presenter.Modules.Rol;
 
+// TODO : IRolesWriteService, RolesWriteService + Persistencia
+
 public sealed class RolPresenter
 {
     private readonly IRolView _view;

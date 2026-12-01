@@ -18,7 +18,7 @@ public sealed class RolesReadService : IRolesReadService
 
     public List<RolesDto> SearchRoles(RolesFilterDto filter)
     {
-        if (!_sessionContext.IsAuthenticated)
+        if (!this._sessionContext.IsAuthenticated)
             throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
 
         return this._rolReadRepository.Search(filter);

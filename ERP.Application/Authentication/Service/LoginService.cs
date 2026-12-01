@@ -15,9 +15,9 @@ public class LoginService : ILoginService
 
     public LoginService(IAuthUserReadRepository authRepository, ISessionContext sessionContext, IEnvironmentContext environmentContext)
     {
-        _authRepository = authRepository;
-        _sessionContext = sessionContext;
-        _environmentContext = environmentContext;
+        this._authRepository = authRepository ?? throw new ArgumentException(nameof(authRepository));
+        this._environmentContext = environmentContext ?? throw new ArgumentException(nameof(environmentContext));
+        this._sessionContext = sessionContext;
     }
 
     public OperationResult Execute(UserLoginQueryDto user)

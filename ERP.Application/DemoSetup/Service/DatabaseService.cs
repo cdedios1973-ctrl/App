@@ -13,16 +13,13 @@ public class DatabaseService : IDatabaseService
     private readonly IFileSystemService _fileSystemService;
     private readonly IDatabaseConfig _databaseConfig;
 
-    public DatabaseService(
-        IEnvironmentContext environmentContext, 
-        IFileSystemService fileSystemService, 
-        IDatabaseConfig databaseConfig, 
-        ICreateRepository createRepository)
+    public DatabaseService(IEnvironmentContext environmentContext, IFileSystemService fileSystemService, 
+        IDatabaseConfig databaseConfig, ICreateRepository createRepository)
     {
-        this._environmentContext = environmentContext;
-        this._createRepository = createRepository;
-        this._fileSystemService = fileSystemService;
-        this._databaseConfig = databaseConfig;
+        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
+        this._createRepository = createRepository ?? throw new ArgumentNullException(nameof(createRepository));
+        this._fileSystemService = fileSystemService ?? throw new ArgumentNullException(nameof(fileSystemService));
+        this._databaseConfig = databaseConfig ?? throw new ArgumentNullException(nameof(databaseConfig));
     }
 
     public bool DatabaseCreate()

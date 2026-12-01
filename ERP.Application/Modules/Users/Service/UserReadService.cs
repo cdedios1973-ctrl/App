@@ -12,16 +12,16 @@ public sealed class UserReadService : IUserReadService
 
     public UserReadService(ISessionContext sessionContext, IUserReadRepository userReadRepository)
     {
-        _sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
-        _userReadRepository = userReadRepository ?? throw new ArgumentNullException(nameof(userReadRepository));
+        this._sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
+        this._userReadRepository = userReadRepository ?? throw new ArgumentNullException(nameof(userReadRepository));
     }
 
     public List<UserDto> SearchUsers(UserFilterDto filter)
     {
-        if (!_sessionContext.IsAuthenticated)
+        if (!this._sessionContext.IsAuthenticated)
             throw new UnauthorizedAccessException("El usuario no tiene permisos para acceder a este área, contacte con el Administrador del sistema.");
 
-        return _userReadRepository.Search(filter);
+        return this._userReadRepository.Search(filter);
     }
 }
 

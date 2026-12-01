@@ -19,11 +19,8 @@ namespace ERP.Application.Authentication.Dto;
 public sealed record class UserLoginDto
 {
     public long Id { get; init; }
-
     public long UserId { get; init; }
-
     public string UserName { get; init; } = string.Empty;
-
     public string Password { get; init; } = string.Empty;
 
     /// <summary>

@@ -29,10 +29,7 @@ internal sealed class AppXmlReader : IAppXmlReader
 
     internal AppXmlReader(IStorageConfig storageConfig) 
     {
-        if (storageConfig == null)
-            throw new ArgumentNullException(nameof(storageConfig), MISSING_FILE);
-
-        this._storageConfig = storageConfig;
+        this._storageConfig = storageConfig ?? throw new ArgumentNullException(nameof(storageConfig), MISSING_FILE);
     }
    
     public string GetValueByKey(string keyToSearch)

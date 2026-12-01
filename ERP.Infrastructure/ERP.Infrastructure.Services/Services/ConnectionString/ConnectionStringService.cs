@@ -11,7 +11,7 @@ public class SqliteConnectionStringService : IConnectionStringService
 
     public SqliteConnectionStringService(IDatabaseConfig dbConfig)
     {
-        _dbConfig = dbConfig;
+        this._dbConfig = dbConfig;
     }
 
     public string GetConnectionString() 
