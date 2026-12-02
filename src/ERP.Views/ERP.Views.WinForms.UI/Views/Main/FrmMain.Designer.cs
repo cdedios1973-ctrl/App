@@ -431,9 +431,9 @@
             label7.ForeColor = Color.SlateGray;
             label7.Location = new Point(6, 540);
             label7.Name = "label7";
-            label7.Size = new Size(206, 23);
+            label7.Size = new Size(194, 23);
             label7.TabIndex = 7;
-            label7.Text = "📁 Documentos";
+            label7.Text = "📁 Documentos Modelo";
             label7.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label2

@@ -49,10 +49,13 @@
             pnlHeader = new Panel();
             pbIcon = new PictureBox();
             label1 = new Label();
+            pnlDocs = new Panel();
+            lblDocs = new Label();
             pnlDetail.SuspendLayout();
             pnlActions.SuspendLayout();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
+            pnlDocs.SuspendLayout();
             SuspendLayout();
             // 
             // pnlDetail
@@ -75,7 +78,7 @@
             pnlDetail.Dock = DockStyle.Fill;
             pnlDetail.Location = new Point(0, 36);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(676, 343);
+            pnlDetail.Size = new Size(676, 394);
             pnlDetail.TabIndex = 25;
             // 
             // txtId
@@ -315,12 +318,38 @@
             label1.Text = "Detalles del Usuari@";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // pnlDocs
+            // 
+            pnlDocs.BorderStyle = BorderStyle.FixedSingle;
+            pnlDocs.Controls.Add(lblDocs);
+            pnlDocs.Dock = DockStyle.Bottom;
+            pnlDocs.Location = new Point(0, 388);
+            pnlDocs.Name = "pnlDocs";
+            pnlDocs.Size = new Size(676, 42);
+            pnlDocs.TabIndex = 100;
+            // 
+            // lblDocs
+            // 
+            lblDocs.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblDocs.BackColor = Color.Transparent;
+            lblDocs.Cursor = Cursors.Hand;
+            lblDocs.FlatStyle = FlatStyle.Flat;
+            lblDocs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDocs.ForeColor = Color.FromArgb(64, 64, 64);
+            lblDocs.Location = new Point(11, 9);
+            lblDocs.Name = "lblDocs";
+            lblDocs.Size = new Size(125, 23);
+            lblDocs.TabIndex = 8;
+            lblDocs.Text = "📁 Documentos";
+            lblDocs.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // FrmUserDetail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 242, 242);
-            ClientSize = new Size(676, 379);
+            ClientSize = new Size(676, 430);
+            Controls.Add(pnlDocs);
             Controls.Add(pnlDetail);
             Controls.Add(pnlHeader);
             FormBorderStyle = FormBorderStyle.None;
@@ -332,6 +361,7 @@
             pnlActions.ResumeLayout(false);
             pnlHeader.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
+            pnlDocs.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -358,5 +388,7 @@
         private Panel pnlHeader;
         private Label label1;
         private PictureBox pbIcon;
+        private Panel pnlDocs;
+        private Label lblDocs;
     }
 }
