@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using ERP.Application.Authentication.Dto;
 using ERP.Application.Authentication.LoginService;
 using ERP.Domain.Interfaces.Authentication;
-using ERP.Domain.Queries;
 using ERP.Views.Presenter.Modules.Login;
 using Moq;
 using Xunit;

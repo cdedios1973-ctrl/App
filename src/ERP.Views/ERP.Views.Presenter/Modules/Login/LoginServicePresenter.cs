@@ -1,8 +1,8 @@
 ﻿using System;
+using ERP.Application.Authentication.Dto;
 using ERP.Application.Authentication.LoginService;
 using ERP.Application.Common;
 using ERP.Domain.Interfaces.Authentication;
-using ERP.Domain.Queries;
 /// <summary>
 /// Presnter: Layer responsible for communicating view requests to Application calls
 /// </summary>

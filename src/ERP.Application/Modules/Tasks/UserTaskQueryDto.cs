@@ -5,7 +5,7 @@
 /// DTO resultante del JOIN entre UserTask, User y Task. Es una vista
 /// Relacion 1 : 1 : Muchos.
 /// </summary>
-namespace ERP.Domain.Queries;
+namespace ERP.Application.Modules.Tasks;
 
 //[Serializable()] // TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
 public sealed record class UserTaskQueryDto

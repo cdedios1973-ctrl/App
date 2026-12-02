@@ -37,4 +37,8 @@
     <None Include="bin\Debug\net8.0\ErpCoreNative.dll" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Authentication\Queries\" />
+  </ItemGroup>
+
 </Project>

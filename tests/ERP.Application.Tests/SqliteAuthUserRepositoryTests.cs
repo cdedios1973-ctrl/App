@@ -1,6 +1,6 @@
 ﻿using ERP.Application.Common.Interfaces;
+using ERP.Application.Authentication.Dto;
 using ERP.Domain.Interfaces.Authentication;
-using ERP.Domain.Queries;
 using ERP.Infrastructure.Sqlite;
 using Moq;
 using System;

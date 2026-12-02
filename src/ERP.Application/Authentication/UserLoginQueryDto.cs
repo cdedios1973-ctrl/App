@@ -4,7 +4,7 @@
 /// DTO de petición para comprobar la existencia de un usuario a través de su nombre de usuario y clave.
 /// </summary>
 
-namespace ERP.Domain.Queries;
+namespace ERP.Application.Authentication.Dto;
 
 public sealed record class UserLoginQueryDto
 {

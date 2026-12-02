@@ -4,9 +4,9 @@ using ERP.Application.Authentication.Repository;
 using ERP.Application.Authentication.LoginService;
 using ERP.Application.Security;
 using ERP.Domain.Interfaces.Authentication;
-using ERP.Domain.Queries;
 using Moq;
 using Xunit;
+using ERP.Application.Authentication;
 
 namespace ERP.Application.Tests.Services;
 

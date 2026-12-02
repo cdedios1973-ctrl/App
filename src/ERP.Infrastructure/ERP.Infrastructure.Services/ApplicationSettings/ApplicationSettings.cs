@@ -24,6 +24,7 @@ internal sealed class ApplicationSettings
         if (string.IsNullOrEmpty(this._environmentContext.GetCurrentUserIdentity()))
             throw new UnauthorizedAccessException("Current user has no permission to launch application");
 
+        // TODO : llamar al servicio
         string filepath = Path.Combine(this._appPath, "appsettings.json");
         if (!this._fileSystemService.FileExists(filepath))
             throw new FileNotFoundException("No se encontró el archivo de configuración.", filepath);

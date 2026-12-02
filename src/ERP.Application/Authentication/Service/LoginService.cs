@@ -1,9 +1,10 @@
 ﻿using System;
+
+using ERP.Application.Authentication.Dto;
 using ERP.Application.Authentication.Repository;
 using ERP.Application.Common;
 using ERP.Application.Security;
 using ERP.Domain.Interfaces.Authentication;
-using ERP.Domain.Queries;
 
 namespace ERP.Application.Authentication.LoginService;
 

@@ -1,54 +1,57 @@
-# Modern ERP Blueprint — Clean Architecture in .NET 9
+# ERP Modular en .NET 9 — Clean Architecture & MVP
 
-> *"What is simple and well-structured for the developer ends up being reliable and effortless for the client."*
-
----
-
-## 🎯 Engineering Philosophy
-
-I have been building full-stack enterprise software since **before the year 2000**. Across decades of evolving frameworks, one rule has never changed: **maintainability and low coupling beat quick hacks every single time.**
-
-This repository is an enterprise ERP blueprint built from the ground up in **.NET 9** to demonstrate how legacy desktop environments (WinForms MDI) can be engineered with strict architectural discipline, zero UI-to-database coupling, and full test coverage.
+"Arquitectura limpia y bajo acoplamiento aplicados a una aplicación de gestión empresarial en .NET 9."
 
 ---
 
-## 🖥️ UI Preview & Live Flow
+## 🎯 Enfoque del proyecto
 
-![Modern ERP MDI Workspace](docs/ui-preview.png)
+Llevo desarrollando software de gestión empresarial desde **antes del año 2000** a lo largo de distintas generaciones de tecnologías.**
 
-*(Drop your 20s `demo.mp4` right below this line when editing on GitHub)*
+Este repositorio es una base de ERP construida desde cero en **.NET 9**. El objetivo es mostrar cómo una aplicación de escritorio clásica (WinForms MDI) puede estructurarse con rigor arquitectónico, sin acoplar la interfaz a la base de datos y respaldada por pruebas automatizadas.
 
 ---
 
-## 🏗️ Architecture & Engineering Standards
+## 🖥️ Vista previa
 
-Instead of burying business rules inside form events, the solution is strictly decoupled across **9 modular projects** following **Clean Architecture** and the **Model-View-Presenter (MVP)** pattern:
+![Entorno de trabajo ERP MDI](docs/ui-preview.png)
+
+---
+
+## 🏗️ Arquitectura y estructura
+
+En lugar de mezclar lógica de negocio dentro de los eventos de los formularios, la solución está dividida en **9 proyectos modulares** siguiendo **Clean Architecture** y el patrón **Model-View-Presenter (MVP)**:
 
 ```text
 ├── Core/
-│   ├── Domain          # Enterprise entities, domain rules & contracts (zero external dependencies)
-│   └── Application     # Use Cases, segregated read/write services (CQRS-lite) & DTOs
+│   ├── ERP.Domain                  # Entidades, reglas de negocio y contratos (sin dependencias externas)
+│   └── ERP.Application             # Casos de uso, servicios segregados (lectura/escritura) y DTOs
 ├── Infrastructure/
-│   ├── Sqlite          # Native ADO.NET & parameterized SQL repositories for predictable throughput
-│   └── Services        # Session context, system diagnostics & infrastructure adapters
-└── Presentation/
-    ├── Presenter       # Sealed MVP presenters with strict constructor Dependency Injection
-    └── Views           # WinForms MDI desktop shell & ViewModels completely decoupled from business logic
+│   ├── ERP.Infrastructure.Common   # Arranque modular, inyección de dependencias y utilidades
+│   ├── ERP.Infrastructure.Services # Contexto de sesión, configuración y adaptadores del sistema
+│   └── ERP.Infrastructure.Sqlite   # Repositorios nativos con ADO.NET y SQL parametrizado
+├── Presenter/
+│   └── ERP.Views.Presenter         # Presenters MVP desacoplados mediante inyección de dependencias
+├── Views/
+│   ├── ERP.Views.ViewModel.UI      # Modelos de vista y estado de presentación
+│   └── ERP.Views.WinForms.UI       # Interfaz de escritorio MDI totalmente pasiva
+└── Tests/
+    └── ERP.Application.Tests       # Suite de pruebas unitarias y de integración
 ```
 
-### Key Technical Highlights
-* **Zero-ORM Overhead:** Built on native **ADO.NET** and parameterized **SQLite/SQL** for minimal memory footprint, deterministic execution, and full control over queries.
-* **Automated Test Suite:** Backed by unit and integration tests covering repositories, application services, and MVP presenters.
-* **High Maintainability Metrics:** Strict adherence to SOLID principles, interface segregation (`IUserReadService` / `IUserWriteService`), and high code maintainability scores.
-* **Self-Bootstrapping Diagnostics:** Includes a system monitor startup sequence that verifies database integrity and initializes schema/seed data on the fly.
+### Aspectos técnicos destacados
+* **Acceso a datos directo (sin ORM pesado):** Implementado sobre **ADO.NET** nativo y **SQLite** con consultas parametrizadas para mantener un consumo mínimo de memoria y un control total sobre las transacciones.
+* **Pruebas automatizadas:** Respaldado por **49 tests unitarios y de integración** (ejecutados en ~37 ms) que cubren repositorios, servicios de aplicación y *presenters*.
+* **Mantenibilidad:** Diseño basado en principios SOLID, segregación de interfaces (`IUserReadService` / `IUserWriteService`) e índices altos de mantenibilidad en toda la solución.
+* **Diagnóstico al arranque:** Secuencia inicial que verifica la integridad del entorno y prepara la base de datos automáticamente.
 
 ---
 
-## 🤝 Let's Connect
+## 🤝 Contacto
 
-I specialize in **bringing structure, clean architecture, and reliability** to complex .NET codebases—keeping engineering standards high while making day-to-day collaboration smooth for the whole team.
+Me gusta aportar **orden, arquitectura limpia y fiabilidad** a proyectos .NET, cuidando tanto la calidad técnica como el buen ambiente y la colaboración en el equipo.
 
-**Currently open to Senior / Tech Lead .NET opportunities across Spain (remote or open to relocation).**
+**Abierto a oportunidades como Desarrollador Senior / Tech Lead .NET (preferiblemente presencial).**
 
 
 *   **LinkedIn:** [Carlos De Dios Vergara](https://www.linkedin.com/in/carlos-de-dios-vergara-823b15351) 
