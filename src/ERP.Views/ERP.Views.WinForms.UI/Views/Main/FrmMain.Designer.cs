@@ -99,7 +99,7 @@
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(1366, 34);
+            pnlTitle.Size = new Size(1360, 34);
             pnlTitle.TabIndex = 0;
             // 
             // btnMinimize
@@ -109,7 +109,7 @@
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
             btnMinimize.ForeColor = Color.Black;
-            btnMinimize.Location = new Point(1320, 0);
+            btnMinimize.Location = new Point(1314, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(23, 34);
@@ -124,7 +124,7 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(1343, 0);
+            btnClose.Location = new Point(1337, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 34);
@@ -138,7 +138,7 @@
             lblTitle.AutoSize = true;
             lblTitle.FlatStyle = FlatStyle.Flat;
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(12, 9);
+            lblTitle.Location = new Point(9, 9);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(178, 15);
             lblTitle.TabIndex = 7;
@@ -148,7 +148,7 @@
             // 
             lblModulePath.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             lblModulePath.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblModulePath.Location = new Point(511, 1);
+            lblModulePath.Location = new Point(508, 1);
             lblModulePath.Margin = new Padding(4);
             lblModulePath.Name = "lblModulePath";
             lblModulePath.Padding = new Padding(4);
@@ -163,7 +163,7 @@
             mnuMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
             mnuMain.Location = new Point(0, 34);
             mnuMain.Name = "mnuMain";
-            mnuMain.Size = new Size(1366, 24);
+            mnuMain.Size = new Size(1360, 24);
             mnuMain.TabIndex = 1;
             mnuMain.Text = "menuStrip1";
             // 
@@ -185,7 +185,7 @@
             statusBar.BackColor = Color.Silver;
             statusBar.Location = new Point(0, 746);
             statusBar.Name = "statusBar";
-            statusBar.Size = new Size(1366, 22);
+            statusBar.Size = new Size(1360, 22);
             statusBar.TabIndex = 2;
             statusBar.Text = "statusStrip1";
             // 
@@ -503,7 +503,7 @@
             pnlDashboard.Location = new Point(206, 58);
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.Padding = new Padding(20);
-            pnlDashboard.Size = new Size(1160, 688);
+            pnlDashboard.Size = new Size(1154, 688);
             pnlDashboard.TabIndex = 0;
             // 
             // flowLayoutPanel3
@@ -513,11 +513,12 @@
             flowLayoutPanel3.Location = new Point(147, 396);
             flowLayoutPanel3.Name = "flowLayoutPanel3";
             flowLayoutPanel3.Padding = new Padding(15, 20, 5, 5);
-            flowLayoutPanel3.Size = new Size(777, 153);
+            flowLayoutPanel3.Size = new Size(771, 153);
             flowLayoutPanel3.TabIndex = 21;
             // 
             // icardConfig1
             // 
+            icardConfig1.BackColor = Color.Transparent;
             icardConfig1.Enabled = false;
             icardConfig1.Location = new Point(29, 20);
             icardConfig1.Margin = new Padding(14, 0, 25, 15);
@@ -535,11 +536,12 @@
             flowLayoutPanel4.Location = new Point(147, 231);
             flowLayoutPanel4.Name = "flowLayoutPanel4";
             flowLayoutPanel4.Padding = new Padding(15, 20, 5, 5);
-            flowLayoutPanel4.Size = new Size(777, 153);
+            flowLayoutPanel4.Size = new Size(771, 153);
             flowLayoutPanel4.TabIndex = 20;
             // 
             // icardOrder1
             // 
+            icardOrder1.BackColor = Color.Transparent;
             icardOrder1.Enabled = false;
             icardOrder1.Location = new Point(29, 20);
             icardOrder1.Margin = new Padding(14, 0, 25, 15);
@@ -549,6 +551,7 @@
             // 
             // icardDeliveryNote1
             // 
+            icardDeliveryNote1.BackColor = Color.Transparent;
             icardDeliveryNote1.Enabled = false;
             icardDeliveryNote1.Location = new Point(172, 20);
             icardDeliveryNote1.Margin = new Padding(14, 0, 25, 15);
@@ -558,6 +561,7 @@
             // 
             // icardBill1
             // 
+            icardBill1.BackColor = Color.Transparent;
             icardBill1.Enabled = false;
             icardBill1.Location = new Point(315, 20);
             icardBill1.Margin = new Padding(14, 0, 25, 15);
@@ -574,11 +578,12 @@
             flpAdmin.Location = new Point(148, 65);
             flpAdmin.Name = "flpAdmin";
             flpAdmin.Padding = new Padding(15, 20, 5, 5);
-            flpAdmin.Size = new Size(777, 153);
+            flpAdmin.Size = new Size(771, 153);
             flpAdmin.TabIndex = 19;
             // 
             // icardUser
             // 
+            icardUser.BackColor = Color.Transparent;
             icardUser.Location = new Point(29, 20);
             icardUser.Margin = new Padding(14, 0, 25, 15);
             icardUser.Name = "icardUser";
@@ -587,6 +592,7 @@
             // 
             // icardRoles
             // 
+            icardRoles.BackColor = Color.Transparent;
             icardRoles.Location = new Point(172, 20);
             icardRoles.Margin = new Padding(14, 0, 25, 15);
             icardRoles.Name = "icardRoles";
@@ -595,6 +601,7 @@
             // 
             // icardBussiness
             // 
+            icardBussiness.BackColor = Color.Transparent;
             icardBussiness.Enabled = false;
             icardBussiness.Location = new Point(315, 20);
             icardBussiness.Margin = new Padding(14, 0, 25, 15);
@@ -608,7 +615,7 @@
             lblSep003.BackColor = Color.DarkGray;
             lblSep003.Location = new Point(38, 392);
             lblSep003.Name = "lblSep003";
-            lblSep003.Size = new Size(886, 1);
+            lblSep003.Size = new Size(880, 1);
             lblSep003.TabIndex = 18;
             // 
             // lbl003
@@ -630,7 +637,7 @@
             lblSep002.BackColor = Color.DarkGray;
             lblSep002.Location = new Point(38, 226);
             lblSep002.Name = "lblSep002";
-            lblSep002.Size = new Size(886, 1);
+            lblSep002.Size = new Size(880, 1);
             lblSep002.TabIndex = 16;
             // 
             // lbl002
@@ -651,7 +658,7 @@
             lblSep001.BackColor = Color.DarkGray;
             lblSep001.Location = new Point(40, 61);
             lblSep001.Name = "lblSep001";
-            lblSep001.Size = new Size(886, 1);
+            lblSep001.Size = new Size(880, 1);
             lblSep001.TabIndex = 14;
             // 
             // lbl01
@@ -673,7 +680,7 @@
             pnlWindows.Controls.Add(btnDashboard);
             pnlWindows.Controls.Add(flpNavigation);
             pnlWindows.Dock = DockStyle.Right;
-            pnlWindows.Location = new Point(1222, 58);
+            pnlWindows.Location = new Point(1216, 58);
             pnlWindows.Name = "pnlWindows";
             pnlWindows.Size = new Size(144, 688);
             pnlWindows.TabIndex = 20;
@@ -693,10 +700,10 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
+            BackColor = Color.FromArgb(220, 227, 236);
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1366, 768);
+            ClientSize = new Size(1360, 768);
             Controls.Add(pnlWindows);
             Controls.Add(pnlDashboard);
             Controls.Add(pnlMenu);

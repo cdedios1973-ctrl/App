@@ -1,16 +1,13 @@
-﻿using ERP.Application.Modules.Rol;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+//using ERP.Views.WinForms.UI.Helper;
+using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Users
 {
@@ -28,15 +25,15 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public long UserId { get; set; } = 0;
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string User_Name { get; set; } = string.Empty;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Surname { get; set; } = string.Empty;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Address { get; set; } = string.Empty;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string CountryIdentity { get; set; } = string.Empty;
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public long SelectedRoleId { get; set; }
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)] 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool IsActive { get; set; }
 
 
@@ -79,7 +76,12 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             flpUsers.AutoScroll = true;
         }
 
-        private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
+        //private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
+        private void OnControlLoad(object? sender, EventArgs e) 
+        {
+            //UIHelper.RoundControl(this, 20);
+            ViewLoaded?.Invoke(this, EventArgs.Empty);
+        } 
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
         private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
 
@@ -87,6 +89,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         {
             ViewClosed?.Invoke(this, EventArgs.Empty);
             this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
+            this.Load -= OnControlLoad;
         }
 
         private void OnBtnInsertClick(object? sender, EventArgs e)

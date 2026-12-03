@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Threading;
 using System.Windows.Forms;
 
+using ERP.Views.WinForms.UI.Helper;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 
 namespace ERP.Views.WinForms.UI.Views.SystemMonitor;
@@ -22,6 +23,8 @@ public partial class FrmSystemMonitor : Form, ISystemMonitorView
         this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
         txtSystemMonitor.ReadOnly = true;
         txtSystemMonitor.Enabled = true;
+
+        UIHelper.RoundControl(this, 20);
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

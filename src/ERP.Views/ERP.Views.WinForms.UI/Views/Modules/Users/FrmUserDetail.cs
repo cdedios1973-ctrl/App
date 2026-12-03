@@ -1,15 +1,6 @@
 ﻿using ERP.Application.Modules.Rol;
 using ERP.Views.Presenter.Modules.Users;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml.Linq;
+using ERP.Views.WinForms.UI.Helper;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Users
 {
@@ -26,6 +17,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this._parentView = parentView ?? throw new ArgumentNullException(nameof(parentView));
         }
 
+        private void FrmUserDetail_Load(object? sender, EventArgs e)
+        {
+            UIHelper.RoundControl(this, 20);
+        }
+
         public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this(parentView)
         {
             this.InitializeForm();
@@ -34,6 +30,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         private void InitializeForm()
         {
+            this.Load += FrmUserDetail_Load;
+
             this.cboRol.DisplayMember = "Name";
             this.cboRol.ValueMember = "Id";
 
@@ -57,6 +55,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         private void FrmUserDetail_FormClosed(object? sender, FormClosedEventArgs e)
         {
+            this.Load -= FrmUserDetail_Load;
             this.btnSave.Click -= btnSave_Click;
             this.btnDelete.Click -= btnDelete_Click;
             this.btnClose.Click -= btnClose_Click;

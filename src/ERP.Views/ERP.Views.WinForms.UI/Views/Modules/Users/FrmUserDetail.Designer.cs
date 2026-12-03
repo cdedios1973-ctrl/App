@@ -34,6 +34,7 @@
             txtCountryIdentity = new TextBox();
             chkUserActive = new CheckBox();
             pnlActions = new Panel();
+            lblDocs = new Label();
             btnClose = new Button();
             btnSave = new Button();
             btnDelete = new Button();
@@ -50,7 +51,7 @@
             pbIcon = new PictureBox();
             label1 = new Label();
             pnlDocs = new Panel();
-            lblDocs = new Label();
+            label2 = new Label();
             pnlDetail.SuspendLayout();
             pnlActions.SuspendLayout();
             pnlHeader.SuspendLayout();
@@ -60,7 +61,6 @@
             // 
             // pnlDetail
             // 
-            pnlDetail.BorderStyle = BorderStyle.FixedSingle;
             pnlDetail.Controls.Add(txtId);
             pnlDetail.Controls.Add(lblId);
             pnlDetail.Controls.Add(txtCountryIdentity);
@@ -78,7 +78,7 @@
             pnlDetail.Dock = DockStyle.Fill;
             pnlDetail.Location = new Point(0, 36);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(676, 394);
+            pnlDetail.Size = new Size(676, 370);
             pnlDetail.TabIndex = 25;
             // 
             // txtId
@@ -122,7 +122,7 @@
             chkUserActive.CheckState = CheckState.Checked;
             chkUserActive.FlatStyle = FlatStyle.Flat;
             chkUserActive.Font = new Font("Segoe UI", 9.75F);
-            chkUserActive.Location = new Point(465, 19);
+            chkUserActive.Location = new Point(467, 19);
             chkUserActive.Name = "chkUserActive";
             chkUserActive.Size = new Size(120, 25);
             chkUserActive.TabIndex = 5;
@@ -133,15 +133,31 @@
             // pnlActions
             // 
             pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlActions.Controls.Add(lblDocs);
             pnlActions.Controls.Add(btnClose);
             pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
-            pnlActions.Location = new Point(185, 285);
+            pnlActions.Location = new Point(62, 285);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
-            pnlActions.Size = new Size(415, 38);
+            pnlActions.Size = new Size(540, 38);
             pnlActions.TabIndex = 41;
+            // 
+            // lblDocs
+            // 
+            lblDocs.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblDocs.BackColor = Color.Transparent;
+            lblDocs.Cursor = Cursors.Hand;
+            lblDocs.FlatStyle = FlatStyle.Flat;
+            lblDocs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDocs.ForeColor = Color.FromArgb(64, 64, 64);
+            lblDocs.Location = new Point(3, 8);
+            lblDocs.Name = "lblDocs";
+            lblDocs.Size = new Size(127, 23);
+            lblDocs.TabIndex = 8;
+            lblDocs.Text = "📁 Documentos";
+            lblDocs.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // btnClose
             // 
@@ -152,7 +168,7 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 9.75F);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(290, 4);
+            btnClose.Location = new Point(415, 4);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(110, 31);
             btnClose.TabIndex = 33;
@@ -169,7 +185,7 @@
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.75F);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(4, 3);
+            btnSave.Location = new Point(160, 4);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(110, 31);
             btnSave.TabIndex = 6;
@@ -186,7 +202,7 @@
             btnDelete.FlatStyle = FlatStyle.Flat;
             btnDelete.Font = new Font("Segoe UI", 9.75F);
             btnDelete.ForeColor = Color.Black;
-            btnDelete.Location = new Point(120, 4);
+            btnDelete.Location = new Point(276, 4);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(110, 31);
             btnDelete.TabIndex = 7;
@@ -231,7 +247,7 @@
             txtSurname.Font = new Font("Segoe UI", 9.75F);
             txtSurname.Location = new Point(185, 152);
             txtSurname.Name = "txtSurname";
-            txtSurname.Size = new Size(400, 25);
+            txtSurname.Size = new Size(402, 25);
             txtSurname.TabIndex = 2;
             // 
             // txtName
@@ -250,7 +266,7 @@
             txtAddress.Font = new Font("Segoe UI", 9.75F);
             txtAddress.Location = new Point(185, 196);
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(400, 25);
+            txtAddress.Size = new Size(402, 25);
             txtAddress.TabIndex = 3;
             // 
             // cboRol
@@ -288,7 +304,6 @@
             // pnlHeader
             // 
             pnlHeader.BackColor = Color.FromArgb(200, 200, 200);
-            pnlHeader.BorderStyle = BorderStyle.FixedSingle;
             pnlHeader.Controls.Add(pbIcon);
             pnlHeader.Controls.Add(label1);
             pnlHeader.Dock = DockStyle.Top;
@@ -300,7 +315,7 @@
             // pbIcon
             // 
             pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(11, 1);
+            pbIcon.Location = new Point(12, 3);
             pbIcon.Name = "pbIcon";
             pbIcon.Size = new Size(23, 30);
             pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -313,42 +328,35 @@
             label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             label1.Location = new Point(59, 7);
             label1.Name = "label1";
-            label1.Size = new Size(541, 23);
+            label1.Size = new Size(543, 23);
             label1.TabIndex = 0;
-            label1.Text = "Detalles del Usuari@";
+            label1.Text = "Ficha de Usuari@";
             label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlDocs
             // 
-            pnlDocs.BorderStyle = BorderStyle.FixedSingle;
-            pnlDocs.Controls.Add(lblDocs);
+            pnlDocs.Controls.Add(label2);
             pnlDocs.Dock = DockStyle.Bottom;
-            pnlDocs.Location = new Point(0, 388);
+            pnlDocs.Location = new Point(0, 365);
             pnlDocs.Name = "pnlDocs";
-            pnlDocs.Size = new Size(676, 42);
+            pnlDocs.Size = new Size(676, 41);
             pnlDocs.TabIndex = 100;
             // 
-            // lblDocs
+            // label2
             // 
-            lblDocs.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lblDocs.BackColor = Color.Transparent;
-            lblDocs.Cursor = Cursors.Hand;
-            lblDocs.FlatStyle = FlatStyle.Flat;
-            lblDocs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDocs.ForeColor = Color.FromArgb(64, 64, 64);
-            lblDocs.Location = new Point(11, 9);
-            lblDocs.Name = "lblDocs";
-            lblDocs.Size = new Size(125, 23);
-            lblDocs.TabIndex = 8;
-            lblDocs.Text = "📁 Documentos";
-            lblDocs.TextAlign = ContentAlignment.MiddleLeft;
+            label2.AutoSize = true;
+            label2.Location = new Point(66, 12);
+            label2.Name = "label2";
+            label2.Size = new Size(149, 15);
+            label2.TabIndex = 0;
+            label2.Text = "Sin Documentos asociados";
             // 
             // FrmUserDetail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 242, 242);
-            ClientSize = new Size(676, 430);
+            ClientSize = new Size(676, 406);
             Controls.Add(pnlDocs);
             Controls.Add(pnlDetail);
             Controls.Add(pnlHeader);
@@ -362,6 +370,7 @@
             pnlHeader.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlDocs.ResumeLayout(false);
+            pnlDocs.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -390,5 +399,6 @@
         private PictureBox pbIcon;
         private Panel pnlDocs;
         private Label lblDocs;
+        private Label label2;
     }
 }

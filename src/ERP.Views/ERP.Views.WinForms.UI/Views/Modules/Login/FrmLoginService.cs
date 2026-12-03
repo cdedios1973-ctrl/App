@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
+using ERP.Views.WinForms.UI.Helper;
 using ERP.Views.Presenter.Modules.Login;
 
 namespace ERP.Views.WinForms.UI;
@@ -33,6 +34,9 @@ public partial class FrmLoginService : Form, ILoginServiceView
         this.pnlTitle.MouseDown += pnlTitle_MouseDown;
         this.pnlTitle.MouseMove += pnlTitle_MouseMove;
         this.pnlTitle.MouseUp += pnlTitle_MouseUp;
+
+        UIHelper.RoundControl(this, 20);
+
     }
 
     private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)

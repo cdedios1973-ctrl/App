@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+
+using ERP.Views.WinForms.UI.Helper;
 using ERP.Views.Presenter.Modules.Main;
 
 namespace ERP.Views.WinForms.UI.Views.Main;
@@ -39,6 +41,8 @@ public partial class FrmMain : Form, IMainView
         btnUsers.Click += (s, e) => OpenModuleRequested?.Invoke(this, "USERS");
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
+
+        UIHelper.RoundControl(this, 20);
 
         BindModuleCard(icardUser, "USERS");
         BindModuleCard(icardRoles, "ROLES");

@@ -54,8 +54,8 @@
             lblSubtitle.BackColor = Color.FromArgb(224, 224, 224);
             lblSubtitle.Dock = DockStyle.Bottom;
             lblSubtitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblSubtitle.ForeColor = Color.Gray;
-            lblSubtitle.Location = new Point(0, 97);
+            lblSubtitle.ForeColor = Color.FromArgb(64, 64, 64);
+            lblSubtitle.Location = new Point(0, 93);
             lblSubtitle.Name = "lblSubtitle";
             lblSubtitle.Size = new Size(104, 25);
             lblSubtitle.TabIndex = 12;
@@ -64,6 +64,7 @@
             // 
             // lblTitle
             // 
+            lblTitle.BackColor = Color.FromArgb(224, 224, 224);
             lblTitle.Dock = DockStyle.Top;
             lblTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTitle.Location = new Point(0, 68);
@@ -76,7 +77,7 @@
             // 
             // picIcon
             // 
-            picIcon.BackColor = Color.White;
+            picIcon.BackColor = Color.Transparent;
             picIcon.Dock = DockStyle.Top;
             picIcon.Image = (Image)resources.GetObject("picIcon.Image");
             picIcon.Location = new Point(0, 0);
@@ -91,13 +92,14 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Transparent;
             Controls.Add(label1);
             Controls.Add(lblSubtitle);
             Controls.Add(lblTitle);
             Controls.Add(picIcon);
             Margin = new Padding(14, 0, 25, 15);
             Name = "icardOrder";
-            Size = new Size(104, 122);
+            Size = new Size(104, 118);
             ((System.ComponentModel.ISupportInitialize)picIcon).EndInit();
             ResumeLayout(false);
         }

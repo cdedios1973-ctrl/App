@@ -129,9 +129,19 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="$this.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACUAAAAhCAYAAABeD2IVAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAADxJREFUWEftziEBACAQADH6J4Y3UGEScWJ+a5+5vymlSqlSqpQqpUqpUqqUKqVK
-        qVKqlCqlSqlSqpSZ+wBA6awh9FhPzwAAAABJRU5ErkJggg==
+        Qk3WAgAAAAAAADYAAAAoAAAAEgAAAAwAAAABABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7OPc7OPc
+        7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPcAADs49zs49zs49zs
+        49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49wAAOzj3Ozj3Ozj3Ozj3Ozj
+        3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3AAA7OPc7OPc7OPc7OPc7OPc7OPc
+        7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPcAADs49zs49zs49zs49zs49zs49zs49zs
+        49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49wAAOzj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj
+        3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3AAA7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc
+        7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPcAADs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs
+        49zs49zs49zs49zs49zs49zs49wAAOzj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj
+        3Ozj3Ozj3Ozj3Ozj3Ozj3AAA7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc7OPc
+        7OPc7OPc7OPc7OPcAADs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs49zs
+        49zs49zs49wAAOzj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj3Ozj
+        3Ozj3AAA
 </value>
   </data>
 </root>
