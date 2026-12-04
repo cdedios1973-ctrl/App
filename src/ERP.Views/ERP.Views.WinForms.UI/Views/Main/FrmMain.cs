@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 
 using ERP.Views.WinForms.UI.Helper;
+using ERP.Views.WinForms.UI.Views.Modules.Scanner; // <---
 using ERP.Views.Presenter.Modules.Main;
 
 namespace ERP.Views.WinForms.UI.Views.Main;
@@ -32,6 +33,8 @@ public partial class FrmMain : Form, IMainView
         btnClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
         tsmClose.Click += (s, e) => CloseApplicationRequested?.Invoke(this, EventArgs.Empty);
         FormClosed += FrmMain_FormClosed;
+        // TODO : Presenter
+        tsmScanner.Click += OpenScannerWindow;
 
         // 2. Sincronización automática cuando cambia el hijo MDI activo
         MdiChildActivate += OnMdiChildActivated;
@@ -47,6 +50,15 @@ public partial class FrmMain : Form, IMainView
         BindModuleCard(icardUser, "USERS");
         BindModuleCard(icardRoles, "ROLES");
         BindModuleCard(icardBussiness, "COMPANY");
+    }
+
+    // TODO : Crear su presenter, esto es demo
+    private void OpenScannerWindow(object? sender, EventArgs e)
+    {
+        this.tsmScanner.Enabled = false;
+        var scanner = new FrmFolderWatcher(this);
+        scanner.FormClosed += (s, args) => this.tsmScanner.Enabled = true;
+        scanner.Show();
     }
 
     // =========================================================================
@@ -107,6 +119,7 @@ public partial class FrmMain : Form, IMainView
         }
     }
 
+    /*
     private void btnCerrarModulo_Click(object? sender, EventArgs e)
     {
         if (ActiveMdiChild?.Tag is string activeKey)
@@ -114,6 +127,7 @@ public partial class FrmMain : Form, IMainView
             CloseModuleRequested?.Invoke(this, activeKey);
         }
     }
+    */
 
     private Control CreateNavigationTab(string moduleKey, bool isActive)
     {
@@ -180,6 +194,7 @@ public partial class FrmMain : Form, IMainView
 
     private void FrmMain_FormClosed(object? sender, FormClosedEventArgs e)
     {
+        this.tsmScanner.Click -= OpenScannerWindow;
         pnlTitle.MouseDown -= pnlTitle_MouseDown;
         pnlTitle.MouseMove -= pnlTitle_MouseMove;
         pnlTitle.MouseUp -= pnlTitle_MouseUp;
@@ -207,4 +222,5 @@ public partial class FrmMain : Form, IMainView
     private void pnlTitle_MouseUp(object? sender, MouseEventArgs e) => _moving = false;
 
     #endregion
+
 }

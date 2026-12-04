@@ -76,6 +76,7 @@
             lbl01 = new Label();
             pnlWindows = new Panel();
             btnWindows = new Button();
+            tsmScanner = new ToolStripMenuItem();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -169,7 +170,7 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { tsmClose });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { tsmScanner, tsmClose });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(75, 20);
             fileToolStripMenuItem.Text = "&Aplicación";
@@ -177,7 +178,7 @@
             // tsmClose
             // 
             tsmClose.Name = "tsmClose";
-            tsmClose.Size = new Size(106, 22);
+            tsmClose.Size = new Size(181, 22);
             tsmClose.Text = "&Cerrar";
             // 
             // statusBar
@@ -696,6 +697,12 @@
             btnWindows.Text = "<<";
             btnWindows.UseVisualStyleBackColor = false;
             // 
+            // tsmScanner
+            // 
+            tsmScanner.Name = "tsmScanner";
+            tsmScanner.Size = new Size(181, 22);
+            tsmScanner.Text = "&Sistema de escanner";
+            // 
             // FrmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -784,5 +791,6 @@
         private Button button3;
         private Panel pnlWindows;
         private Button btnWindows;
+        private ToolStripMenuItem tsmScanner;
     }
 }
