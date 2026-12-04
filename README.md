@@ -6,9 +6,9 @@
 
 ## 🎯 Enfoque del proyecto
 
-Llevo desarrollando software de gestión empresarial desde **antes del año 2000** a lo largo de distintas generaciones de tecnologías.**
+Llevo desarrollando software de gestión empresarial desde **antes del año 2000** a lo largo de distintas generaciones tecnologicas.**
 
-Este repositorio es una base de ERP construida desde cero en **.NET 9**. El objetivo es mostrar cómo una aplicación de escritorio clásica (WinForms MDI) puede estructurarse con rigor arquitectónico, sin acoplar la interfaz a la base de datos y respaldada por pruebas automatizadas.
+Este repositorio es una base de ERP construida desde cero en **.NET 9**. El objetivo es mostrar una aplicación de escritorio clásica (WinForms MDI) autocontenida.
 
 ---
 
@@ -20,7 +20,7 @@ Este repositorio es una base de ERP construida desde cero en **.NET 9**. El obje
 
 ## 🏗️ Arquitectura y estructura
 
-En lugar de mezclar lógica de negocio dentro de los eventos de los formularios, la solución está dividida en **9 proyectos modulares** siguiendo **Clean Architecture** y el patrón **Model-View-Presenter (MVP)**:
+La solución está dividida en **9 proyectos modulares** siguiendo **Clean Architecture** y el patrón **Model-View-Presenter (MVP)**:
 
 ```text
 ├── Core/
@@ -49,10 +49,7 @@ En lugar de mezclar lógica de negocio dentro de los eventos de los formularios,
 
 ## 🤝 Contacto
 
-Me gusta aportar **orden, arquitectura limpia y fiabilidad** a proyectos .NET, cuidando tanto la calidad técnica como el buen ambiente y la colaboración en el equipo.
-
-**Abierto a oportunidades como Desarrollador Senior / Tech Lead .NET (preferiblemente presencial).**
-
+**Abierto a oportunidades como Desarrollador C# .NET (preferiblemente presencial).**
 
 *   **LinkedIn:** [Carlos De Dios Vergara](https://www.linkedin.com/in/carlos-de-dios-vergara-823b15351) 
 *   **Email:** cdedios1973@gmail.com
