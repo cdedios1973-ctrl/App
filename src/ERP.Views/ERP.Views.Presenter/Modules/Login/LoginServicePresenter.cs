@@ -10,14 +10,15 @@ namespace ERP.Views.Presenter.Modules.Login;
 
 internal sealed class LoginServicePresenter
 {
-    private readonly IEnvironmentContext _environmentContext;
     private readonly ILoginServiceView _view;
     private readonly ILoginService _loginService;
     public event EventHandler? SystemLoginSuccess;
 
     public LoginServicePresenter(IEnvironmentContext environmentContext, ILoginServiceView view, ILoginService loginservice)
     { 
-        this._environmentContext = environmentContext ?? throw new ArgumentNullException(nameof(environmentContext));
+        if (string.IsNullOrWhiteSpace(environmentContext.GetMachineIdentity()))
+            throw new UnauthorizedAccessException(nameof(environmentContext));
+
         this._view = view ?? throw new ArgumentNullException(nameof(view));
         this._loginService = loginservice ?? throw new ArgumentNullException(nameof(loginservice));
 

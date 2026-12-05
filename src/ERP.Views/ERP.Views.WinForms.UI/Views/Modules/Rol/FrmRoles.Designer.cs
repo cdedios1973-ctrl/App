@@ -114,14 +114,9 @@
         #endregion
 
         private Panel pnlContainer;
-        private TextBox txtSearch;
-        private Label lblSep001;
         private FlowLayoutPanel flpRoles;
         private Panel pnlList;
-        private Controls.ItemCards.IcardUser icardUser1;
         private Button btnInsert;
         private Controls.ItemCards.Admin.icardRoles icardRoles1;
-        private Label lblSearch;
-        private Button btnFilter;
     }
 }

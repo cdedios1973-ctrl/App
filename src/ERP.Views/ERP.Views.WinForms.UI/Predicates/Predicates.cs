@@ -1,10 +1,5 @@
 
-/* Ejemplos de predicados, de momento ya no los necesito
-using System;
-
-using App.Definitions.DTO;
-using App.Definitions.Entity;
-
+/*
 namespace App.Definitions.Predicates
 {
 

@@ -2,18 +2,6 @@
 using System.Xml;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Infrastructure.Services.Interfaces;
-// ============================================================================
-// REFACTORING LOG & ROADMAP
-// ============================================================================
-// DONE : Modificar AppXmlReader, implementar parammetro keyToSearch para ganar flexibilidad.
-// DONE : Despues del cambio del servicio de rutas, tengo que buscar en la lista de rutas de aplicacion por delegado.
-// DONE : Actualmente se está apuntando a un archivo fisico estatico en el disco.//
-// TODO : El nombre del archivo es estatico.
-// DONE : Al igual que el servicio de rutas este proceso se tiene que lanzar al inicio de la aplicacion, no hay rutas dinamicas al vuelo, solo se lee una vez
-//
-// TODO : Aplicar seguridad de Windows (System.Security.Principal) (Es prioritario, despues del inicio de aplicacion)
-// TODO : (Pospuesto) Podria usar streamreader en el xmldoc.Load(filepatth) 
-// ============================================================================
 
 namespace ERP.Infrastructure.Services.Reader;
 
@@ -35,7 +23,7 @@ internal sealed class AppXmlReader : IAppXmlReader
     public string GetValueByKey(string keyToSearch)
     {
         if (string.IsNullOrEmpty(keyToSearch))
-            throw new ArgumentException(MISSING_KEY, "Key");
+            throw new ArgumentException(MISSING_KEY, keyToSearch);
 
         string xmlPath = this._storageConfig.LocalXMLPath;
         string fileName = Path.Combine(xmlPath, "config.xml");
@@ -62,7 +50,7 @@ internal sealed class AppXmlReader : IAppXmlReader
         return value;
     }
 
-    private string GetAttributeValue(XmlAttribute? attribute)
+    private static string GetAttributeValue(XmlAttribute? attribute)
     {
         if (attribute == null)
             throw new ArgumentNullException(nameof(attribute));

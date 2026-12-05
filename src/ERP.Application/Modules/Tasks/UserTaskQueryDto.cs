@@ -1,5 +1,4 @@
 ﻿using System;
-//using System.Text.Json.Serialization;
 
 /// <summary>
 /// DTO resultante del JOIN entre UserTask, User y Task. Es una vista
@@ -7,7 +6,8 @@
 /// </summary>
 namespace ERP.Application.Modules.Tasks;
 
-//[Serializable()] // TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
+// TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
+//[Serializable()]
 public sealed record class UserTaskQueryDto
 {
     public long Id { get; init; } = 0;

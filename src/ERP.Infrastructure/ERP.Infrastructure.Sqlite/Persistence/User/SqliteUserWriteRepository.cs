@@ -63,7 +63,6 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     {
         ArgumentNullException.ThrowIfNull(user);
 
-        //CountryIdentity = @CountryIdentity,
         const string sqlUpdate = """
             UPDATE User 
             SET Name = @Name, Surname = @Surname, Address = @Address, 
@@ -82,7 +81,6 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         command.Parameters.Add("@Name", SqliteType.Text).Value = user.Name;
         command.Parameters.Add("@Surname", SqliteType.Text).Value = user.Surname;
         command.Parameters.Add("@Address", SqliteType.Text).Value = user.Address;
-        //command.Parameters.Add("@CountryIdentity", SqliteType.Text).Value = user.CountryIdentity;
         command.Parameters.Add("@Fk_Role", SqliteType.Integer).Value = user.Fk_Role;
         command.Parameters.Add("@IsActive", SqliteType.Integer).Value = user.IsActive ? 1 : 0;
 

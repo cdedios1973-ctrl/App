@@ -12,7 +12,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 {
     private readonly IDatabaseConfig _databaseConfig;
     private readonly IEnvironmentContext _environmentContext;
-    private IAppStatusNotifier _statusNotifier;
+    private readonly IAppStatusNotifier _statusNotifier;
 
     public SqLiteDbInstaller(IDatabaseConfig databaseConfig, IEnvironmentContext environmentContext, IAppStatusNotifier statusNotifier)
     {
@@ -27,7 +27,8 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
         if (string.IsNullOrEmpty(this._environmentContext.GetMachineIdentity()))
             throw new UnauthorizedAccessException(nameof(this._environmentContext));
 
-        ArgumentException.ThrowIfNullOrWhiteSpace(fullPath);
+        if(string.IsNullOrWhiteSpace(fullPath))
+            throw new ArgumentNullException(nameof(fullPath));
 
         try
         {
@@ -52,10 +53,10 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
                 ("UserTasks", ReadResourceScript("004_Table_UserTasks.sql"))
             };
             
-            Populate(schemas,"Table",connection, transaction);
+            Populate(schemas, connection, transaction);
 
             // TODO : WARNING : Quitar 'machineId' y el replace (junto al sql seed) si se quiere hacer con un seed personalizado y seguro 
-            string machineId = this._environmentContext.GetMachineIdentity();
+            string? machineId = this._environmentContext.GetMachineIdentity();
             var tableData = new List<(string Nombre, string Sql)>
             {
                 ("SeedRoles", ReadResourceScript("100_Roles_Seed.sql")),
@@ -64,7 +65,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
                 .Replace("{{CURRENT_MACHINE}}", machineId, StringComparison.Ordinal))
             };
 
-            Populate(tableData, "Seed", connection, transaction);
+            Populate(tableData, connection, transaction);
 
             transaction.Commit();
 
@@ -96,7 +97,7 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
         return reader.ReadToEnd();
     }
 
-    private static void Populate(List<(string, string)> data, string title, SqliteConnection connection, SqliteTransaction transaction)
+    private static void Populate(List<(string, string)> data, SqliteConnection connection, SqliteTransaction transaction)
     {
         if (data.Count > 0)
         {

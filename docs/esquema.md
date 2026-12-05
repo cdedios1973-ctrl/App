@@ -1,4 +1,4 @@
-﻿# 📂 Arquitectura de la Solución (TestApp)
+# 📂 Arquitectura de la Solución (TestApp)
 
 Diagrama de dependencias y responsabilidades de los ensamblados en el proyecto.
 

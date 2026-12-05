@@ -27,7 +27,7 @@ internal static class Program
             // --> Crear el contenedor de servicios <--
             var services = new ServiceCollection();
             
-            services.AddInfrastructure(); //new ApplicationStart(services).Initialize();
+            services.AddInfrastructure();
 
             // Formulario : Login
             services.AddScoped<FrmLoginService>();
@@ -59,7 +59,7 @@ internal static class Program
             var serviceProvider = services.BuildServiceProvider();
 
             // Arranca el motor de Windows Forms
-            System.Windows.Forms.Application.Run(new ERPManager(serviceProvider));
+            System.Windows.Forms.Application.Run(new ErpManager(serviceProvider));
         }
         catch (Exception ex)
         {

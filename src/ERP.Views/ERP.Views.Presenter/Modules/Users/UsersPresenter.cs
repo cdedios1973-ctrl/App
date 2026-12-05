@@ -77,7 +77,7 @@ public sealed class UsersPresenter
         }
         catch (Exception ex)
         {
-            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+            this._view.DisplayErrors([$"Error inesperado: {ex.Message}"]);
         }
     }
 

@@ -5,6 +5,6 @@ namespace ERP.Application.Authentication.Repository;
 
 public interface IAuthUserReadRepository
 {
-    public AuthUserDto? Find(UserLoginQueryDto dto);
+    public AuthUserDto? Find(UserLoginQueryDto userToLogin);
 
 }

@@ -6,7 +6,7 @@
 
 using ERP.Domain.Interfaces.Authentication;
 
-namespace ERP.Application.Authentication;
+namespace ERP.Application.Authentication.Auth;
 
 public sealed class SessionContext : ISessionContext
 {

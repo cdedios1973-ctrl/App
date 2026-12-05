@@ -31,17 +31,15 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
             this.Parent = parent;
             this.BringToFront();
             
-            // TODO : Crear el presenter.
+            // TODO : Crear el presenter. Implementar el watcher en la carpeta
             this.SetFiles(TestCurrentVindow());
         }
 
-        private List<string>? TestCurrentVindow()
+        private static List<string>? TestCurrentVindow()
         {
             return new List<string> { "archivo1.txt", "archivo2.txt", "archivo3.txt" };
         }
 
-        // TODO : Presenter con la lista de archivos, crear clase con los datos.
-        // TODO : Vigilar la cola de archivos .
         public void SetFiles(List<string>? files)
         {
             flpFiles.SuspendLayout();
@@ -84,7 +82,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
             return lbl;
         }
 
-        private void ShowUserDetail(string file) 
+        private static void ShowUserDetail(string file) 
         {
             // TODO: Presenter.
             if (MessageBox.Show("Archivo : " + file, "Procesar el archivo", MessageBoxButtons.YesNo) == DialogResult.Yes)

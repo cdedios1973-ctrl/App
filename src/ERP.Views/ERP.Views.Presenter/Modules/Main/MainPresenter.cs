@@ -1,25 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Modules.Users.Service;
 
 namespace ERP.Views.Presenter.Modules.Main;
 
 public sealed class MainPresenter : IDisposable
 {
     private readonly IMainView _view;
-    private readonly IUserReadService _userReadService;
     private readonly List<string> _openedModules = new();
-
-    // Eventos hacia el Coordinador (ERPManager)
     public event EventHandler<string>? OpenModuleRequested;
     public event EventHandler<string>? ActivateModuleRequested;
     public event EventHandler<string>? CloseModuleRequested;
     public event EventHandler? MinimizeAllModulesRequested;
 
-    public MainPresenter(IMainView view, IUserReadService userReadService)
+    public MainPresenter(IMainView view)
     {
         this._view = view ?? throw new ArgumentNullException(nameof(view));
-        this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
 
         this._view.OpenModuleRequested += OnViewModuleRequested;
         this._view.CloseModuleRequested += OnViewCloseModuleRequested;

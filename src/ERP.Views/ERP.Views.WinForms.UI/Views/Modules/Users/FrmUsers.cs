@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
 
-//using ERP.Views.WinForms.UI.Helper;
 using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
@@ -76,10 +75,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             flpUsers.AutoScroll = true;
         }
 
-        //private void OnControlLoad(object? sender, EventArgs e) => ViewLoaded?.Invoke(this, EventArgs.Empty);
         private void OnControlLoad(object? sender, EventArgs e) 
         {
-            //UIHelper.RoundControl(this, 20);
             ViewLoaded?.Invoke(this, EventArgs.Empty);
         } 
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);

@@ -21,16 +21,16 @@ public class LoginService : ILoginService
         this._sessionContext = sessionContext;
     }
 
-    public OperationResult Execute(UserLoginQueryDto user)
+    public OperationResult Execute(UserLoginQueryDto userToLogin)
     {
         const string INCORRECT_CREDENTIALS = "Credenciales incorrectas.";
         
-        if (string.IsNullOrWhiteSpace(user.UserName) || string.IsNullOrWhiteSpace(user.Password))
+        if (string.IsNullOrWhiteSpace(userToLogin.UserName) || string.IsNullOrWhiteSpace(userToLogin.Password))
             return OperationResult.Failure("Debe rellenar los campos 'Usuario' y 'Contraseña'.");
 
-        var result = this._authRepository.Find(user);
+        var result = this._authRepository.Find(userToLogin);
 
-        if (result == null || !PasswordHasher.Verify(user.Password, result.PasswordHash) || result.MachineName != this._environmentContext.GetMachineIdentity())
+        if (result == null || !PasswordHasher.Verify(userToLogin.Password, result.PasswordHash) || result.MachineName != this._environmentContext.GetMachineIdentity())
             return OperationResult.Failure(INCORRECT_CREDENTIALS);
 
         this._sessionContext.SetUser(result.UserId, result.UserName, result.MachineName, result.Fk_Role);

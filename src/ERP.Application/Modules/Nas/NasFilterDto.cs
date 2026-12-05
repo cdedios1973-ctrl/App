@@ -6,7 +6,6 @@
 
 namespace ERP.Application.Modules.Nas;
 
-// TODO : Pendiente de revisar bien los filtros. Y permisos del usuario a que puede acceder, tiene que estar bien definido en el NAS.
 public sealed record class NasFilterDto
 {
     public string? Id { get; init; } = string.Empty;

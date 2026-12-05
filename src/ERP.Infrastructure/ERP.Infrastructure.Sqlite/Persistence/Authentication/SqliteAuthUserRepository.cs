@@ -21,14 +21,14 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
     public AuthUserDto? Find(UserLoginQueryDto userToLogin)
     {
 
-        if (string.IsNullOrWhiteSpace(_environmentContext.GetMachineIdentity()) ||
-            string.IsNullOrWhiteSpace(_environmentContext.GetCurrentUserIdentity()))
-        {
+        if (string.IsNullOrWhiteSpace(_environmentContext.GetMachineIdentity()) || string.IsNullOrWhiteSpace(_environmentContext.GetCurrentUserIdentity()))
             throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
-        }
 
-        ArgumentNullException.ThrowIfNull(userToLogin);
-        ArgumentException.ThrowIfNullOrWhiteSpace(userToLogin.UserName);
+        if (userToLogin == null)
+            throw new ArgumentNullException(nameof(userToLogin));
+
+        if ( string.IsNullOrWhiteSpace(userToLogin.UserName))
+            throw new ArgumentNullException(nameof(userToLogin));
 
         const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Fk_Role], [UserLogin].[MachineName], [UserLogin].[Password] " +
         "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[Id] " +

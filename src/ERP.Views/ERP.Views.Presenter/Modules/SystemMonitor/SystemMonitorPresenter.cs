@@ -57,7 +57,7 @@ public sealed class SystemMonitorPresenter
         }
     }
 
-    private async void InitializeDemoDatabase()
+    private async Task InitializeDemoDatabase()
     {
         if (!this._repositoryExists)
         {
@@ -85,16 +85,15 @@ public sealed class SystemMonitorPresenter
             this.InitializeDemoDatabase();
             return;
         }
+
         if ((keyData == "F2" || keyData == "Enter") && this._repositoryExists)
-        {
             SystemCheckCompleted?.Invoke(this, EventArgs.Empty);
-        }
+
         if (keyData == "F3" || keyData == "Escape")
-        {
             this._systemMonitor.CloseForm();
-            return;
-        }
+
     }
+
     private void OnCloseButtonClick(object? sender, EventArgs e)
     {
         if (this._systemMonitor.CloseFormConfirmation("¿Seguro que desea finalizar la aplicación?", "Finalizar"))

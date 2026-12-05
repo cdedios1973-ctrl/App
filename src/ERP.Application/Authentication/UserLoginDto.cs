@@ -1,5 +1,4 @@
 ﻿using System;
-//using System.Text.Json.Serialization;
 
 /// <summary>
 /// DTO de la tabla maestra 'UserLogin' (Vista).
@@ -15,7 +14,7 @@
 
 namespace ERP.Application.Authentication.Dto;
 
-//[Serializable()] // TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
+//[Serializable()] // Cambiar a [JsonSerializable] cuando se migren los serializadores
 public sealed record class UserLoginDto
 {
     public long Id { get; init; }

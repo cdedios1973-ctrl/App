@@ -14,7 +14,7 @@ public sealed class User
     private readonly string _address;
     private readonly string _countryIdentity;
     private readonly long _fk_role;
-    private readonly bool _isActive = true;
+    private readonly bool _isActive;
 
     public long Id
     { get { return this._id; } }
@@ -31,7 +31,7 @@ public sealed class User
     public bool IsActive
     { get { return this._isActive; } }
 
-    public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool isActive) 
+    public User(long id, string name, string surname, string address, string countryIdentity, long fk_role, bool isActive = true) 
     {
         this._id = id;
         this._name = name;

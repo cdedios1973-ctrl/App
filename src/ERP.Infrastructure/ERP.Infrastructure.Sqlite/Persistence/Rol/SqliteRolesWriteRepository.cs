@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using Microsoft.Data.Sqlite;
 using ERP.Application.Common.Interfaces;
 using ERP.Application.Modules.Rol.Repository;
@@ -26,11 +25,11 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// <summary>
     /// Inserta el registro de rol actual en la base de datos.
     /// </summary>
-    /// <param name="rol">La entidad Rol a insertar en la base de datos.</param>
+    /// <param name="role">La entidad Rol a insertar en la base de datos.</param>
     /// <returns>Devuelve <see langword="true"/> si la inserción y transacción tuvieron éxito; de lo contrario, <see langword="false"/>.</returns>
-    public bool Insert(Roles rol)
+    public bool Insert(Roles role)
     {
-        ArgumentNullException.ThrowIfNull(rol);
+        EnsureAuthenticated(role);
 
         const string sqlInsert = """
             INSERT INTO [Roles] (Name, Description) 
@@ -43,8 +42,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         using var transaction = connection.BeginTransaction();
         using var command = new SqliteCommand(sqlInsert, connection, transaction);
 
-        command.Parameters.Add("@Name", SqliteType.Text).Value = rol.Name;
-        command.Parameters.Add("@Description", SqliteType.Text).Value = rol.Description;
+        command.Parameters.Add("@Name", SqliteType.Text).Value = role.Name;
+        command.Parameters.Add("@Description", SqliteType.Text).Value = role.Description;
 
         long lid = Convert.ToInt64(command.ExecuteScalar());
 
@@ -58,9 +57,9 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// <summary>
     /// Modifica el registro del rol actual en la base de datos.
     /// </summary>
-    public bool Update(Roles rol)
+    public bool Update(Roles role)
     {
-        ArgumentNullException.ThrowIfNull(rol);
+        EnsureAuthenticated(role);
 
         const string sqlUpdate = """
             UPDATE [Roles] 
@@ -74,9 +73,9 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         using var transaction = connection.BeginTransaction();
         using var command = new SqliteCommand(sqlUpdate, connection, transaction);
 
-        command.Parameters.Add("@Id", SqliteType.Integer).Value = rol.Id;
-        command.Parameters.Add("@Name", SqliteType.Text).Value = rol.Name;
-        command.Parameters.Add("@Description", SqliteType.Text).Value = rol.Description;
+        command.Parameters.Add("@Id", SqliteType.Integer).Value = role.Id;
+        command.Parameters.Add("@Name", SqliteType.Text).Value = role.Name;
+        command.Parameters.Add("@Description", SqliteType.Text).Value = role.Description;
 
         bool isSuccess = command.ExecuteNonQuery() > 0;
 
@@ -89,9 +88,9 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// <summary>
     /// Elimina lógicamente el registro del rol actual en la base de datos.
     /// </summary>
-    public bool Delete(Roles rol)
+    public bool Delete(Roles role)
     {
-        ArgumentNullException.ThrowIfNull(rol);
+        EnsureAuthenticated(role);
 
         const string sqlDelete = "UPDATE [Roles] SET Active = 0 WHERE ID = @Id;";
 
@@ -101,7 +100,7 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         using var transaction = connection.BeginTransaction();
         using var command = new SqliteCommand(sqlDelete, connection, transaction);
 
-        command.Parameters.Add("@Id", SqliteType.Integer).Value = rol.Id;
+        command.Parameters.Add("@Id", SqliteType.Integer).Value = role.Id;
 
         bool isSuccess = command.ExecuteNonQuery() > 0;
 
@@ -110,4 +109,15 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
 
         return isSuccess;
     }
+
+    private void EnsureAuthenticated(Roles role)
+    {
+        if (!this._sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
+
+        if (role == null)
+            throw new ArgumentNullException(nameof(role));
+    }
+
+
 }

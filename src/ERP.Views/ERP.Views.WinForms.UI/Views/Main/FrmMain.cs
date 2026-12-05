@@ -119,16 +119,6 @@ public partial class FrmMain : Form, IMainView
         }
     }
 
-    /*
-    private void btnCerrarModulo_Click(object? sender, EventArgs e)
-    {
-        if (ActiveMdiChild?.Tag is string activeKey)
-        {
-            CloseModuleRequested?.Invoke(this, activeKey);
-        }
-    }
-    */
-
     private Control CreateNavigationTab(string moduleKey, bool isActive)
     {
         var lbl = new Label

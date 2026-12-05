@@ -7,13 +7,16 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
     public partial class FrmUserDetail : Form
     {
         private readonly IUsersView _parentView;
-        // 1. Evento en FrmUserDetail
         public event EventHandler? SaveRequested;
         public event EventHandler? DeleteRequested;
 
-        public FrmUserDetail(IUsersView parentView)
+        public FrmUserDetail()
         {
             InitializeComponent();
+        }
+
+        public FrmUserDetail(IUsersView parentView) : this()
+        {
             this._parentView = parentView ?? throw new ArgumentNullException(nameof(parentView));
         }
 

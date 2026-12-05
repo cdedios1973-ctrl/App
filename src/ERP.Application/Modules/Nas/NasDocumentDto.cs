@@ -5,14 +5,12 @@
 /// </summary>
 namespace ERP.Application.Modules.Nas;
 
-// TODO : Enlazar NAS + Tabla Db.
 public sealed record class NasDocumentDto
 {
     public string Id { get; init; }
     public string EntityIdentification { get; init; }
     public string EntityType { get; init; }
     public string Name { get; init; }
-    //public string Path { get; init; }
     public string DateUpdate { get; init; }
     public string Size { get; init; }
     public string Extension { get; init; }

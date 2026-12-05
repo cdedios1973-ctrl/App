@@ -1,12 +1,12 @@
 ﻿using System;
-//using System.Text.Json.Serialization;
 
 /// <summary>
 /// DTO de la tabla maestra 'Task' (Vista).
 /// </summary>
 namespace ERP.Application.Modules.Tasks;
 
-//[Serializable()] // TODO: Estudiar y cambiar a [JsonSerializable] cuando se migren los serializadores
+// TODO: Cambiar a [JsonSerializable] cuando se migren los serializadores
+//[Serializable()]
 public sealed record class TaskDto
 {
     public long Id { get; init; }

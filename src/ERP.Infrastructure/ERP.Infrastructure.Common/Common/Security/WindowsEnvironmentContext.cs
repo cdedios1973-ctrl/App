@@ -7,7 +7,6 @@ namespace ERP.Infrastructure.Common.Security;
 [System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public sealed class WindowsEnvironmentContext : IEnvironmentContext
 {
-    //private readonly WindowsPrincipal _principal;
     private readonly WindowsIdentity _windowsIdentity;
 
     public WindowsEnvironmentContext() 
@@ -27,19 +26,4 @@ public sealed class WindowsEnvironmentContext : IEnvironmentContext
     {
         return Environment.MachineName.ToUpperInvariant();
     }
-
-    /*
-    public static string GetCurrentWindowsUserName()
-    {
-        if (OperatingSystem.IsWindows())
-        {
-            var windowsIdentity = WindowsIdentity.GetCurrent();
-            string currentUser = windowsIdentity.Name.ToUpperInvariant();
-
-            return currentUser ?? string.Empty;
-        }
-        return string.Empty;
-    }
-    */
-
 }

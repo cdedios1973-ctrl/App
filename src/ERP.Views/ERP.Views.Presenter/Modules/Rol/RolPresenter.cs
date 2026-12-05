@@ -75,7 +75,7 @@ public sealed class RolPresenter
         }
         catch (Exception ex)
         {
-            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+            this._view.DisplayErrors([$"Error inesperado: {ex.Message}"]);
         }
     }
 
@@ -92,7 +92,7 @@ public sealed class RolPresenter
         }
         catch (Exception ex)
         {
-            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+            this._view.DisplayErrors([$"Error inesperado: {ex.Message}"]);
         }
     }
 

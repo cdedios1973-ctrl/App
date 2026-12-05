@@ -76,9 +76,9 @@ public partial class FrmLoginService : Form, ILoginServiceView
         LoginButtonClick?.Invoke(this, EventArgs.Empty);
     }
 
-    public bool CloseFormConfirmation(string mensaje, string titulo)
+    public bool CloseFormConfirmation(string message, string title)
     {
-        return MessageBox.Show(this, mensaje, titulo, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        return MessageBox.Show(this, message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
     }
 
     public void CloseForm()

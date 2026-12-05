@@ -12,12 +12,6 @@ public sealed class OperationResult
         IsSuccess = isSuccess;
         Errors = errors ?? new List<string>();
     }
-
-    // Nueva sintaxis: '=>' equivale a 'return'
-    //public static OperationResult Success() => new(true);
-    //public static OperationResult Failure(List<string> errors) => new(false, errors);
-    //public static OperationResult Failure(string error) => new(false, new List<string> { error });
-
     public static OperationResult Success() 
     {
         return new(true); 

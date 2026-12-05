@@ -16,13 +16,12 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace ERP.Views.WinForms.UI;
 
-internal class ERPManager : ApplicationContext
+internal class ErpManager : ApplicationContext
 {
     private readonly IServiceProvider _serviceProvider;
     private readonly Dictionary<string, IServiceScope> _moduleScopes = new();
-    //private FrmMain? _mainForm;
 
-    public ERPManager(IServiceProvider serviceProvider)
+    public ErpManager(IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
         ShowSystemMonitor();
@@ -148,7 +147,7 @@ internal class ERPManager : ApplicationContext
         }
     }
 
-    private void ModuleFocus(string moduleKey, FrmMain main)
+    private static void ModuleFocus(string moduleKey, FrmMain main)
     {
         var moduleOpen = main.MdiChildren.FirstOrDefault(f => f.Tag?.ToString() == moduleKey);
         if (moduleOpen != null)
@@ -159,10 +158,10 @@ internal class ERPManager : ApplicationContext
         }
     }
 
-    private void ModuleClose(string moduleKey, FrmMain main)
+    private static void ModuleClose(string moduleKey, FrmMain main)
     {
         var moduleOpen = main.MdiChildren.FirstOrDefault(f => f.Tag?.ToString() == moduleKey);
-        moduleOpen?.Close(); // Esto disparará FormClosed -> ModuleDispose + NotifyModuleClosed
+        moduleOpen?.Close();
     }
 
     private void ModuleDispose(string moduleKey)
