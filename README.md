@@ -6,15 +6,21 @@
 
 ## 🎯 Enfoque del proyecto
 
-Llevo desarrollando software de gestión empresarial desde **antes del año 2000** a lo largo de distintas generaciones tecnologicas.**
+Llevo desarrollando software de gestión empresarial desde **antes del año 2000**.
 
-Este repositorio es una base de ERP construida desde cero en **.NET 9**. El objetivo es mostrar una aplicación de escritorio clásica (WinForms MDI) autocontenida.
+Este repositorio es una base de ERP construida desde cero en **.NET 9**. 
+El objetivo es mostrar una aplicación de escritorio clásica (WinForms MDI) autocontenida, con un **núcleo desacoplado y compatible con Native AOT** (sin reflexión ni dependencias de UI en el Core).
 
 ---
 
 ## 🖥️ Vista previa
 
 ![Entorno de trabajo ERP MDI](docs/ui-preview.png)
+
+* [Arquitectura del proyecto](docs/architecture.md)
+
+* [Índice de documentación](docs/indice.md)
+
 
 ---
 

@@ -29,7 +29,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// <returns>Devuelve <see langword="true"/> si la inserción y transacción tuvieron éxito; de lo contrario, <see langword="false"/>.</returns>
     public bool Insert(Roles role)
     {
-        EnsureAuthenticated(role);
+        EnsureAuthenticated();
+        EnsureData(role);
 
         const string sqlInsert = """
             INSERT INTO [Roles] (Name, Description) 
@@ -59,7 +60,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// </summary>
     public bool Update(Roles role)
     {
-        EnsureAuthenticated(role);
+        EnsureAuthenticated();
+        EnsureData(role);
 
         const string sqlUpdate = """
             UPDATE [Roles] 
@@ -90,7 +92,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
     /// </summary>
     public bool Delete(Roles role)
     {
-        EnsureAuthenticated(role);
+        EnsureAuthenticated();
+        EnsureData(role);
 
         const string sqlDelete = "UPDATE [Roles] SET Active = 0 WHERE ID = @Id;";
 
@@ -110,14 +113,15 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         return isSuccess;
     }
 
-    private void EnsureAuthenticated(Roles role)
+    private void EnsureAuthenticated()
     {
         if (!this._sessionContext.IsAuthenticated)
             throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
+    }
 
+    private static void EnsureData(Roles role) 
+    {
         if (role == null)
             throw new ArgumentNullException(nameof(role));
     }
-
-
 }
