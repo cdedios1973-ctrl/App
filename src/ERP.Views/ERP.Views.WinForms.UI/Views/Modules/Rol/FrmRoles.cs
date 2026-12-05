@@ -25,8 +25,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         public event EventHandler? ViewLoaded;
         public event EventHandler? ViewClosed;
 
-        private RolesDto _selectedRol;
-
+        private RolesDto? _selectedRol;
 
         public FrmRoles()
         {
@@ -61,7 +60,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
             this._selectedRol = new RolesDto(0, "", "");
-            this.ShowRolDetail(this._selectedRol);
+            ShowRolDetail(this._selectedRol);
         }
 
         public void SetRoles(List<RolesDto>? roles)
@@ -82,7 +81,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
                         card.Click += (s, e) =>
                         {
                             this._selectedRol = rol;
-                            this.ShowRolDetail(rol);
+                            ShowRolDetail(rol);
                         };
                         this.flpRoles.Controls.Add(card);
                     }
@@ -93,7 +92,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             }
         }
 
-        private void ShowRolDetail(RolesDto rol)
+        private static void ShowRolDetail(RolesDto rol)
         {
             MessageBox.Show("TODO : Pendiente de hacer la ficha del Rol Seleccionado:" + rol.ToString(), "...", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

@@ -40,6 +40,10 @@ public sealed class UsersPresenter
     {
         var users = this._userReadService.SearchUsers(new UserFilterDto(0, 0, true, null, null));
         var roles = this._rolesReadService.SearchRoles(new RolesFilterDto(0, "%", ""));
+
+        if (roles == null || roles.Count <= 0)
+            this._view.DisplayErrors(["Debe de existir roles antes de Usuarios"]);
+
         this._view.SetUsers(users);
         this._view.SetRoles(roles);
     }
@@ -59,7 +63,6 @@ public sealed class UsersPresenter
         this._view.SetUsers(filteredUsers);
     }
 
-    //private async void OnSaveClick(object? sender, UserDto userDto)
     private void OnSaveClick(object? sender, EventArgs e)
     {
         try
@@ -92,7 +95,7 @@ public sealed class UsersPresenter
         }
         catch (Exception ex)
         {
-            this._view.DisplayErrors(new List<string> { "Error inesperado: " + ex.Message });
+            this._view.DisplayErrors(["Error inesperado: " + ex.Message ]);
         }
     }
 

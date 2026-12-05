@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using ERP.Application.Authentication.Dto;
 using ERP.Application.Authentication.LoginService;
-using ERP.Domain.Interfaces.Authentication;
 using ERP.Views.Presenter.Modules.Login;
 using Moq;
 using Xunit;
@@ -12,17 +11,13 @@ namespace ERP.Application.Tests.Presenter
 {
     public class LoginPresenterTests
     {
-        private readonly Mock<IEnvironmentContext> _mockEnviroment;
         private readonly Mock<ILoginServiceView> _mockView;
         private readonly Mock<ILoginService> _mockLoginService;
-        private readonly LoginServicePresenter _presenter;
 
         public LoginPresenterTests()
         {
-            this._mockEnviroment = new Mock<IEnvironmentContext>();
             this._mockView = new Mock<ILoginServiceView>();
             this._mockLoginService = new Mock<ILoginService>();
-            this._presenter = new LoginServicePresenter(_mockEnviroment.Object, _mockView.Object, _mockLoginService.Object);
         }
 
         [Fact]

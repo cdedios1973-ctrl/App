@@ -40,7 +40,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public string FilterSurname => txtSearch.Text;
         public bool? FilterActive => (bool?)cboStatus.SelectedValue;
 
-        // Listas de entrada
         private UserDto? _selectedUser;
         public UserDto? SelectedUser => _selectedUser;
         private List<RolesDto>? _roles;
@@ -63,7 +62,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             cboStatus.DataSource = new[]
             {
                 new { Text = "Activos",   Value = (bool?)true },
-                new { Text = "Eliminados", Value = (bool?)false },
+                new { Text = "Inactivos", Value = (bool?)false },
                 new { Text = "Todos",     Value = (bool?)null }
             };
             cboStatus.DisplayMember = "Text";

@@ -23,6 +23,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private void FrmUserDetail_Load(object? sender, EventArgs e)
         {
             UIHelper.RoundControl(this, 20);
+            this.cboRol.SelectedValue = this._parentView.SelectedRoleId;
         }
 
         public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this(parentView)
@@ -43,11 +44,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.txtSurname.Text = this._parentView.Surname;
             this.txtAddress.Text = this._parentView.Address;
             this.txtCountryIdentity.Text = this._parentView.CountryIdentity;
-            this.cboRol.SelectedValue = this._parentView.SelectedRoleId;
             this.chkUserActive.Checked = this._parentView.IsActive;
-
-            if (this._parentView.UserId == 0 && this.cboRol.Items.Count > 0)
-                this.cboRol.SelectedIndex = 0;
 
             this.btnDelete.Enabled = (this._parentView.UserId > 0);
             this.btnSave.Click += btnSave_Click;

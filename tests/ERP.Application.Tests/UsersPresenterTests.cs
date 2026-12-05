@@ -29,13 +29,6 @@ namespace ERP.Application.Tests.Presenter
             _mockRolesService = new Mock<IRolesReadService>();
         }
 
-        private UsersPresenter CreatePresenter() => new UsersPresenter(
-            _mockView.Object,
-            _mockSessionContext.Object,
-            _mockWriteService.Object,
-            _mockReadService.Object,
-            _mockRolesService.Object);
-
         #region Constructor Tests
 
         [Fact]
@@ -81,7 +74,6 @@ namespace ERP.Application.Tests.Presenter
         public void ViewLoaded_ShouldLoadUsersAndRolesIntoView()
         {
             // Arrange
-            var presenter = CreatePresenter();
             var usersList = new List<UserDto>();
             var rolesList = new List<RolesDto>();
 
@@ -100,7 +92,6 @@ namespace ERP.Application.Tests.Presenter
         public void ApplyFilterClick_ShouldSearchWithTrimmedSurnameAndSetUsers()
         {
             // Arrange
-            var presenter = CreatePresenter();
             _mockView.Setup(v => v.FilterActive).Returns(true);
             _mockView.Setup(v => v.FilterSurname).Returns("  Pérez  ");
 
@@ -120,7 +111,6 @@ namespace ERP.Application.Tests.Presenter
         public void ViewClosed_ShouldUnsubscribeEvents_SoSubsequentClicksDoNothing()
         {
             // Arrange
-            var presenter = CreatePresenter();
             _mockView.Raise(v => v.ViewClosed += null, EventArgs.Empty);
 
             // Act: Intentamos disparar eventos después de cerrar la vista
@@ -139,7 +129,6 @@ namespace ERP.Application.Tests.Presenter
         public void SaveClick_WhenUserIdIsZero_ShouldCallInsertUser()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 0);
             _mockWriteService.Setup(s => s.InsertUser(It.IsAny<UserDto>()))
                 .Returns(OperationResult.Success()); // Ajusta si tu factory de éxito tiene otro nombre
@@ -157,7 +146,6 @@ namespace ERP.Application.Tests.Presenter
         public void SaveClick_WhenUserIdIsGreaterThanZero_ShouldCallUpdateUser()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 5);
             _mockWriteService.Setup(s => s.UpdateUser(It.IsAny<UserDto>()))
                 .Returns(OperationResult.Success());
@@ -175,7 +163,6 @@ namespace ERP.Application.Tests.Presenter
         public void SaveClick_WhenServiceReturnsFailure_ShouldDisplayErrors()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 0);
             var errors = new List<string> { "El DNI ya existe" };
             _mockWriteService.Setup(s => s.InsertUser(It.IsAny<UserDto>()))
@@ -192,7 +179,6 @@ namespace ERP.Application.Tests.Presenter
         public void SaveClick_WhenServiceThrowsException_ShouldCatchAndDisplayUnexpectedError()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 0);
             _mockWriteService.Setup(s => s.InsertUser(It.IsAny<UserDto>()))
                 .Throws(new InvalidOperationException("Fallo de conexión"));
@@ -213,7 +199,6 @@ namespace ERP.Application.Tests.Presenter
         public void DeleteClick_WhenSuccessful_ShouldNotDisplayErrors()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 10);
             _mockWriteService.Setup(s => s.DeleteUser(It.IsAny<UserDto>()))
                 .Returns(OperationResult.Success());
@@ -230,7 +215,6 @@ namespace ERP.Application.Tests.Presenter
         public void DeleteClick_WhenServiceThrowsException_ShouldCatchAndDisplayUnexpectedError()
         {
             // Arrange
-            var presenter = CreatePresenter();
             SetupValidViewFields(userId: 10);
             _mockWriteService.Setup(s => s.DeleteUser(It.IsAny<UserDto>()))
                 .Throws(new Exception("Error al eliminar"));
