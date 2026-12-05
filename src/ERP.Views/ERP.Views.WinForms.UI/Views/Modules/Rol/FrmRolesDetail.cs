@@ -1,8 +1,8 @@
-﻿using ERP.Application.Modules.Rol;
+﻿using System;
+using System.Windows.Forms;
+
 using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Helper;
-using System;
-using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
@@ -16,7 +16,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             InitializeComponent();
         }
 
-        public FrmRolesDetail(IRolView parentView, RolesDto rolesSto) : this()
+        public FrmRolesDetail(IRolView parentView) : this()
         {
             this._view = parentView;
             this.InitializeForm();
@@ -24,6 +24,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         private void InitializeForm()
         {
+            // TODO : Modificar db para el campo isactive
+
             this.Load += FrmRolesDetail_Load;
             this.txtId.Text = this._view.RolId.ToString();
             this.txtName.Text = this._view.RolName;

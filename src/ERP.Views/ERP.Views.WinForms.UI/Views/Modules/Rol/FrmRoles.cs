@@ -96,16 +96,13 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         private void ShowRolDetail(RolesDto rol)
         {
-            MessageBox.Show("TODO : Pendiente de hacer la ficha del Rol Seleccionado:" + rol.ToString(), "...", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
             this._selectedRol = rol;
             this.RolId = rol.Id;
             this.RolName = rol.Name;
             this.RolDescription = rol.Description;
             //this.RolIsActive = dto.IsActive;
 
-            using var modal = new FrmRolesDetail(this, rol);
-            modal.ShowDialog();
+            using var modal = new FrmRolesDetail(this);
             modal.SaveRequested += (s, e) =>
             {
                 this._operationFailed = false;
@@ -134,7 +131,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         public void DisplayErrors(List<string> errores)
         {
-            //this._operationFailed = true;
+            this._operationFailed = true;
             MessageBox.Show("Han ocurrido los siguientes errores:\n" + string.Join("\n", errores),
                             "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
