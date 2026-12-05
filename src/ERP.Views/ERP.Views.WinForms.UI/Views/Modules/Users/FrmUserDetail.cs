@@ -15,19 +15,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             InitializeComponent();
         }
 
-        public FrmUserDetail(IUsersView parentView) : this()
+        public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this()
         {
             this._parentView = parentView ?? throw new ArgumentNullException(nameof(parentView));
-        }
-
-        private void FrmUserDetail_Load(object? sender, EventArgs e)
-        {
-            UIHelper.RoundControl(this, 20);
-            this.cboRol.SelectedValue = this._parentView.SelectedRoleId;
-        }
-
-        public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this(parentView)
-        {
             this.InitializeForm();
             this.cboRol.DataSource = roles;
         }
@@ -51,6 +41,12 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.btnDelete.Click += btnDelete_Click;
             this.btnClose.Click += btnClose_Click;
             this.FormClosed += FrmUserDetail_FormClosed;
+        }
+
+        private void FrmUserDetail_Load(object? sender, EventArgs e)
+        {
+            UIHelper.RoundControl(this, 20);
+            this.cboRol.SelectedValue = this._parentView.SelectedRoleId;
         }
 
         private void FrmUserDetail_FormClosed(object? sender, FormClosedEventArgs e)

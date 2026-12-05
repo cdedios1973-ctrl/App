@@ -12,11 +12,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
     public partial class FrmRoles : Form, IRolView
     {
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public long RoleId { get; set; } = 0;
+        public long RolId { get; set; } = 0;
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string RoleName { get; set; } = string.Empty;
+        public string RolName { get; set; } = string.Empty;
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string RoleDescription { get; set; } = String.Empty;
+        public string RolDescription { get; set; } = String.Empty;
 
         public RolesDto? SelectedRole => throw new NotImplementedException();
 
@@ -26,6 +26,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         public event EventHandler? ViewClosed;
 
         private RolesDto? _selectedRol;
+
+        private bool _operationFailed;
 
         public FrmRoles()
         {
@@ -92,9 +94,42 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             }
         }
 
-        private static void ShowRolDetail(RolesDto rol)
+        private void ShowRolDetail(RolesDto rol)
         {
             MessageBox.Show("TODO : Pendiente de hacer la ficha del Rol Seleccionado:" + rol.ToString(), "...", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            this._selectedRol = rol;
+            this.RolId = rol.Id;
+            this.RolName = rol.Name;
+            this.RolDescription = rol.Description;
+            //this.RolIsActive = dto.IsActive;
+
+            using var modal = new FrmRolesDetail(this, rol);
+            modal.ShowDialog();
+            modal.SaveRequested += (s, e) =>
+            {
+                this._operationFailed = false;
+                SaveClick?.Invoke(this, EventArgs.Empty);
+                if (!this._operationFailed)
+                {
+                    modal.DialogResult = DialogResult.OK;
+                    modal.Close();
+                }
+            };
+            modal.DeleteRequested += (s, e) =>
+            {
+                this._operationFailed = false;
+                DeleteClick?.Invoke(this, EventArgs.Empty);
+                if (!this._operationFailed)
+                {
+                    modal.DialogResult = DialogResult.Abort;
+                    modal.Close();
+                }
+            };
+            var result = modal.ShowDialog(this);
+            if (result != DialogResult.Cancel)
+                MessageBox.Show("Implementar el refresh.");
+                //ApplyFilterClick?.Invoke(this, EventArgs.Empty);
         }
 
         public void DisplayErrors(List<string> errores)

@@ -147,7 +147,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             {
                 this._operationFailed = false;
                 DeleteClick?.Invoke(this, EventArgs.Empty);
-
                 if (!this._operationFailed)
                 {
                     modal.DialogResult = DialogResult.Abort;

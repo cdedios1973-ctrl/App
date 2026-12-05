@@ -51,7 +51,7 @@ public sealed class RolPresenter
         {
             var rol = MapRawData(this._view);
             OperationResult? result;
-            if (this._view.RoleId == 0)
+            if (this._view.RolId == 0)
                 result = this._rolesWriteService.InsertRol(rol);
             else
                 result = this._rolesWriteService.UpdateRol(rol);
@@ -82,9 +82,9 @@ public sealed class RolPresenter
     private static RolesDto MapRawData(IRolView view)
     {
         return new RolesDto(
-            id: view.RoleId,
-            name: view.RoleName.Trim(),
-            description: view.RoleDescription
+            id: view.RolId,
+            name: view.RolName.Trim(),
+            description: view.RolDescription
             );
     }
 }

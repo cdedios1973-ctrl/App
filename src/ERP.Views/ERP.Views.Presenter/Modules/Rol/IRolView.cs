@@ -6,9 +6,9 @@ namespace ERP.Views.Presenter.Modules.Rol;
 
 public interface IRolView
 {
-    long RoleId { get; set; }
-    string RoleName { get; set; }
-    string RoleDescription { get; set; }
+    long RolId { get; set; }
+    string RolName { get; set; }
+    string RolDescription { get; set; }
 
     RolesDto? SelectedRole { get; }
 
