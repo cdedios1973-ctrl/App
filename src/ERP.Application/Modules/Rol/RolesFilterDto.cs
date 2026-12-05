@@ -9,7 +9,7 @@ public sealed record class RolesFilterDto
     public string Description { get; init; }
 
     /// <summary>
-    /// Inicializa una nueva instancia <see cref="RolesDto"/>.
+    /// Inicializa una nueva instancia <see cref="RolesFilterDto"/>.
     /// </summary>
     /// <param name="id">Roles.Id (PK)</param>
     /// <param name="name">Roles.Name</param>

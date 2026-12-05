@@ -20,23 +20,18 @@ internal class SqliteAuthUserRepository : IAuthUserReadRepository
 
     public AuthUserDto? Find(UserLoginQueryDto userToLogin)
     {
-
         if (string.IsNullOrWhiteSpace(_environmentContext.GetMachineIdentity()) || string.IsNullOrWhiteSpace(_environmentContext.GetCurrentUserIdentity()))
             throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
 
-        if (userToLogin == null)
+        if (userToLogin == null || string.IsNullOrWhiteSpace(userToLogin.UserName))
             throw new ArgumentNullException(nameof(userToLogin));
 
-        if ( string.IsNullOrWhiteSpace(userToLogin.UserName))
-            throw new ArgumentNullException(nameof(userToLogin));
+        AuthUserDto? loggedUser = null;
 
         const string SQL_SELECT = "SELECT [User].[Id], [User].[Name], [User].[Fk_Role], [UserLogin].[MachineName], [UserLogin].[Password] " +
         "FROM UserLogin INNER JOIN User ON [UserLogin].[UserId] = [User].[Id] " +
         "WHERE [User].[IsActive] = 1 " +
         "AND [UserLogin].[UserName] = @UserName;";
-
-        AuthUserDto? loggedUser = null;
-
         using var connection = new SqliteConnection(this._connectionStringService.GetConnectionString());
         using var cmd = new SqliteCommand(SQL_SELECT, connection);
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Security;
+
 using ERP.Application.Common;
 using ERP.Application.Modules.Rol.Repository;
 using ERP.Domain.Entity;
@@ -10,29 +10,26 @@ namespace ERP.Application.Modules.Rol.Service;
 public sealed class RolesWriteService : IRolesWriteService
 {
     private readonly ISessionContext _sessionContext;
-    private readonly IRolesWriteRepository _rolRepository;
+    private readonly IRolesReadRepository _rolesReadRepository;
+    private readonly IRolesWriteRepository _rolesWriteRepository;
 
-    public RolesWriteService(ISessionContext sessionContext, IRolesWriteRepository rolRepository)
+    public RolesWriteService(ISessionContext sessionContext, IRolesReadRepository rolesReadRepository,  IRolesWriteRepository rolesWriteRepository)
     {
-        this._sessionContext = sessionContext ?? throw new SecurityException(nameof(sessionContext));
-        this._rolRepository = rolRepository?? throw new ArgumentNullException(nameof(rolRepository));
+        this._sessionContext = sessionContext ?? throw new UnauthorizedAccessException(nameof(sessionContext));
+        this._rolesReadRepository = rolesReadRepository ?? throw new ArgumentNullException(nameof(rolesReadRepository));
+        this._rolesWriteRepository = rolesWriteRepository ?? throw new ArgumentNullException(nameof(rolesWriteRepository));
     }
 
     public OperationResult InsertRol(RolesDto rol)
     {
-        if(this._sessionContext.GetCurrentUserId() <= 0)
-            return OperationResult.Failure("Usuario sin permisos");
+        this._sessionContext.EnsureAuthenticated();
+        var validation = EnsureData(rol);
 
-        var validation = CheckDtoValidation(rol);
-        if (validation.Count > 0)
+        if (validation.Count > 0 )
             return OperationResult.Failure(validation);
 
-        // TODO : Crear la consulta en el repositorio
-        // if(this._this._rolReadRepository.Exist(new RolesQuery(rol.Name));
-        //return OperationResult.Failure("Ya existe un Rol con este Nombre.");
-
-        var entity = new Roles(rol.Id, rol.Name, rol.Description);
-        bool suceess = this._rolRepository.Insert(entity);
+        var role = new Roles(rol.Id, rol.Name, rol.Description);
+        bool suceess = this._rolesWriteRepository.Insert(role);
 
         return suceess
             ? OperationResult.Success()
@@ -41,15 +38,14 @@ public sealed class RolesWriteService : IRolesWriteService
 
     public OperationResult UpdateRol(RolesDto rol)
     {
-        if (this._sessionContext.GetCurrentUserId() <= 0)
-            return OperationResult.Failure("Usuario sin permisos");
+        this._sessionContext.EnsureAuthenticated();
+        var validation = EnsureData(rol);
 
-        var validation = CheckDtoValidation(rol);
         if (validation.Count > 0)
             return OperationResult.Failure(validation);
 
-        var entity = new Roles(rol.Id, rol.Name, rol.Description);
-        bool suceess = this._rolRepository.Update(entity);
+        var role = new Roles(rol.Id, rol.Name, rol.Description);
+        bool suceess = this._rolesWriteRepository.Update(role);
 
         return suceess
             ? OperationResult.Success()
@@ -58,8 +54,7 @@ public sealed class RolesWriteService : IRolesWriteService
 
     public OperationResult DeleteRol(RolesDto rol)
     {
-        if (this._sessionContext.GetCurrentUserId() <= 0)
-            return OperationResult.Failure("Usuario sin permisos");
+        this._sessionContext.EnsureAuthenticated();
 
         if (rol == null || rol.Id <= 0)
             return OperationResult.Failure("El Rol seleccionado no es válido para eliminar.");
@@ -67,13 +62,13 @@ public sealed class RolesWriteService : IRolesWriteService
         bool suceess = false;
         if (rol.Id > 0)
         {
-            var entity = new Roles(rol.Id, rol.Name, rol.Description);
-            suceess = this._rolRepository.Delete(entity);
+            var role = new Roles(rol.Id, rol.Name, rol.Description);
+            suceess = this._rolesWriteRepository.Delete(role);
         }
         return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");
     }
 
-    private static List<string> CheckDtoValidation(RolesDto rol)
+    private List<string> EnsureData(RolesDto rol)
     {
         var errors = new List<string>();
         if (rol == null)
@@ -83,6 +78,9 @@ public sealed class RolesWriteService : IRolesWriteService
         }
         if (string.IsNullOrWhiteSpace(rol.Name))
             errors.Add("El nombre es obligatorio.");
+
+        if (this._rolesReadRepository.SearchByName(new RolesFilterDto(0, rol.Name, "")))
+            errors.Add("Ya existe un Rol con ese nombre.");
 
         return errors;
     }

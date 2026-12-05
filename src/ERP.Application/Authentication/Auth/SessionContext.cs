@@ -40,5 +40,10 @@ public sealed class SessionContext : ISessionContext
         return this._currentUser?.MachineName ?? string.Empty;
     }
 
+    public void EnsureAuthenticated()
+    {
+        if (!IsAuthenticated)
+            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
+    }
 }
 

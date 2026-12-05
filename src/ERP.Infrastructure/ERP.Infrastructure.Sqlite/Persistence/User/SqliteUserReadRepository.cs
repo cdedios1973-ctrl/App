@@ -22,9 +22,10 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
     public bool SearchByCountryIdentity(UserFilterDto filter)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(filter.CountryIdentity);
+        this._sessionContext.EnsureAuthenticated();
 
-        EnsureAuthenticated();
+        if (string.IsNullOrWhiteSpace(filter.CountryIdentity))
+            throw new ArgumentNullException(nameof(filter.CountryIdentity));
 
         const string sql = """
                 SELECT COUNT(1) 
@@ -48,7 +49,7 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
 
     public List<UserDto> Search(UserFilterDto filter)
     {
-        EnsureAuthenticated();
+        this._sessionContext.EnsureAuthenticated();
 
         const string BASE_SQL = """
             SELECT
@@ -85,12 +86,6 @@ internal sealed class SqliteUserReadRepository : IUserReadRepository
         using var reader = cmd.ExecuteReader();
 
         return MapUsers(reader);
-    }
-
-    private void EnsureAuthenticated()
-    {
-        if (!_sessionContext.IsAuthenticated)
-            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
     }
 
     private static List<UserDto> MapUsers(SqliteDataReader reader)

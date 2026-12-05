@@ -14,10 +14,7 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
     private readonly ISessionContext _sessionContext;
     private readonly IConnectionStringService _connectionStringService;
 
-    private const string BASE_SQL = """
-        SELECT Id, Name, Description 
-        FROM Roles
-        """;
+
 
     public SqliteRolesReadRepository(ISessionContext sessionContext, IConnectionStringService connectionStringService)
     {
@@ -25,11 +22,12 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
         this._connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
     }
 
-    public bool SearchByRolName(RolesFilterDto filter)
+    public bool SearchByName(RolesFilterDto filter)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(filter.Name);
+        this._sessionContext.EnsureAuthenticated();
 
-        EnsureAuthenticated();
+        if (string.IsNullOrWhiteSpace(filter.Name))
+            throw new ArgumentNullException(nameof(filter.Name));
 
         const string sql = """
                 SELECT COUNT(1) 
@@ -53,7 +51,12 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
 
     public List<RolesDto> Search(RolesFilterDto filter)
     {
-        EnsureAuthenticated();
+        this._sessionContext.EnsureAuthenticated();
+
+        const string BASE_SQL = """
+            SELECT Id, Name, Description 
+            FROM Roles
+            """;
 
         var sql = new StringBuilder(BASE_SQL);
         sql.Append(" WHERE 1=1 ");
@@ -76,12 +79,6 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
         return MapUsers(reader);
     }
 
-    private void EnsureAuthenticated()
-    {
-        if (!_sessionContext.IsAuthenticated)
-            throw new UnauthorizedAccessException("Identidad de máquina o usuario no válida para realizar la consulta.");
-    }
-
     private static List<RolesDto> MapUsers(SqliteDataReader reader)
     {
         List<RolesDto> roles = [];
@@ -100,6 +97,4 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
 
         return roles;
     }
-
-
 }

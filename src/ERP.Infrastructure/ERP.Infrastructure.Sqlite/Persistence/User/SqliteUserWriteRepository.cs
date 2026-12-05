@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using ERP.Domain.Entity;
 using ERP.Application.Common.Interfaces;
 using ERP.Application.Modules.Users.Repository;
+using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Infrastructure.Sqlite;
 
@@ -12,10 +13,12 @@ namespace ERP.Infrastructure.Sqlite;
 internal sealed class SqliteUserWriteRepository : IUserWriteRepository
 {
     private readonly IConnectionStringService _connectionStringService;
+    private readonly ISessionContext _sessionContext;
 
-    public SqliteUserWriteRepository(IConnectionStringService connectionStringService)
+    public SqliteUserWriteRepository(IConnectionStringService connectionStringService, ISessionContext sessionContext)
     {
-        _connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
+        this._connectionStringService = connectionStringService ?? throw new ArgumentNullException(nameof(connectionStringService));
+        this._sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
     }
 
     /// <summary>
@@ -25,14 +28,14 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     /// <returns>Devuelve <see langword="true"/> si la inserción y transacción tuvieron éxito; de lo contrario, <see langword="false"/>.</returns>
     public bool Insert(User user)
     {
-        ArgumentNullException.ThrowIfNull(user);
+        this._sessionContext.EnsureAuthenticated();
+        EnsureData(user);
 
         const string sqlInsert = """
             INSERT INTO User (Name, Surname, Address, CountryIdentity, Fk_Role, IsActive) 
             VALUES (@Name, @Surname, @Address, @CountryIdentity, @Fk_Role, @IsActive); 
             SELECT last_insert_rowid();
             """;
-
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
         connection.Open();
 
@@ -51,7 +54,7 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
         if (lid <= 0)
             return false;
 
-        // TODO: Aquí puede ir el bucle foreach con los detalles si procediera
+        // Aquí puede ir el bucle foreach con los detalles si procediera
         transaction.Commit();
         return true;
     }
@@ -61,7 +64,8 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     /// </summary>
     public bool Update(User user)
     {
-        ArgumentNullException.ThrowIfNull(user);
+        this._sessionContext.EnsureAuthenticated();
+        EnsureData(user);
 
         const string sqlUpdate = """
             UPDATE User 
@@ -70,7 +74,6 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
             IsActive = @IsActive
             WHERE ID = @Id;
             """;
-
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
         connection.Open();
 
@@ -97,10 +100,10 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
     /// </summary>
     public bool Delete(User user)
     {
-        ArgumentNullException.ThrowIfNull(user);
+        this._sessionContext.EnsureAuthenticated();
+        EnsureData(user);
 
         const string sqlDelete = "UPDATE User SET IsActive = 0 WHERE ID = @Id;";
-
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
         connection.Open();
 
@@ -115,5 +118,11 @@ internal sealed class SqliteUserWriteRepository : IUserWriteRepository
             transaction.Commit();
 
         return isSuccess;
+    }
+
+    private static void EnsureData(User user)
+    {
+        if (user == null)
+            throw new ArgumentNullException(nameof(user));
     }
 }
