@@ -1,16 +1,11 @@
-﻿using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Users;
-using ERP.Views.Presenter.Modules.Rol;
-using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
-using ERP.Views.WinForms.UI.Views.Modules.Users;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Net.WebRequestMethods;
+
+using ERP.Application.Modules.Rol;
+using ERP.Views.Presenter.Modules.Rol;
+using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
