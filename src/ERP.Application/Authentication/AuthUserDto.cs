@@ -6,7 +6,7 @@ namespace ERP.Application.Authentication.Dto;
 /// DTO para inicio de sesión de usuario.
 /// <remarks>Esta clase NO es serializable.</remarks> 
 /// </summary>
-public sealed record AuthUserDto
+public sealed record class AuthUserDto
 {
     public long UserId { get; init; }
     public string UserName { get; init; }
