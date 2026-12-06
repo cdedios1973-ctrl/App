@@ -17,6 +17,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         public string RolName { get; set; } = string.Empty;
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string RolDescription { get; set; } = String.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool RolNasCanRead { get; set; } = false;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool RolNasCanWrite { get; set; } = false;
+
 
         public RolesDto? SelectedRole => throw new NotImplementedException();
 
@@ -61,7 +66,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
-            this._selectedRol = new RolesDto(0, "", "");
+            this._selectedRol = new RolesDto(0, "", "", false, false);
             ShowRolDetail(this._selectedRol);
         }
 
@@ -100,6 +105,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this.RolId = rol.Id;
             this.RolName = rol.Name;
             this.RolDescription = rol.Description;
+            this.RolNasCanRead = rol.NasCanRead;
+            this.RolNasCanWrite = rol.NasCanWrite;
             //this.RolIsActive = dto.IsActive;
 
             using var modal = new FrmRolesDetail(this);

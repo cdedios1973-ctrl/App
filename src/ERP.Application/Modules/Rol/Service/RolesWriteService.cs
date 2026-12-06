@@ -28,7 +28,7 @@ public sealed class RolesWriteService : IRolesWriteService
         if (validation.Count > 0 )
             return OperationResult.Failure(validation);
 
-        var role = new Roles(rol.Id, rol.Name, rol.Description);
+        var role = new Roles(rol.Id, rol.Name, rol.Description, rol.NasCanRead, rol.NasCanWrite);
         bool suceess = this._rolesWriteRepository.Insert(role);
 
         return suceess
@@ -44,7 +44,7 @@ public sealed class RolesWriteService : IRolesWriteService
         if (validation.Count > 0)
             return OperationResult.Failure(validation);
 
-        var role = new Roles(rol.Id, rol.Name, rol.Description);
+        var role = new Roles(rol.Id, rol.Name, rol.Description, rol.NasCanRead, rol.NasCanWrite);
         bool suceess = this._rolesWriteRepository.Update(role);
 
         return suceess
@@ -62,7 +62,7 @@ public sealed class RolesWriteService : IRolesWriteService
         bool suceess = false;
         if (rol.Id > 0)
         {
-            var role = new Roles(rol.Id, rol.Name, rol.Description);
+            var role = new Roles(rol.Id, rol.Name, rol.Description, rol.NasCanRead, rol.NasCanWrite);
             suceess = this._rolesWriteRepository.Delete(role);
         }
         return suceess ? OperationResult.Success() : OperationResult.Failure("No se pudo guardar en la base de datos.");

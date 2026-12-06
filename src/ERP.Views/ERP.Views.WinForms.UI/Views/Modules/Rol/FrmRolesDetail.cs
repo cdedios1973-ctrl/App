@@ -24,13 +24,12 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         private void InitializeForm()
         {
-            // TODO : Modificar db para el campo isactive
-
             this.Load += FrmRolesDetail_Load;
             this.txtId.Text = this._view.RolId.ToString();
             this.txtName.Text = this._view.RolName;
             this.txtDescription.Text = this._view.RolDescription;
-            //this.chkRolActive.Checked = this._parentView.RoleIsActive;
+            this.chkNasRead.Checked = this._view.RolNasCanRead;
+            this.chkNasWrite.Checked = this._view.RolNasCanWrite;
 
             this.btnDelete.Enabled = (this._view.RolId > 0);
             this.btnSave.Click += BtnSave_Click;
@@ -78,7 +77,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this._view.RolId = Convert.ToInt64(this.txtId.Text);
             this._view.RolName = this.txtName.Text;
             this._view.RolDescription = this.txtDescription.Text;
-            //this._view.RolIsActive = this.chkRolActive.Checked;
+            this._view.RolNasCanRead = this.chkNasRead.Checked;
+            this._view.RolNasCanWrite = this.chkNasWrite.Checked;
         }
     }
 }

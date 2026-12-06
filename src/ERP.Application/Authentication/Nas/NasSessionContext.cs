@@ -16,13 +16,16 @@ public sealed class NasSessionContext(ISessionContext sessionContext) : INasSess
         _nasAccess = new NasAccessInfo(rootPath, canRead, canWrite);
     }
     public void Clear() => _nasAccess = null;
+
     public string GetRootPath() => _nasAccess?.RootPath ?? string.Empty;
+
     public void EnsureReadAccess()
     {
         sessionContext.EnsureAuthenticated();
         if (!CanRead)
             throw new UnauthorizedAccessException("Sin permisos de lectura en el NAS.");
     }
+
     public void EnsureWriteAccess()
     {
         sessionContext.EnsureAuthenticated();

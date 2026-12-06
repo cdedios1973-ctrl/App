@@ -33,8 +33,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         EnsureData(role);
 
         const string sqlInsert = """
-            INSERT INTO [Roles] (Name, Description) 
-            VALUES (@Name, @Description); 
+            INSERT INTO [Roles] (Name, Description, NasCanRead, NasCanWrite) 
+            VALUES (@Name, @Description, @NasCanRead, @NasCanWrite); 
             """;
 
         using var connection = new SqliteConnection(_connectionStringService.GetConnectionString());
@@ -45,6 +45,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
 
         command.Parameters.Add("@Name", SqliteType.Text).Value = role.Name;
         command.Parameters.Add("@Description", SqliteType.Text).Value = role.Description;
+        command.Parameters.Add("@NasCanRead", SqliteType.Integer).Value = role.NasCanRead ? 1 : 0;
+        command.Parameters.Add("@NasCanWrite", SqliteType.Integer).Value = role.NasCanWrite ? 1 : 0;
 
         long lid = Convert.ToInt64(command.ExecuteScalar());
 
@@ -65,7 +67,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
 
         const string sqlUpdate = """
             UPDATE [Roles] 
-            SET Name = @Name, Description = @Description
+            SET [Name] = @Name, [Description] = @Description,
+            [NasCanRead] = @NasCanRead, [NasCanWrite] = @NasCanWrite
             WHERE ID = @Id;
             """;
 
@@ -78,6 +81,8 @@ internal sealed class SqliteRolesWriteRepository : IRolesWriteRepository
         command.Parameters.Add("@Id", SqliteType.Integer).Value = role.Id;
         command.Parameters.Add("@Name", SqliteType.Text).Value = role.Name;
         command.Parameters.Add("@Description", SqliteType.Text).Value = role.Description;
+        command.Parameters.Add("@NasCanRead", SqliteType.Integer).Value = role.NasCanRead ? 1 : 0;
+        command.Parameters.Add("@NasCanWrite", SqliteType.Integer).Value = role.NasCanWrite ? 1 : 0;
 
         bool isSuccess = command.ExecuteNonQuery() > 0;
 

@@ -32,6 +32,8 @@
             label1 = new Label();
             pnlHeader = new Panel();
             pnlDetail = new Panel();
+            lblNas = new Label();
+            chkNasRead = new CheckBox();
             txtId = new TextBox();
             lblId = new Label();
             chkRolActive = new CheckBox();
@@ -43,6 +45,7 @@
             txtDescription = new TextBox();
             txtName = new TextBox();
             lblDescription = new Label();
+            chkNasWrite = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlHeader.SuspendLayout();
             pnlDetail.SuspendLayout();
@@ -83,6 +86,9 @@
             // 
             // pnlDetail
             // 
+            pnlDetail.Controls.Add(chkNasWrite);
+            pnlDetail.Controls.Add(lblNas);
+            pnlDetail.Controls.Add(chkNasRead);
             pnlDetail.Controls.Add(txtId);
             pnlDetail.Controls.Add(lblId);
             pnlDetail.Controls.Add(chkRolActive);
@@ -94,8 +100,35 @@
             pnlDetail.Dock = DockStyle.Fill;
             pnlDetail.Location = new Point(0, 36);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(687, 196);
+            pnlDetail.Size = new Size(687, 238);
             pnlDetail.TabIndex = 28;
+            // 
+            // lblNas
+            // 
+            lblNas.BackColor = Color.Transparent;
+            lblNas.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblNas.Location = new Point(62, 129);
+            lblNas.Name = "lblNas";
+            lblNas.Size = new Size(117, 23);
+            lblNas.TabIndex = 102;
+            lblNas.Text = "Acceso a NAS:";
+            lblNas.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // chkNasRead
+            // 
+            chkNasRead.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkNasRead.BackColor = Color.Transparent;
+            chkNasRead.CheckAlign = ContentAlignment.MiddleRight;
+            chkNasRead.FlatStyle = FlatStyle.Flat;
+            chkNasRead.Font = new Font("Segoe UI", 9.75F);
+            chkNasRead.ForeColor = Color.FromArgb(0, 64, 0);
+            chkNasRead.Location = new Point(242, 129);
+            chkNasRead.Name = "chkNasRead";
+            chkNasRead.Size = new Size(112, 25);
+            chkNasRead.TabIndex = 100;
+            chkNasRead.Text = "Lectura:";
+            chkNasRead.TextAlign = ContentAlignment.MiddleCenter;
+            chkNasRead.UseVisualStyleBackColor = false;
             // 
             // txtId
             // 
@@ -112,6 +145,7 @@
             // 
             // lblId
             // 
+            lblId.BackColor = Color.Transparent;
             lblId.Font = new Font("Segoe UI", 9.75F);
             lblId.Location = new Point(62, 21);
             lblId.Name = "lblId";
@@ -143,7 +177,7 @@
             pnlActions.Controls.Add(btnClose);
             pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
-            pnlActions.Location = new Point(204, 134);
+            pnlActions.Location = new Point(204, 171);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
@@ -203,6 +237,7 @@
             // 
             // lblName
             // 
+            lblName.BackColor = Color.Transparent;
             lblName.Font = new Font("Segoe UI", 9.75F);
             lblName.Location = new Point(62, 57);
             lblName.Name = "lblName";
@@ -233,6 +268,7 @@
             // 
             // lblDescription
             // 
+            lblDescription.BackColor = Color.Transparent;
             lblDescription.Font = new Font("Segoe UI", 9.75F);
             lblDescription.Location = new Point(62, 93);
             lblDescription.Name = "lblDescription";
@@ -241,12 +277,28 @@
             lblDescription.Text = "Descripcion:";
             lblDescription.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // chkNasWrite
+            // 
+            chkNasWrite.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            chkNasWrite.BackColor = Color.Transparent;
+            chkNasWrite.CheckAlign = ContentAlignment.MiddleRight;
+            chkNasWrite.FlatStyle = FlatStyle.Flat;
+            chkNasWrite.Font = new Font("Segoe UI", 9.75F);
+            chkNasWrite.ForeColor = Color.FromArgb(0, 0, 192);
+            chkNasWrite.Location = new Point(413, 129);
+            chkNasWrite.Name = "chkNasWrite";
+            chkNasWrite.Size = new Size(112, 25);
+            chkNasWrite.TabIndex = 103;
+            chkNasWrite.Text = "Escritura:";
+            chkNasWrite.TextAlign = ContentAlignment.MiddleCenter;
+            chkNasWrite.UseVisualStyleBackColor = false;
+            // 
             // FrmRolesDetail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 242, 242);
-            ClientSize = new Size(687, 232);
+            ClientSize = new Size(687, 274);
             Controls.Add(pnlDetail);
             Controls.Add(pnlHeader);
             FormBorderStyle = FormBorderStyle.None;
@@ -278,5 +330,9 @@
         private TextBox txtDescription;
         private TextBox txtName;
         private Label lblDescription;
+        private Label lblNas;
+        private CheckBox checkBox2;
+        private CheckBox chkNasRead;
+        private CheckBox chkNasWrite;
     }
 }

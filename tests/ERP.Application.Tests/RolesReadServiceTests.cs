@@ -64,8 +64,8 @@ namespace ERP.Application.Tests.Services
             var expectedRoles = new List<RolesDto>
             {
                 // Nota: Ajusta los parámetros del constructor de RolesDto según cómo los tengas definidos
-                new RolesDto(2,"ADMIN","description"),
-                new RolesDto(3,"ADMIN","description")
+                new RolesDto(2,"ADMIN","description", true, false),
+                new RolesDto(3,"ADMIN","description", true, true)
             };
 
             _mockRolReadRepository

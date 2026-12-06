@@ -10,8 +10,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
 {
     public partial class FrmCatalogSystem : Form
     {
-
-        private string _fileName;
+        private readonly string _fileName;
 
         public FrmCatalogSystem()
         {

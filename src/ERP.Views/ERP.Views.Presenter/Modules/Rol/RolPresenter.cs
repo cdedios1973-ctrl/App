@@ -84,7 +84,8 @@ public sealed class RolPresenter
         return new RolesDto(
             id: view.RolId,
             name: view.RolName.Trim(),
-            description: view.RolDescription
-            );
+            description: view.RolDescription,
+            nasCanRead:  view.RolNasCanRead,
+            nasCanWrite: view.RolNasCanWrite );
     }
 }

@@ -14,8 +14,6 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
     private readonly ISessionContext _sessionContext;
     private readonly IConnectionStringService _connectionStringService;
 
-
-
     public SqliteRolesReadRepository(ISessionContext sessionContext, IConnectionStringService connectionStringService)
     {
         this._sessionContext = sessionContext ?? throw new ArgumentNullException(nameof(sessionContext));
@@ -54,7 +52,7 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
         this._sessionContext.EnsureAuthenticated();
 
         const string BASE_SQL = """
-            SELECT Id, Name, Description 
+            SELECT [Id], [Name], [Description], [NasCanRead], [NasCanWrite] 
             FROM Roles
             """;
 
@@ -86,13 +84,17 @@ internal sealed class SqliteRolesReadRepository : IRolesReadRepository
         int idIndex = reader.GetOrdinal("Id");
         int nameIndex = reader.GetOrdinal("Name");
         int descriptionIndex = reader.GetOrdinal("Description");
+        int NasCanReadIndex = reader.GetOrdinal("NasCanRead");
+        int NasCanWriteIndex = reader.GetOrdinal("NasCanWrite");
 
         while (reader.Read())
         {
             roles.Add(new RolesDto(
                 id: reader.GetInt64(idIndex),
                 name: reader.GetString(nameIndex),
-                description: reader.GetString(descriptionIndex)));
+                description: reader.GetString(descriptionIndex),
+                nasCanRead: reader.GetInt64(NasCanReadIndex) == 1,
+                nasCanWrite: reader.GetInt64(NasCanWriteIndex) == 1 ));
         }
 
         return roles;

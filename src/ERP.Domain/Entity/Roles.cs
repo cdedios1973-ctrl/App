@@ -10,6 +10,8 @@ public sealed record class Roles
     public long Id { get; init; }
     public string Name { get; init; }
     public string Description { get; init; }
+    public bool NasCanRead { get; init; }
+    public bool NasCanWrite { get; init; }
 
     /// <summary>
     /// Inicializa una nueva instancia <see cref="Roles"/>.
@@ -17,10 +19,14 @@ public sealed record class Roles
     /// <param name="id">Roles.Id (PK)</param>
     /// <param name="name">Roles.Name</param>
     /// <param name="description">Roles.Description</param>
-    public Roles(long id, string name, string description) 
+    /// <param name="nasCanRead">Roles.NasCanRead</param>
+    /// <param name="nasCanWrite">Roles.NasCanWrite</param>
+    public Roles(long id, string name, string description, bool nasCanRead, bool nasCanWrite) 
     {
         this.Id = id;
         this.Name = name;
         this.Description = description;
+        this.NasCanRead = nasCanRead;
+        this.NasCanWrite = nasCanWrite;
     }
 }

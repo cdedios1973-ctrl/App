@@ -9,6 +9,8 @@ public interface IRolView
     long RolId { get; set; }
     string RolName { get; set; }
     string RolDescription { get; set; }
+    bool RolNasCanRead { get; set; }
+    bool RolNasCanWrite { get; set; }
 
     RolesDto? SelectedRole { get; }
 

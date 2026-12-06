@@ -16,6 +16,7 @@ public interface IDatabaseConfig
 public interface IStorageConfig
 {
     public string LocalXMLPath { get; }
+    public string LocalInboxPath { get; }
 }
 
 public sealed record class AppConfigEntity : IDatabaseConfig, IStorageConfig
@@ -25,14 +26,17 @@ public sealed record class AppConfigEntity : IDatabaseConfig, IStorageConfig
     public string LocalDatabasePath { get; init; }
     public string NetworkDatabasePath { get; init; }
     public string LocalXMLPath { get; init; }
+    public string LocalInboxPath { get; init; }
 
-    public AppConfigEntity(ConnectionStringsConfig connectionStrings, string databaseName, string localDatabasePath, string networkDatabasePath, string localXMLPath)
+    public AppConfigEntity(ConnectionStringsConfig connectionStrings, string databaseName, string localDatabasePath, 
+        string networkDatabasePath, string localXMLPath, string localInboxPath)
     {
         this.ConnectionStrings = connectionStrings;
         this.DatabaseName = databaseName;
         this.LocalDatabasePath = localDatabasePath;
         this.NetworkDatabasePath = networkDatabasePath;
         this.LocalXMLPath = localXMLPath;
+        this.LocalInboxPath = localInboxPath;
     }
 }
 

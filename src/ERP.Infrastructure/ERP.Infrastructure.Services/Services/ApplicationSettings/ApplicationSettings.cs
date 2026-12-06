@@ -41,7 +41,9 @@ internal sealed class ApplicationSettings
             databaseName        : GetRequiredSetting(config["DatabaseName"], "DatabaseName"),
             localDatabasePath   : GetRequiredSetting(config["LocalDatabasePath"], "LocalDatabasePath"),
             networkDatabasePath : GetRequiredSetting(config["NetworkDatabasePath"], "NetworkDatabasePath"),
-            localXMLPath        : GetRequiredSetting(config["LocalXMLPath"], "LocalXMLPath"));
+            localXMLPath        : GetRequiredSetting(config["LocalXMLPath"], "LocalXMLPath"),
+            localInboxPath      : GetRequiredSetting(config["LocalInboxPath"], "LocalInboxPath")
+            );
     }
 
     private static string GetRequiredSetting(string? value, string keyName)
