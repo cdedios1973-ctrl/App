@@ -331,7 +331,6 @@
         private TextBox txtName;
         private Label lblDescription;
         private Label lblNas;
-        private CheckBox checkBox2;
         private CheckBox chkNasRead;
         private CheckBox chkNasWrite;
     }

@@ -1,4 +1,5 @@
-﻿using ERP.Application.Modules.Rol;
+﻿using ERP.Application.Modules.Nas;
+using ERP.Application.Modules.Rol;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Helper;
 
@@ -37,9 +38,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.chkUserActive.Checked = this._parentView.IsActive;
 
             this.btnDelete.Enabled = (this._parentView.UserId > 0);
-            this.btnSave.Click += btnSave_Click;
-            this.btnDelete.Click += btnDelete_Click;
-            this.btnClose.Click += btnClose_Click;
+            this.btnSave.Click += BtnSave_Click;
+            this.btnDelete.Click += BtnDelete_Click;
+            this.btnClose.Click += BtnClose_Click;
             this.FormClosed += FrmUserDetail_FormClosed;
         }
 
@@ -52,19 +53,19 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private void FrmUserDetail_FormClosed(object? sender, FormClosedEventArgs e)
         {
             this.Load -= FrmUserDetail_Load;
-            this.btnSave.Click -= btnSave_Click;
-            this.btnDelete.Click -= btnDelete_Click;
-            this.btnClose.Click -= btnClose_Click;
+            this.btnSave.Click -= BtnSave_Click;
+            this.btnDelete.Click -= BtnDelete_Click;
+            this.btnClose.Click -= BtnClose_Click;
             this.FormClosed -= FrmUserDetail_FormClosed;
         }
 
-        private void btnSave_Click(object? sender, EventArgs e)
+        private void BtnSave_Click(object? sender, EventArgs e)
         {
             this.SetUserData();
             SaveRequested?.Invoke(this, EventArgs.Empty);
         }
 
-        private void btnDelete_Click(object? sender, EventArgs e)
+        private void BtnDelete_Click(object? sender, EventArgs e)
         {
             var confirm = MessageBox.Show( "¿Seguro que deseas eliminar este usuario?",
                 "Confirmar eliminación",
@@ -73,9 +74,30 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             if (confirm == DialogResult.Yes)
                 DeleteRequested?.Invoke(this, EventArgs.Empty);
         }
-        private void btnClose_Click(object? sender, EventArgs e)
+        private void BtnClose_Click(object? sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
+        }
+
+        public void SetDocuments(List<NasDocumentDto> documents) // <--
+        {
+            if (documents != null && documents.Count > 0)
+            { 
+                this.flpDocuments.Controls.Clear();
+                foreach (NasDocumentDto document in documents) 
+                {
+                    var doc = new Label()
+                    {
+                        Width = 100,
+                        Height = 30,
+                        Text = document.Name,
+                        TextAlign = ContentAlignment.MiddleCenter,
+                        BorderStyle = BorderStyle.None,
+                        BackColor = Color.Transparent
+                    };
+                    this.flpDocuments.Controls.Add(doc);
+                }
+            }
         }
 
         private void SetUserData()

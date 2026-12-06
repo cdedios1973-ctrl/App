@@ -1,34 +1,42 @@
 ﻿using System;
+
 using ERP.Application.Common;
 using ERP.Application.Modules.Users;
-using ERP.Application.Modules.Users.Service;
 using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.Nas;
+using ERP.Application.Modules.Nas.Service;
 using ERP.Application.Modules.Rol.Service;
+using ERP.Application.Modules.Users.Service;
 using ERP.Domain.Interfaces.Authentication;
-
 /// <summary>
 /// 
 /// </summary>
 namespace ERP.Views.Presenter.Modules.Users;
+
+// TODO : Crear interfaz independiente para el NAS.
 
 public sealed class UsersPresenter
 {
     private readonly IUsersView _view;
     private readonly ISessionContext _sessionContext;
     private readonly IUserReadService _userReadService;
-    private readonly IRolesReadService _rolesReadService;
     private readonly IUserWriteService _userWriteService;
+    private readonly IRolesReadService _rolesReadService;
+    private readonly INasReadService _nasReadService;
 
     public UsersPresenter(IUsersView userView, ISessionContext sessionContext,
         IUserWriteService userWriteService, IUserReadService userReadService,
-        IRolesReadService rolesReadService)
+        IRolesReadService rolesReadService, 
+        INasReadService nasReadService) // <--
     {
         this._view = userView ?? throw new ArgumentNullException(nameof(userView));
         this._sessionContext = sessionContext ?? throw new UnauthorizedAccessException(nameof(sessionContext));
         this._userReadService = userReadService ?? throw new ArgumentNullException(nameof(userReadService));
         this._userWriteService = userWriteService ?? throw new ArgumentNullException(nameof(userWriteService));
         this._rolesReadService = rolesReadService ?? throw new ArgumentNullException(nameof(rolesReadService));
+        this._nasReadService = nasReadService ?? throw new ArgumentNullException(nameof(nasReadService)); // <--
 
+        this._view.UserDoubleClick += OnUserDoubleClick; // <--
         this._view.SaveClick += OnSaveClick;
         this._view.DeleteClick += OnDeleteClick;
         this._view.ApplyFilterClick += OnApplyFilter;
@@ -55,6 +63,7 @@ public sealed class UsersPresenter
         this._view.ApplyFilterClick -= OnApplyFilter;
         this._view.ViewLoaded -= OnViewLoaded;
         this._view.ViewClosed -= OnViewClosed;
+        this._view.UserDoubleClick -= OnUserDoubleClick; // <--
     }
 
     private void OnApplyFilter(object? sender, EventArgs e)
@@ -62,6 +71,24 @@ public sealed class UsersPresenter
         var filteredUsers = this._userReadService.SearchUsers(new UserFilterDto(0, 0, this._view.FilterActive, null, this._view.FilterSurname?.Trim()));
         this._view.SetUsers(filteredUsers);
     }
+
+    // TODO : crear Interfaz para NAS por CIF/NIF , osea, por entidad, aparte de la especifica del modulo
+    private async void OnUserDoubleClick(object? sender, EventArgs e) // <--
+    {
+        // TODO : cambiar a operationresult.
+        try
+        {
+            string countryIdentity = this._view.CountryIdentity;
+            List<NasDocumentDto> documents = await this._nasReadService.SearchDocumentAsync(new NasFilterDto(countryIdentity, "user")); // <--
+            this._view.SetNasDocuments(documents); // <--
+        }
+        catch (Exception ex) 
+        {
+            this._view.DisplayErrors(["Error al acceder al NAS.", ex.Message]);
+        }
+
+    }
+
 
     private void OnSaveClick(object? sender, EventArgs e)
     {

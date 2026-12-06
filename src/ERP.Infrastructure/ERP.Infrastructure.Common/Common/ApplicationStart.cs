@@ -13,6 +13,7 @@ public static class ApplicationStart
             .AddSecurity()
             .AddConfiguration()
             .AddRepositories()
-            .AddBusinessServices();
+            .AddBusinessServices()
+            .AddNasServicesModule();
     }
 }

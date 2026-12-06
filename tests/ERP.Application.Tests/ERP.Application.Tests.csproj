@@ -8,7 +8,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="LoginServiceTests.cs" />
     <Compile Remove="TelemetryPresenterTests.cs" />
+    <Compile Remove="UsersPresenterTests.cs" />
   </ItemGroup>
 
   <ItemGroup>

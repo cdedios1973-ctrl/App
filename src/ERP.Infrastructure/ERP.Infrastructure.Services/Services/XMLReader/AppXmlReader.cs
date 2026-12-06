@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Xml;
+using ERP.Application.Common.Interfaces;
 using ERP.Domain.Entity.AppConfig;
 using ERP.Infrastructure.Services.Interfaces;
 
@@ -14,10 +15,12 @@ internal sealed class AppXmlReader : IAppXmlReader
     private const string MISSING_KEY    = "Key to search cannot be empty";
     private const string MISSING_VALUE  = "Key value is empty, verify config file";
     private readonly IStorageConfig _storageConfig;
+    private readonly IFileSystemService _fileSystemService;
 
-    internal AppXmlReader(IStorageConfig storageConfig) 
+    internal AppXmlReader(IStorageConfig storageConfig, IFileSystemService fileSystemService) 
     {
         this._storageConfig = storageConfig ?? throw new ArgumentNullException(nameof(storageConfig), MISSING_FILE);
+        this._fileSystemService = fileSystemService ?? throw new ArgumentNullException(nameof(fileSystemService));
     }
    
     public string GetValueByKey(string keyToSearch)
@@ -26,10 +29,10 @@ internal sealed class AppXmlReader : IAppXmlReader
             throw new ArgumentException(MISSING_KEY, keyToSearch);
 
         string xmlPath = this._storageConfig.LocalXMLPath;
-        string fileName = Path.Combine(xmlPath, "config.xml");
+        string fileName = this._fileSystemService.ResolveFilePath(xmlPath, "config.xml");
         string value = string.Empty;
 
-        if (File.Exists(fileName))
+        if (this._fileSystemService.FileExists(fileName))
         {
             XmlDocument xmlDoc = new XmlDocument();
             xmlDoc.Load(fileName);

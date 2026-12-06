@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+
+using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
 
 namespace ERP.Views.Presenter.Modules.Users;
 
+// TODO : Crear interface para el NAS.
 public interface IUsersView
 {
     // Filtros
@@ -27,9 +30,11 @@ public interface IUsersView
     event EventHandler? ApplyFilterClick;
     event EventHandler? ViewLoaded;
     event EventHandler? ViewClosed;
+    event EventHandler? UserDoubleClick; // <--
 
     void SetUsers(List<UserDto>? users);
     void SetRoles(List<RolesDto>? roles);
+    void SetNasDocuments(List<NasDocumentDto> documents); // <--
     void DisplayErrors(List<string> errores);
 
 }

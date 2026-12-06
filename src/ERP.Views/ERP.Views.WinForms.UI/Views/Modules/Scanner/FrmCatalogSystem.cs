@@ -6,6 +6,9 @@ using System.Windows.Forms;
 
 using ERP.Views.WinForms.UI.Helper;
 
+
+// TODO : Prototipando.
+
 namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
 {
     public partial class FrmCatalogSystem : Form
@@ -19,6 +22,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
 
         public FrmCatalogSystem(Form parent, string fileName) : this()
         {
+            if (string.IsNullOrEmpty(fileName))
+                throw new ArgumentNullException(nameof(fileName));
             this._fileName = fileName;
             this.InitilizeForm(parent);
         }

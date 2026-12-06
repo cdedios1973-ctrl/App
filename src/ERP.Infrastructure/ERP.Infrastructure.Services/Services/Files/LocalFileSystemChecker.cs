@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+
 using ERP.Application.Common.Interfaces;
 
 namespace ERP.Infrastructure.Services.Files;
@@ -47,4 +48,3 @@ internal sealed class LocalFileSystemChecker : IFileSystemService
         return false;
     }
 }
-

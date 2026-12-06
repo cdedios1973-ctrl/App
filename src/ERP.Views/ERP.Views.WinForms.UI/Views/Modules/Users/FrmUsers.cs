@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
 
+using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Users;
@@ -18,6 +19,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public event EventHandler? ApplyFilterClick;
         public event EventHandler? ViewClosed;
         public event EventHandler? ViewLoaded;
+        public event EventHandler? UserDoubleClick; // <--
 
         // Datos del formulario
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -43,8 +45,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private UserDto? _selectedUser;
         public UserDto? SelectedUser => _selectedUser;
         private List<RolesDto>? _roles;
-
         private bool _operationFailed;
+        private FrmUserDetail? _currentModal; // <--
 
         public FrmUsers()
         {
@@ -86,12 +88,19 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             ViewClosed?.Invoke(this, EventArgs.Empty);
             this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
             this.Load -= OnControlLoad;
+            this.FormClosing -= OnFormClosing;
+            this.btnFilter.Click -= OnBtnFilterClick;
+            this.btnInsert.Click -= OnBtnInsertClick;
         }
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
             this._selectedUser = new UserDto(0, "", "", "", "", 0, true);
             ShowUserDetail(this._selectedUser);
+        }
+        public void SetNasDocuments(List<NasDocumentDto> documents)
+        {
+            this._currentModal?.SetDocuments(documents);
         }
 
         public void SetRoles(List<RolesDto>? roles)
@@ -112,9 +121,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             {
                 var card = new icardListUser();
                 card.SetUserData($"{user.Surname}\n{user.Name}", user);
-                card.Click += (s, e) =>
+                card.DoubleClick += (s, e) =>
                 {
-                    _selectedUser = user;
+                    this._selectedUser = user;
+                    this.CountryIdentity = user.CountryIdentity; // <--
+                    UserDoubleClick?.Invoke(this, EventArgs.Empty); // <--
                     this.ShowUserDetail(user);
                 };
                 flpUsers.Controls.Add(card);
@@ -153,6 +164,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
                     modal.Close();
                 }
             };
+
+            this._currentModal = modal; // <--
 
             var result = modal.ShowDialog(this);
             if (result != DialogResult.Cancel)

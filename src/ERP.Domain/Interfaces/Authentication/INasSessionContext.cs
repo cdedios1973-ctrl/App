@@ -15,4 +15,7 @@ public interface INasSessionContext
     void EnsureReadAccess();
     void EnsureWriteAccess();
 
+    void SetAuthToken(string token);
+    string? GetAuthToken();
+
 }

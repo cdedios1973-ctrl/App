@@ -51,12 +51,14 @@
             pbIcon = new PictureBox();
             label1 = new Label();
             pnlDocs = new Panel();
+            flpDocuments = new FlowLayoutPanel();
             label2 = new Label();
             pnlDetail.SuspendLayout();
             pnlActions.SuspendLayout();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlDocs.SuspendLayout();
+            flpDocuments.SuspendLayout();
             SuspendLayout();
             // 
             // pnlDetail
@@ -335,21 +337,31 @@
             // 
             // pnlDocs
             // 
-            pnlDocs.Controls.Add(label2);
+            pnlDocs.Controls.Add(flpDocuments);
             pnlDocs.Dock = DockStyle.Bottom;
             pnlDocs.Location = new Point(0, 365);
             pnlDocs.Name = "pnlDocs";
             pnlDocs.Size = new Size(676, 41);
             pnlDocs.TabIndex = 100;
             // 
+            // flpDocuments
+            // 
+            flpDocuments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            flpDocuments.Controls.Add(label2);
+            flpDocuments.Location = new Point(62, 0);
+            flpDocuments.Name = "flpDocuments";
+            flpDocuments.Padding = new Padding(5, 5, 0, 0);
+            flpDocuments.Size = new Size(540, 38);
+            flpDocuments.TabIndex = 0;
+            // 
             // label2
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(66, 12);
+            label2.Location = new Point(8, 5);
             label2.Name = "label2";
-            label2.Size = new Size(149, 15);
+            label2.Size = new Size(156, 27);
             label2.TabIndex = 0;
             label2.Text = "Sin Documentos asociados";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FrmUserDetail
             // 
@@ -370,7 +382,7 @@
             pnlHeader.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlDocs.ResumeLayout(false);
-            pnlDocs.PerformLayout();
+            flpDocuments.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -400,5 +412,6 @@
         private Panel pnlDocs;
         private Label lblDocs;
         private Label label2;
+        private FlowLayoutPanel flpDocuments;
     }
 }

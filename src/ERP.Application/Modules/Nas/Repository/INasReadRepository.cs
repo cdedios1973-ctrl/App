@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ERP.Application.Modules.Nas.Repository;
 
@@ -13,7 +14,7 @@ public interface INasReadRepository
     /// </summary>
     /// <param name="filter">El filtro.</param>
     /// <returns>Devuelve una lista de documentos (dto).</returns>
-    List<NasDocumentDto> SearchByEntityIdentity(NasFilterDto filter);
-    List<NasDocumentDto> SearchByPending(NasFilterDto filter);
+    Task<List<NasDocumentDto>> SearchByEntityIdentityAsync(NasFilterDto filter);
+    Task<List<NasDocumentDto>> SearchByPendingAsync(NasFilterDto filter);
 
 }
