@@ -13,9 +13,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastru
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{F8430072-31EF-48F4-8B72-7E12E19B8CA9}"
 	ProjectSection(SolutionItems) = preProject
-		docs\ARCHITECTURE.md = docs\ARCHITECTURE.md
-		docs\esquema.md = docs\esquema.md
-		docs\Indice.md = docs\Indice.md
+		docs\architecture.md = docs\architecture.md
+		docs\indice.md = docs\indice.md
+		docs\ui-preview.png = docs\ui-preview.png
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "adr", "adr", "{F1E23E01-AA40-4685-AF3E-107B78048B69}"
@@ -37,10 +37,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "adr", "adr", "{F1E23E01-AA4
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "research", "research", "{2293CF86-01F6-4298-99C1-083DF9A7623D}"
 	ProjectSection(SolutionItems) = preProject
-		docs\research\01_JsonConfig.md = docs\research\01_JsonConfig.md
-		docs\research\depuracion.md = docs\research\depuracion.md
-		docs\research\guia_winforms_linux_gtk.md = docs\research\guia_winforms_linux_gtk.md
-		docs\research\Net_AOT.md = docs\research\Net_AOT.md
+		docs\research\Instalacion WSL2 .rtf = docs\research\Instalacion WSL2 .rtf
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ERP.Domain", "src\ERP.Domain\ERP.Domain.csproj", "{27E9B618-DB8B-5029-04FD-F718F2C32252}"

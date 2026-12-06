@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
@@ -36,6 +35,7 @@
             lblModulePath = new Label();
             mnuMain = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
+            tsmScanner = new ToolStripMenuItem();
             tsmClose = new ToolStripMenuItem();
             statusBar = new StatusStrip();
             pnlMenu = new Panel();
@@ -75,8 +75,8 @@
             lblSep001 = new Label();
             lbl01 = new Label();
             pnlWindows = new Panel();
+            panel1 = new Panel();
             btnWindows = new Button();
-            tsmScanner = new ToolStripMenuItem();
             pnlTitle.SuspendLayout();
             mnuMain.SuspendLayout();
             pnlMenu.SuspendLayout();
@@ -88,6 +88,7 @@
             flowLayoutPanel4.SuspendLayout();
             flpAdmin.SuspendLayout();
             pnlWindows.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // pnlTitle
@@ -110,10 +111,10 @@
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
             btnMinimize.ForeColor = Color.Black;
-            btnMinimize.Location = new Point(1314, 0);
+            btnMinimize.Location = new Point(1289, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
-            btnMinimize.Size = new Size(23, 34);
+            btnMinimize.Size = new Size(35, 34);
             btnMinimize.TabIndex = 5;
             btnMinimize.Text = "0";
             btnMinimize.UseVisualStyleBackColor = true;
@@ -125,10 +126,10 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
             btnClose.ForeColor = Color.Black;
-            btnClose.Location = new Point(1337, 0);
+            btnClose.Location = new Point(1324, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
-            btnClose.Size = new Size(23, 34);
+            btnClose.Size = new Size(36, 34);
             btnClose.TabIndex = 6;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
@@ -153,14 +154,14 @@
             lblModulePath.Margin = new Padding(4);
             lblModulePath.Name = "lblModulePath";
             lblModulePath.Padding = new Padding(4);
-            lblModulePath.Size = new Size(401, 33);
+            lblModulePath.Size = new Size(405, 33);
             lblModulePath.TabIndex = 0;
             lblModulePath.Text = "Inicio";
             lblModulePath.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // mnuMain
             // 
-            mnuMain.BackColor = Color.FromArgb(224, 224, 224);
+            mnuMain.BackColor = Color.LightGray;
             mnuMain.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem });
             mnuMain.Location = new Point(0, 34);
             mnuMain.Name = "mnuMain";
@@ -174,6 +175,12 @@
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(75, 20);
             fileToolStripMenuItem.Text = "&Aplicación";
+            // 
+            // tsmScanner
+            // 
+            tsmScanner.Name = "tsmScanner";
+            tsmScanner.Size = new Size(181, 22);
+            tsmScanner.Text = "&Sistema de escanner";
             // 
             // tsmClose
             // 
@@ -470,9 +477,9 @@
             btnDashboard.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDashboard.Location = new Point(31, 4);
+            btnDashboard.Location = new Point(35, 3);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(100, 30);
+            btnDashboard.Size = new Size(95, 30);
             btnDashboard.TabIndex = 0;
             btnDashboard.Text = "⊞ Inicio";
             btnDashboard.UseVisualStyleBackColor = false;
@@ -480,17 +487,18 @@
             // flpNavigation
             // 
             flpNavigation.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            flpNavigation.BackColor = Color.FromArgb(224, 224, 224);
+            flpNavigation.BackColor = Color.Transparent;
             flpNavigation.FlowDirection = FlowDirection.TopDown;
-            flpNavigation.Location = new Point(23, 40);
+            flpNavigation.Location = new Point(26, 43);
             flpNavigation.Name = "flpNavigation";
             flpNavigation.Padding = new Padding(5, 1, 5, 5);
-            flpNavigation.Size = new Size(116, 645);
+            flpNavigation.Size = new Size(116, 642);
             flpNavigation.TabIndex = 18;
             flpNavigation.WrapContents = false;
             // 
             // pnlDashboard
             // 
+            pnlDashboard.BackColor = Color.WhiteSmoke;
             pnlDashboard.Controls.Add(flowLayoutPanel3);
             pnlDashboard.Controls.Add(flowLayoutPanel4);
             pnlDashboard.Controls.Add(flpAdmin);
@@ -676,39 +684,41 @@
             // 
             // pnlWindows
             // 
-            pnlWindows.BackColor = Color.FromArgb(224, 224, 224);
-            pnlWindows.Controls.Add(btnWindows);
-            pnlWindows.Controls.Add(btnDashboard);
+            pnlWindows.BackColor = Color.FromArgb(220, 227, 236);
+            pnlWindows.Controls.Add(panel1);
             pnlWindows.Controls.Add(flpNavigation);
             pnlWindows.Dock = DockStyle.Right;
-            pnlWindows.Location = new Point(1216, 58);
+            pnlWindows.Location = new Point(1215, 58);
             pnlWindows.Name = "pnlWindows";
-            pnlWindows.Size = new Size(144, 688);
+            pnlWindows.Size = new Size(145, 688);
             pnlWindows.TabIndex = 20;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(220, 227, 236);
+            panel1.Controls.Add(btnDashboard);
+            panel1.Controls.Add(btnWindows);
+            panel1.Location = new Point(3, 3);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(139, 36);
+            panel1.TabIndex = 0;
             // 
             // btnWindows
             // 
             btnWindows.BackColor = Color.LightGray;
             btnWindows.FlatStyle = FlatStyle.Flat;
-            btnWindows.Location = new Point(0, 265);
+            btnWindows.Location = new Point(3, 3);
             btnWindows.Name = "btnWindows";
-            btnWindows.Size = new Size(17, 92);
+            btnWindows.Size = new Size(23, 30);
             btnWindows.TabIndex = 19;
-            btnWindows.Text = "<<";
+            btnWindows.Text = "";
             btnWindows.UseVisualStyleBackColor = false;
-            // 
-            // tsmScanner
-            // 
-            tsmScanner.Name = "tsmScanner";
-            tsmScanner.Size = new Size(181, 22);
-            tsmScanner.Text = "&Sistema de escanner";
             // 
             // FrmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(220, 227, 236);
-            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackColor = Color.WhiteSmoke;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1360, 768);
             Controls.Add(pnlWindows);
@@ -738,6 +748,7 @@
             flowLayoutPanel4.ResumeLayout(false);
             flpAdmin.ResumeLayout(false);
             pnlWindows.ResumeLayout(false);
+            panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -792,5 +803,6 @@
         private Panel pnlWindows;
         private Button btnWindows;
         private ToolStripMenuItem tsmScanner;
+        private Panel panel1;
     }
 }

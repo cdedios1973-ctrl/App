@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLoginService));
             txtPass = new TextBox();
             txtUser = new TextBox();
             lblPassword = new Label();
@@ -208,7 +207,7 @@
             // pbIcon
             // 
             pbIcon.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pbIcon.Image = (Image)resources.GetObject("pbIcon.Image");
+            pbIcon.Image = Properties.Resources.IconoUser;
             pbIcon.Location = new Point(13, 12);
             pbIcon.Name = "pbIcon";
             pbIcon.Size = new Size(233, 50);

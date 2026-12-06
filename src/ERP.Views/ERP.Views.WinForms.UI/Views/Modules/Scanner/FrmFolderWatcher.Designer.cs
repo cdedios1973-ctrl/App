@@ -38,7 +38,7 @@
             // 
             // pnlTitle
             // 
-            pnlTitle.BackColor = Color.FromArgb(45, 45, 45);
+            pnlTitle.BackColor = Color.Silver;
             pnlTitle.Controls.Add(lblTitle);
             pnlTitle.Controls.Add(btnClose);
             pnlTitle.Dock = DockStyle.Top;
@@ -46,16 +46,18 @@
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Margin = new Padding(4, 3, 4, 3);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(441, 26);
+            pnlTitle.Size = new Size(390, 22);
             pnlTitle.TabIndex = 4;
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblTitle.Location = new Point(5, 5);
+            lblTitle.BackColor = Color.Transparent;
+            lblTitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblTitle.ForeColor = Color.FromArgb(64, 64, 64);
+            lblTitle.Location = new Point(25, 4);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(185, 15);
+            lblTitle.Size = new Size(175, 13);
             lblTitle.TabIndex = 5;
             lblTitle.Text = "Archivos pendientes de procesar";
             // 
@@ -65,7 +67,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 9F, FontStyle.Bold, GraphicsUnit.Point, 2);
-            btnClose.Location = new Point(874, 3);
+            btnClose.Location = new Point(823, 3);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(23, 23);
@@ -78,9 +80,9 @@
             flpFiles.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             flpFiles.AutoScroll = true;
             flpFiles.BorderStyle = BorderStyle.FixedSingle;
-            flpFiles.Location = new Point(103, 32);
+            flpFiles.Location = new Point(110, 28);
             flpFiles.Name = "flpFiles";
-            flpFiles.Size = new Size(335, 56);
+            flpFiles.Size = new Size(268, 32);
             flpFiles.TabIndex = 5;
             // 
             // btnScan
@@ -92,9 +94,9 @@
             btnScan.FlatStyle = FlatStyle.Flat;
             btnScan.Font = new Font("Segoe UI", 9.75F);
             btnScan.ForeColor = Color.White;
-            btnScan.Location = new Point(5, 32);
+            btnScan.Location = new Point(12, 28);
             btnScan.Name = "btnScan";
-            btnScan.Size = new Size(92, 56);
+            btnScan.Size = new Size(92, 32);
             btnScan.TabIndex = 7;
             btnScan.Tag = "";
             btnScan.Text = " &Escanear";
@@ -104,7 +106,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(441, 99);
+            ClientSize = new Size(390, 71);
             Controls.Add(btnScan);
             Controls.Add(flpFiles);
             Controls.Add(pnlTitle);
