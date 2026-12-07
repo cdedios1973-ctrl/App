@@ -11,6 +11,7 @@ using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows.Forms;
+using ERP.Views.Presenter.Modules.Nas;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -42,6 +43,7 @@ internal static class Program
             // Formulario : Mantenimiento de Usuario
             services.AddScoped<FrmUsers>();
             services.AddScoped<IUsersView>(provider => provider.GetRequiredService<FrmUsers>());
+            services.AddScoped<INasModuleView>(provider => provider.GetRequiredService<FrmUsers>());
             services.AddTransient<UsersPresenter>();
 
             // Formulario : Mantenimiento de Roles

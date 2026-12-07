@@ -7,7 +7,7 @@ using ERP.Application.Common.Interfaces;
 
 namespace ERP.Infrastructure.Services;
 
-internal sealed class ApplicationSettings
+internal sealed class ApplicationSettings // <--
 {
     private readonly string _appPath = AppContext.BaseDirectory;
     private readonly IFileSystemService _fileSystemService;
@@ -35,6 +35,9 @@ internal sealed class ApplicationSettings
             .Build();
 
         string connection = GetRequiredSetting(config.GetConnectionString("SqliteConnection"), "SqliteConnection");
+        string nasUsername = GetRequiredSetting(config["NasCredentials:Username"], "NasCredentials:Username");
+        string nasPassword = GetRequiredSetting(config["NasCredentials:Password"], "NasCredentials:Password");
+        string nasHttpAddress = GetRequiredSetting(config["NasCredentials:NasHttpAddress"], "NasCredentials:NasHttpAddress");
 
         return new AppConfigEntity(
             new ConnectionStringsConfig(connection),
@@ -42,7 +45,8 @@ internal sealed class ApplicationSettings
             localDatabasePath   : GetRequiredSetting(config["LocalDatabasePath"], "LocalDatabasePath"),
             networkDatabasePath : GetRequiredSetting(config["NetworkDatabasePath"], "NetworkDatabasePath"),
             localXMLPath        : GetRequiredSetting(config["LocalXMLPath"], "LocalXMLPath"),
-            localInboxPath      : GetRequiredSetting(config["LocalInboxPath"], "LocalInboxPath")
+            localInboxPath      : GetRequiredSetting(config["LocalInboxPath"], "LocalInboxPath"),
+            new NasConfig(nasUsername, nasPassword, nasHttpAddress)
             );
     }
 

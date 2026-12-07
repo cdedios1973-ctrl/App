@@ -79,7 +79,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.DialogResult = DialogResult.Cancel;
         }
 
-        public void SetDocuments(List<NasDocumentDto> documents) // <--
+        public void SetDocuments(List<NasDocumentDto> documents) // <-- cambiar la operativa a mostrar numero documentos relacionados y al hacer click mostrar pantalla del NAS
         {
             if (documents != null && documents.Count > 0)
             { 

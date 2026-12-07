@@ -6,20 +6,20 @@ using System.Windows.Forms;
 using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Rol;
 using ERP.Application.Modules.Users;
+using ERP.Views.Presenter.Modules.Nas;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Users
 {
-    public partial class FrmUsers : Form, IUsersView
+    public partial class FrmUsers : Form, IUsersView, INasModuleView
     {
-        // Eventos del presenter
+        public event EventHandler? SelectDoubleClick;
         public event EventHandler? SaveClick;
         public event EventHandler? DeleteClick;
         public event EventHandler? ApplyFilterClick;
         public event EventHandler? ViewClosed;
         public event EventHandler? ViewLoaded;
-        public event EventHandler? UserDoubleClick; // <--
 
         // Datos del formulario
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -80,7 +80,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         {
             ViewLoaded?.Invoke(this, EventArgs.Empty);
         } 
+
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+
         private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
 
         private void OnFormClosing(object? sender, EventArgs e)
@@ -125,7 +127,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
                 {
                     this._selectedUser = user;
                     this.CountryIdentity = user.CountryIdentity; // <--
-                    UserDoubleClick?.Invoke(this, EventArgs.Empty); // <--
+                    SelectDoubleClick?.Invoke(this, EventArgs.Empty); // <--
                     this.ShowUserDetail(user);
                 };
                 flpUsers.Controls.Add(card);

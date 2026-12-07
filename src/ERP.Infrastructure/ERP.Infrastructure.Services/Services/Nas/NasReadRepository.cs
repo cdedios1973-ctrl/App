@@ -6,19 +6,20 @@ using System.Threading.Tasks;
 
 using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Nas.Repository;
+using ERP.Application.Modules.Nas.Service;
 using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Infrastructure.Services.Nas;
 
-// TODO : cambiar el login de nas a servicio de login NAS.
 public class NasReadRepository : INasReadRepository
 {
     private readonly INasSessionContext _nasSessionContext;
+    private readonly INasLoginService _nasLoginService;
     private readonly HttpClient _httpClient;
-    
-    // TODO : Interfaz
-    public NasReadRepository(INasSessionContext nasSessionContext, HttpClient httpClient)
+   
+    public NasReadRepository(INasLoginService nasLoginService, INasSessionContext nasSessionContext, HttpClient httpClient) // TODO : Interfaz
     {
+        this._nasLoginService = nasLoginService ?? throw new ArgumentNullException(nameof(nasLoginService));
         this._nasSessionContext = nasSessionContext ?? throw new ArgumentNullException(nameof(nasSessionContext));
         this._httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
     }
@@ -30,7 +31,7 @@ public class NasReadRepository : INasReadRepository
         if (filter == null || string.IsNullOrWhiteSpace(filter.EntityIdentity))
             throw new ArgumentNullException(nameof(filter));
 
-        await this.AuthenticateAsync();
+        await this._nasLoginService.AuthenticateNasAsync();
 
         //var folder = await this._httpClient.GetFromJsonAsync<FileBrowserResourceDto>($"api/resources/{filter.EntityIdentity}");
         using var response = await this._httpClient.GetAsync($"api/resources/{filter.EntityIdentity}");
@@ -39,6 +40,8 @@ public class NasReadRepository : INasReadRepository
             return new List<NasDocumentDto>();
 
         response.EnsureSuccessStatusCode();
+
+        // TODO : Revisar para AOT
         var folder = await response.Content.ReadFromJsonAsync<FileBrowserResourceDto>();
 
         if (folder?.Items == null)
@@ -59,25 +62,5 @@ public class NasReadRepository : INasReadRepository
     public async Task<List<NasDocumentDto>> SearchByPendingAsync(NasFilterDto filter)
     {
         throw new NotImplementedException();
-    }
-
-    // TODO : cambiar a servicio de autenticacion del Nas.
-    private async Task AuthenticateAsync()
-    {
-        // TODO : Mover a secrets.
-        var credentials = new
-        {
-            username = "demo", //
-            password = "demo12345678" //
-        };
-
-        using var response = await this._httpClient.PostAsJsonAsync("api/login", credentials);
-        response.EnsureSuccessStatusCode();
-
-        var token = await response.Content.ReadAsStringAsync();
-
-        this._nasSessionContext.SetAuthToken(token);
-        this._httpClient.DefaultRequestHeaders.Remove("X-Auth");
-        this._httpClient.DefaultRequestHeaders.Add("X-Auth", token);
     }
 }
