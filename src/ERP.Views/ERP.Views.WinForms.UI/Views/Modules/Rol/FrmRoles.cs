@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using ERP.Application.Modules.Rol;
 using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
+using ERP.Views.WinForms.UI.Helper;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
@@ -49,6 +50,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this.flpRoles.AutoScroll = false;
             this.flpRoles.VerticalScroll.Visible = false;
             this.flpRoles.AutoScroll = true;
+            
+            UIHelper.RoundControl(this,15);
         }
 
         private void OnControlLoad(object? sender, EventArgs e)

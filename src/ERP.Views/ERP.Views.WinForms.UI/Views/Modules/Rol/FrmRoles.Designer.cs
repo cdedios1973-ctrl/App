@@ -58,7 +58,7 @@
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.LightGray;
+            pnlHeader.BackColor = Color.FromArgb(15, 76, 129);
             pnlHeader.Controls.Add(btnMinimize);
             pnlHeader.Controls.Add(btnClose);
             pnlHeader.Controls.Add(pbIcon);
@@ -75,7 +75,7 @@
             btnMinimize.FlatAppearance.BorderSize = 0;
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
-            btnMinimize.ForeColor = Color.Black;
+            btnMinimize.ForeColor = Color.White;
             btnMinimize.Location = new Point(717, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
@@ -91,7 +91,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
-            btnClose.ForeColor = Color.Black;
+            btnClose.ForeColor = Color.White;
             btnClose.Location = new Point(747, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
@@ -115,6 +115,7 @@
             // 
             lblRolesTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblRolesTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblRolesTitle.ForeColor = Color.White;
             lblRolesTitle.Location = new Point(276, 4);
             lblRolesTitle.Name = "lblRolesTitle";
             lblRolesTitle.Size = new Size(181, 23);
@@ -176,7 +177,7 @@
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(777, 251);
             Controls.Add(pnlContainer);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             Name = "FrmRoles";
             ShowInTaskbar = false;

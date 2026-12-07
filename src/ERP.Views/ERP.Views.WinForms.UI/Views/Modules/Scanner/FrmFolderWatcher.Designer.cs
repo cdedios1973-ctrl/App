@@ -38,7 +38,7 @@
             // 
             // pnlTitle
             // 
-            pnlTitle.BackColor = Color.Silver;
+            pnlTitle.BackColor = Color.FromArgb(15, 76, 129);
             pnlTitle.Controls.Add(lblTitle);
             pnlTitle.Controls.Add(btnClose);
             pnlTitle.Dock = DockStyle.Top;
@@ -54,8 +54,8 @@
             lblTitle.AutoSize = true;
             lblTitle.BackColor = Color.Transparent;
             lblTitle.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblTitle.ForeColor = Color.FromArgb(64, 64, 64);
-            lblTitle.Location = new Point(25, 4);
+            lblTitle.ForeColor = Color.White;
+            lblTitle.Location = new Point(18, 4);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(175, 13);
             lblTitle.TabIndex = 5;

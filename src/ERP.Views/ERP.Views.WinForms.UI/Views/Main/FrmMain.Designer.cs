@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMain));
             pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
@@ -106,6 +107,7 @@
             // 
             // btnMinimize
             // 
+            btnMinimize.BackColor = Color.Transparent;
             btnMinimize.Dock = DockStyle.Right;
             btnMinimize.FlatAppearance.BorderSize = 0;
             btnMinimize.FlatStyle = FlatStyle.Flat;
@@ -117,10 +119,11 @@
             btnMinimize.Size = new Size(35, 34);
             btnMinimize.TabIndex = 5;
             btnMinimize.Text = "0";
-            btnMinimize.UseVisualStyleBackColor = true;
+            btnMinimize.UseVisualStyleBackColor = false;
             // 
             // btnClose
             // 
+            btnClose.BackColor = Color.Transparent;
             btnClose.Dock = DockStyle.Right;
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
@@ -132,12 +135,13 @@
             btnClose.Size = new Size(36, 34);
             btnClose.TabIndex = 6;
             btnClose.Text = "r";
-            btnClose.UseVisualStyleBackColor = true;
+            btnClose.UseVisualStyleBackColor = false;
             // 
             // lblTitle
             // 
             lblTitle.Anchor = AnchorStyles.None;
             lblTitle.AutoSize = true;
+            lblTitle.BackColor = Color.Transparent;
             lblTitle.FlatStyle = FlatStyle.Flat;
             lblTitle.ForeColor = Color.Black;
             lblTitle.Location = new Point(9, 9);
@@ -149,7 +153,9 @@
             // lblModulePath
             // 
             lblModulePath.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            lblModulePath.BackColor = Color.Transparent;
             lblModulePath.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblModulePath.ForeColor = Color.Black;
             lblModulePath.Location = new Point(508, 1);
             lblModulePath.Margin = new Padding(4);
             lblModulePath.Name = "lblModulePath";
@@ -196,10 +202,11 @@
             statusBar.Size = new Size(1360, 22);
             statusBar.TabIndex = 2;
             statusBar.Text = "statusStrip1";
+            statusBar.Visible = false;
             // 
             // pnlMenu
             // 
-            pnlMenu.BackColor = Color.Gainsboro;
+            pnlMenu.BackColor = Color.FromArgb(235, 240, 245);
             pnlMenu.Controls.Add(flpMainMenu);
             pnlMenu.Controls.Add(label7);
             pnlMenu.Controls.Add(label2);
@@ -207,12 +214,12 @@
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 58);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(206, 688);
+            pnlMenu.Size = new Size(206, 710);
             pnlMenu.TabIndex = 3;
             // 
             // flpMainMenu
             // 
-            flpMainMenu.BackColor = Color.Gainsboro;
+            flpMainMenu.BackColor = Color.Transparent;
             flpMainMenu.Controls.Add(mnuAdmin);
             flpMainMenu.Controls.Add(pnlSubAdmin);
             flpMainMenu.Controls.Add(mnuBill);
@@ -228,7 +235,7 @@
             // 
             // mnuAdmin
             // 
-            mnuAdmin.BackColor = Color.Gainsboro;
+            mnuAdmin.BackColor = Color.Transparent;
             mnuAdmin.Cursor = Cursors.Hand;
             mnuAdmin.FlatStyle = FlatStyle.Flat;
             mnuAdmin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
@@ -257,7 +264,7 @@
             // 
             // btnCompany
             // 
-            btnCompany.BackColor = Color.Gainsboro;
+            btnCompany.BackColor = Color.Transparent;
             btnCompany.Cursor = Cursors.Hand;
             btnCompany.Dock = DockStyle.Top;
             btnCompany.FlatAppearance.BorderColor = Color.Gray;
@@ -277,7 +284,7 @@
             // 
             // btnRoles
             // 
-            btnRoles.BackColor = Color.Gainsboro;
+            btnRoles.BackColor = Color.Transparent;
             btnRoles.Cursor = Cursors.Hand;
             btnRoles.Dock = DockStyle.Top;
             btnRoles.FlatAppearance.BorderColor = Color.Gray;
@@ -297,7 +304,7 @@
             // 
             // btnUsers
             // 
-            btnUsers.BackColor = Color.Gainsboro;
+            btnUsers.BackColor = Color.Transparent;
             btnUsers.Cursor = Cursors.Hand;
             btnUsers.Dock = DockStyle.Top;
             btnUsers.FlatAppearance.BorderColor = Color.Gray;
@@ -317,7 +324,7 @@
             // 
             // mnuBill
             // 
-            mnuBill.BackColor = Color.Gainsboro;
+            mnuBill.BackColor = Color.Transparent;
             mnuBill.Cursor = Cursors.Hand;
             mnuBill.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuBill.ForeColor = Color.FromArgb(64, 64, 64);
@@ -345,7 +352,7 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.Gainsboro;
+            button1.BackColor = Color.Transparent;
             button1.Cursor = Cursors.Hand;
             button1.Dock = DockStyle.Top;
             button1.FlatAppearance.BorderColor = Color.Gray;
@@ -365,7 +372,7 @@
             // 
             // button2
             // 
-            button2.BackColor = Color.Gainsboro;
+            button2.BackColor = Color.Transparent;
             button2.Cursor = Cursors.Hand;
             button2.Dock = DockStyle.Top;
             button2.FlatAppearance.BorderColor = Color.Gray;
@@ -385,7 +392,7 @@
             // 
             // button3
             // 
-            button3.BackColor = Color.Gainsboro;
+            button3.BackColor = Color.Transparent;
             button3.Cursor = Cursors.Hand;
             button3.Dock = DockStyle.Top;
             button3.FlatAppearance.BorderColor = Color.Gray;
@@ -405,7 +412,7 @@
             // 
             // mnuStock
             // 
-            mnuStock.BackColor = Color.Gainsboro;
+            mnuStock.BackColor = Color.Transparent;
             mnuStock.Cursor = Cursors.Hand;
             mnuStock.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuStock.ForeColor = Color.FromArgb(64, 64, 64);
@@ -419,7 +426,7 @@
             // 
             // mnuConfig
             // 
-            mnuConfig.BackColor = Color.Gainsboro;
+            mnuConfig.BackColor = Color.Transparent;
             mnuConfig.Cursor = Cursors.Hand;
             mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
@@ -434,10 +441,10 @@
             // label7
             // 
             label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            label7.BackColor = Color.Gainsboro;
+            label7.BackColor = Color.Transparent;
             label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.SlateGray;
-            label7.Location = new Point(6, 540);
+            label7.Location = new Point(6, 562);
             label7.Name = "label7";
             label7.Size = new Size(194, 23);
             label7.TabIndex = 7;
@@ -446,7 +453,7 @@
             // 
             // label2
             // 
-            label2.BackColor = Color.Gainsboro;
+            label2.BackColor = Color.Transparent;
             label2.FlatStyle = FlatStyle.Flat;
             label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
@@ -460,9 +467,9 @@
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.BackColor = Color.Gainsboro;
+            flowLayoutPanel1.BackColor = Color.FromArgb(220, 227, 236);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 566);
+            flowLayoutPanel1.Location = new Point(0, 588);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(12);
             flowLayoutPanel1.Size = new Size(206, 122);
@@ -492,13 +499,13 @@
             flpNavigation.Location = new Point(26, 43);
             flpNavigation.Name = "flpNavigation";
             flpNavigation.Padding = new Padding(5, 1, 5, 5);
-            flpNavigation.Size = new Size(116, 642);
+            flpNavigation.Size = new Size(116, 664);
             flpNavigation.TabIndex = 18;
             flpNavigation.WrapContents = false;
             // 
             // pnlDashboard
             // 
-            pnlDashboard.BackColor = Color.WhiteSmoke;
+            pnlDashboard.BackColor = Color.FromArgb(220, 227, 236);
             pnlDashboard.Controls.Add(flowLayoutPanel3);
             pnlDashboard.Controls.Add(flowLayoutPanel4);
             pnlDashboard.Controls.Add(flpAdmin);
@@ -512,7 +519,7 @@
             pnlDashboard.Location = new Point(206, 58);
             pnlDashboard.Name = "pnlDashboard";
             pnlDashboard.Padding = new Padding(20);
-            pnlDashboard.Size = new Size(1154, 688);
+            pnlDashboard.Size = new Size(1154, 710);
             pnlDashboard.TabIndex = 0;
             // 
             // flowLayoutPanel3
@@ -684,13 +691,13 @@
             // 
             // pnlWindows
             // 
-            pnlWindows.BackColor = Color.FromArgb(220, 227, 236);
+            pnlWindows.BackColor = Color.FromArgb(235, 240, 245);
             pnlWindows.Controls.Add(panel1);
             pnlWindows.Controls.Add(flpNavigation);
             pnlWindows.Dock = DockStyle.Right;
             pnlWindows.Location = new Point(1215, 58);
             pnlWindows.Name = "pnlWindows";
-            pnlWindows.Size = new Size(145, 688);
+            pnlWindows.Size = new Size(145, 710);
             pnlWindows.TabIndex = 20;
             // 
             // panel1
@@ -718,7 +725,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
+            BackColor = Color.FromArgb(224, 224, 224);
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1360, 768);
             Controls.Add(pnlWindows);

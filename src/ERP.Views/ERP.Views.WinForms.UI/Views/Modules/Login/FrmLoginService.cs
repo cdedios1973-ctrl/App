@@ -31,15 +31,15 @@ public partial class FrmLoginService : Form, ILoginServiceView
         this.btnLogin.Click += (s, e) => LoginButtonClick?.Invoke(this, EventArgs.Empty);
         this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
 
-        this.pnlTitle.MouseDown += pnlTitle_MouseDown;
-        this.pnlTitle.MouseMove += pnlTitle_MouseMove;
-        this.pnlTitle.MouseUp += pnlTitle_MouseUp;
+        this.pnlTitle.MouseDown += PnlTitle_MouseDown;
+        this.pnlTitle.MouseMove += PnlTitle_MouseMove;
+        this.pnlTitle.MouseUp += PnlTitle_MouseUp;
 
         UIHelper.RoundControl(this, 20);
 
     }
 
-    private void pnlTitle_MouseDown(object? sender, MouseEventArgs e)
+    private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
     {
         if (e.Button == MouseButtons.Left)
         {
@@ -47,8 +47,7 @@ public partial class FrmLoginService : Form, ILoginServiceView
             this._initialPos = new Point(e.X, e.Y);
         }
     }
-
-    private void pnlTitle_MouseMove(object? sender, MouseEventArgs e)
+    private void PnlTitle_MouseMove(object? sender, MouseEventArgs e)
     {
         if (this._moving)
         {
@@ -56,7 +55,7 @@ public partial class FrmLoginService : Form, ILoginServiceView
             this.Location = new Point(windowsPos.X - this._initialPos.X, windowsPos.Y - this._initialPos.Y);
         }
     }
-    private void pnlTitle_MouseUp(object? sender, MouseEventArgs e)
+    private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
     {
         this._moving = false;
     }

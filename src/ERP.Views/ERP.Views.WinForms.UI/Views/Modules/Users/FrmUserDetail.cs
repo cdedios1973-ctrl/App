@@ -10,6 +10,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private readonly IUsersView _parentView;
         public event EventHandler? SaveRequested;
         public event EventHandler? DeleteRequested;
+        private bool _moving = false;
+        private Point _initialPos;
 
         public FrmUserDetail()
         {
@@ -26,6 +28,10 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private void InitializeForm()
         {
             this.Load += FrmUserDetail_Load;
+            
+            this.pnlTitle.MouseDown += PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove += PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp += PnlTitle_MouseUp;
 
             this.cboRol.DisplayMember = "Name";
             this.cboRol.ValueMember = "Id";
@@ -57,7 +63,33 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.btnDelete.Click -= BtnDelete_Click;
             this.btnClose.Click -= BtnClose_Click;
             this.FormClosed -= FrmUserDetail_FormClosed;
+
+            this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
         }
+        private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this._moving = true;
+                this._initialPos = e.Location;
+            }
+        }
+        private void PnlTitle_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (this._moving)
+            {
+                Point screenPos = this.pnlTitle.PointToScreen(e.Location);
+                Point targetPos = this.Parent != null ? this.Parent.PointToClient(screenPos) : screenPos;
+                this.Location = new Point(targetPos.X - this._initialPos.X, targetPos.Y - this._initialPos.Y);
+            }
+        }
+        private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
+        {
+            this._moving = false;
+        }
+
 
         private void BtnSave_Click(object? sender, EventArgs e)
         {
@@ -77,6 +109,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private void BtnClose_Click(object? sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
 
         public void SetDocuments(List<NasDocumentDto> documents) // <-- cambiar la operativa a mostrar numero documentos relacionados y al hacer click mostrar pantalla del NAS

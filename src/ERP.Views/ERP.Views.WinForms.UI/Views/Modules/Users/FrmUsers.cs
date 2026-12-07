@@ -10,6 +10,8 @@ using ERP.Views.Presenter.Modules.Nas;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 
+using ERP.Views.WinForms.UI.Helper;
+
 namespace ERP.Views.WinForms.UI.Views.Modules.Users
 {
     public partial class FrmUsers : Form, IUsersView, INasModuleView
@@ -48,6 +50,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private bool _operationFailed;
         private FrmUserDetail? _currentModal; // <--
 
+        private bool _moving = false;
+        private Point _initialPos;
+
         public FrmUsers()
         {
             InitializeComponent();
@@ -60,6 +65,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.FormClosing += OnFormClosing;
             this.btnFilter.Click += OnBtnFilterClick;
             this.btnInsert.Click += OnBtnInsertClick;
+            this.btnClose.Click += BtnClose_Click;
+
+            this.pnlTitle.MouseDown += PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove += PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp += PnlTitle_MouseUp;
 
             cboStatus.DataSource = new[]
             {
@@ -74,6 +84,50 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             flpUsers.AutoScroll = false;
             flpUsers.VerticalScroll.Visible = false;
             flpUsers.AutoScroll = true;
+            
+            UIHelper.RoundControl(this, 15);
+        }
+
+        private void OnFormClosing(object? sender, EventArgs e)
+        {
+            ViewClosed?.Invoke(this, EventArgs.Empty);
+            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
+
+            this.Load -= OnControlLoad;
+            this.FormClosing -= OnFormClosing;
+            this.btnFilter.Click -= OnBtnFilterClick;
+            this.btnInsert.Click -= OnBtnInsertClick;
+            this.btnClose.Click -= BtnClose_Click;
+
+            this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
+        }
+
+        private void BtnClose_Click(object? sender, EventArgs e)
+        {
+            this.Close();
+        }
+        private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this._moving = true;
+                this._initialPos = e.Location;
+            }
+        }
+        private void PnlTitle_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (this._moving)
+            {
+                Point screenPos = this.pnlTitle.PointToScreen(e.Location);
+                Point targetPos = this.Parent != null ? this.Parent.PointToClient(screenPos) : screenPos;
+                this.Location = new Point(targetPos.X - this._initialPos.X, targetPos.Y - this._initialPos.Y);
+            }
+        }
+        private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
+        {
+            this._moving = false;
         }
 
         private void OnControlLoad(object? sender, EventArgs e) 
@@ -84,16 +138,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
 
         private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
-
-        private void OnFormClosing(object? sender, EventArgs e)
-        {
-            ViewClosed?.Invoke(this, EventArgs.Empty);
-            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
-            this.Load -= OnControlLoad;
-            this.FormClosing -= OnFormClosing;
-            this.btnFilter.Click -= OnBtnFilterClick;
-            this.btnInsert.Click -= OnBtnInsertClick;
-        }
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
@@ -145,15 +189,16 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.SelectedRoleId = dto.Fk_Role;
             this.IsActive = dto.IsActive;
 
-            using var modal = new FrmUserDetail(this, _roles);
+            var modal = new FrmUserDetail(this, _roles);
+
             modal.SaveRequested += (s, e) =>
             {
                 this._operationFailed = false;
                 SaveClick?.Invoke(this, EventArgs.Empty);
                 if (!this._operationFailed)
                 {
-                    modal.DialogResult = DialogResult.OK;
                     modal.Close();
+                    ApplyFilterClick?.Invoke(this, EventArgs.Empty);
                 }
             };
             modal.DeleteRequested += (s, e) =>
@@ -162,16 +207,22 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
                 DeleteClick?.Invoke(this, EventArgs.Empty);
                 if (!this._operationFailed)
                 {
-                    modal.DialogResult = DialogResult.Abort;
                     modal.Close();
+                    ApplyFilterClick?.Invoke(this, EventArgs.Empty);
                 }
             };
+            modal.FormClosed += (s, e) =>
+            {
+                this.Enabled = true;
+                modal.Dispose();
+            };
 
-            this._currentModal = modal; // <--
-
-            var result = modal.ShowDialog(this);
-            if (result != DialogResult.Cancel)
-                ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+            this._currentModal = modal;
+            this.Enabled = false;
+            modal.StartPosition = FormStartPosition.Manual;
+            Point screenCenter = this.PointToScreen(new Point(this.Width / 2, this.Height / 2));
+            modal.Location = new Point(screenCenter.X - (modal.Width / 2), screenCenter.Y - (modal.Height / 2));
+            modal.Show(this);
         }
 
         public void DisplayErrors(List<string> errores)

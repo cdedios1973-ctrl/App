@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             pnlContainer = new Panel();
-            pnlHeader = new Panel();
+            pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
             pbIcon = new PictureBox();
@@ -45,14 +45,14 @@
             lblSearch = new Label();
             btnFilter = new Button();
             pnlContainer.SuspendLayout();
-            pnlHeader.SuspendLayout();
+            pnlTitle.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlList.SuspendLayout();
             SuspendLayout();
             // 
             // pnlContainer
             // 
-            pnlContainer.Controls.Add(pnlHeader);
+            pnlContainer.Controls.Add(pnlTitle);
             pnlContainer.Controls.Add(lblActive);
             pnlContainer.Controls.Add(cboStatus);
             pnlContainer.Controls.Add(txtSearch);
@@ -67,18 +67,18 @@
             pnlContainer.Size = new Size(777, 279);
             pnlContainer.TabIndex = 26;
             // 
-            // pnlHeader
+            // pnlTitle
             // 
-            pnlHeader.BackColor = Color.LightGray;
-            pnlHeader.Controls.Add(btnMinimize);
-            pnlHeader.Controls.Add(btnClose);
-            pnlHeader.Controls.Add(pbIcon);
-            pnlHeader.Controls.Add(lblUsresTitle);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(777, 31);
-            pnlHeader.TabIndex = 103;
+            pnlTitle.BackColor = Color.FromArgb(15, 76, 129);
+            pnlTitle.Controls.Add(btnMinimize);
+            pnlTitle.Controls.Add(btnClose);
+            pnlTitle.Controls.Add(pbIcon);
+            pnlTitle.Controls.Add(lblUsresTitle);
+            pnlTitle.Dock = DockStyle.Top;
+            pnlTitle.Location = new Point(0, 0);
+            pnlTitle.Name = "pnlTitle";
+            pnlTitle.Size = new Size(777, 31);
+            pnlTitle.TabIndex = 103;
             // 
             // btnMinimize
             // 
@@ -86,7 +86,7 @@
             btnMinimize.FlatAppearance.BorderSize = 0;
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
-            btnMinimize.ForeColor = Color.Black;
+            btnMinimize.ForeColor = Color.White;
             btnMinimize.Location = new Point(717, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
@@ -94,7 +94,6 @@
             btnMinimize.TabIndex = 101;
             btnMinimize.Text = "0";
             btnMinimize.UseVisualStyleBackColor = true;
-            btnMinimize.Visible = false;
             // 
             // btnClose
             // 
@@ -102,7 +101,7 @@
             btnClose.FlatAppearance.BorderSize = 0;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
-            btnClose.ForeColor = Color.Black;
+            btnClose.ForeColor = Color.White;
             btnClose.Location = new Point(747, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
@@ -110,7 +109,6 @@
             btnClose.TabIndex = 102;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
-            btnClose.Visible = false;
             // 
             // pbIcon
             // 
@@ -126,6 +124,7 @@
             // 
             lblUsresTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblUsresTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblUsresTitle.ForeColor = Color.White;
             lblUsresTitle.Location = new Point(276, 4);
             lblUsresTitle.Name = "lblUsresTitle";
             lblUsresTitle.Size = new Size(215, 23);
@@ -259,7 +258,7 @@
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(777, 279);
             Controls.Add(pnlContainer);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             MdiChildrenMinimizedAnchorBottom = false;
             Name = "FrmUsers";
@@ -267,7 +266,7 @@
             StartPosition = FormStartPosition.CenterParent;
             pnlContainer.ResumeLayout(false);
             pnlContainer.PerformLayout();
-            pnlHeader.ResumeLayout(false);
+            pnlTitle.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlList.ResumeLayout(false);
             ResumeLayout(false);
@@ -285,7 +284,7 @@
         private Button btnFilter;
         private Label lblActive;
         private ComboBox cboStatus;
-        private Panel pnlHeader;
+        private Panel pnlTitle;
         private PictureBox pbIcon;
         private Label lblUsresTitle;
         private Button btnMinimize;
