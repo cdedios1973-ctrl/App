@@ -7,6 +7,8 @@ using ERP.Application.Common.Interfaces;
 
 namespace ERP.Infrastructure.Services;
 
+// TODO : Añadir las rutas del NAS
+
 internal sealed class ApplicationSettings // <--
 {
     private readonly string _appPath = AppContext.BaseDirectory;

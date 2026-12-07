@@ -39,8 +39,8 @@ public class NasReadRepository : INasReadRepository
         if (string.IsNullOrWhiteSpace(_nasSessionContext.GetAuthToken()))
             await _nasLoginService.AuthenticateNasAsync();
 
+        // TODO : ya tengo las rutas en al config.json
         string? token = this._nasSessionContext.GetAuthToken();
-
         string? baseUri = this._nasConfig.NasConfiguration?.NasHttpAddress!.TrimEnd('/');
         string url = $"{baseUri}/api/resources/Repository/{filter.EntityType}/{filter.EntityIdentity}";
 

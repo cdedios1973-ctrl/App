@@ -42,9 +42,6 @@ public class NasLoginService : INasLoginService
 
         using var response = await this._httpClient.SendAsync(request);
 
-        // TODO : Revisar para AOT
-        //using var response = await this._httpClient.PostAsJsonAsync(nasUri + "api/login", credentials);
-
         response.EnsureSuccessStatusCode();
 
         var token = await response.Content.ReadAsStringAsync();
