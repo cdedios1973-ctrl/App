@@ -43,7 +43,7 @@ internal static class Program
             // Formulario : Mantenimiento de Usuario
             services.AddScoped<FrmUsers>();
             services.AddScoped<IUsersView>(provider => provider.GetRequiredService<FrmUsers>());
-            services.AddScoped<INasModuleView>(provider => provider.GetRequiredService<FrmUsers>());
+            services.AddScoped<INasModuleView>(provider => provider.GetRequiredService<FrmUsers>()); // <--
             services.AddTransient<UsersPresenter>();
 
             // Formulario : Mantenimiento de Roles

@@ -75,7 +75,7 @@ public sealed class UsersPresenter
         this._view.SetUsers(filteredUsers);
     }
 
-    // TODO : Cambiar operativa de acceso al NAS, solo mostrara que tiene documentos asociados
+    // TODO : Cambiar operativa de acceso al NAS, solo mostrara la cuenta de documentos asociados
     //      punto 1 : ya indicara que tiene documentos relacionados
     //      punto 2 : la pantalla se vera menos cargada
     //      punto 3 : ya se puede implementar el modulo de acceso a documentos de forma independiente.
@@ -84,12 +84,12 @@ public sealed class UsersPresenter
         try
         {
             string countryIdentity = this._view.CountryIdentity;
-            List<NasDocumentDto> documents = await this._nasReadService.SearchDocumentAsync(new NasFilterDto(countryIdentity, "user")); // <--
+            List<NasDocumentDto> documents = await this._nasReadService.SearchDocumentAsync(new NasFilterDto(countryIdentity, "Users")); // <--
             this._nasModuleView.SetNasDocuments(documents);
         }
         catch (Exception ex) 
         {
-            this._view.DisplayErrors(["Error al acceder al NAS.", ex.Message]);
+            this._view.DisplayErrors(["Error al acceder al NAS.\r", ex.Message]);
         }
     }
 

@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Runtime.CompilerServices;
+
 using ERP.Domain.Interfaces.Authentication;
 
 namespace ERP.Application.Authentication.Nas;
@@ -8,6 +8,7 @@ public sealed class NasSessionContext(ISessionContext sessionContext) : INasSess
 {
     private NasAccessInfo? _nasAccess;
     private string? _authToken;
+
     public bool HasAccess => sessionContext.IsAuthenticated && _nasAccess != null;
     public bool CanRead => HasAccess && _nasAccess!.CanRead;
     public bool CanWrite => HasAccess && _nasAccess!.CanWrite;
@@ -23,6 +24,7 @@ public sealed class NasSessionContext(ISessionContext sessionContext) : INasSess
     } 
 
     public string GetRootPath() => this._nasAccess?.RootPath ?? string.Empty;
+    public string? GetAuthToken() => this._authToken;
 
     public void EnsureReadAccess()
     {
@@ -43,7 +45,7 @@ public sealed class NasSessionContext(ISessionContext sessionContext) : INasSess
         if(!string.IsNullOrEmpty(token))
             this._authToken = token;
     }
-
+    /*
     public string? GetAuthToken()
     {
         if( string.IsNullOrWhiteSpace(this._authToken))
@@ -51,4 +53,5 @@ public sealed class NasSessionContext(ISessionContext sessionContext) : INasSess
 
         return this._authToken;
     }
+    */
 }

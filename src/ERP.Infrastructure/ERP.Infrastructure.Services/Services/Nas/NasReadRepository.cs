@@ -7,18 +7,25 @@ using System.Threading.Tasks;
 using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Nas.Repository;
 using ERP.Application.Modules.Nas.Service;
+using ERP.Domain.Entity.AppConfig;
 using ERP.Domain.Interfaces.Authentication;
+using ERP.Infrastructure.Services.Nas.Models;
 
 namespace ERP.Infrastructure.Services.Nas;
 
 public class NasReadRepository : INasReadRepository
 {
+    private readonly INasConfig _nasConfig;
     private readonly INasSessionContext _nasSessionContext;
     private readonly INasLoginService _nasLoginService;
     private readonly HttpClient _httpClient;
    
-    public NasReadRepository(INasLoginService nasLoginService, INasSessionContext nasSessionContext, HttpClient httpClient) // TODO : Interfaz
+    public NasReadRepository(HttpClient httpClient, 
+        INasConfig nasConfig,
+        INasSessionContext nasSessionContext, 
+        INasLoginService nasLoginService)
     {
+        this._nasConfig = nasConfig ?? throw new ArgumentNullException(nameof(nasConfig));
         this._nasLoginService = nasLoginService ?? throw new ArgumentNullException(nameof(nasLoginService));
         this._nasSessionContext = nasSessionContext ?? throw new ArgumentNullException(nameof(nasSessionContext));
         this._httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
@@ -26,37 +33,45 @@ public class NasReadRepository : INasReadRepository
 
     public async Task<List<NasDocumentDto>> SearchByEntityIdentityAsync(NasFilterDto filter)
     {
-        this._nasSessionContext.EnsureReadAccess();
+        if(string.IsNullOrWhiteSpace(filter.EntityType))
+            throw new ArgumentNullException(nameof(filter.EntityType));
 
-        if (filter == null || string.IsNullOrWhiteSpace(filter.EntityIdentity))
-            throw new ArgumentNullException(nameof(filter));
+        if (string.IsNullOrWhiteSpace(_nasSessionContext.GetAuthToken()))
+            await _nasLoginService.AuthenticateNasAsync();
 
-        await this._nasLoginService.AuthenticateNasAsync();
+        string? token = this._nasSessionContext.GetAuthToken();
 
-        //var folder = await this._httpClient.GetFromJsonAsync<FileBrowserResourceDto>($"api/resources/{filter.EntityIdentity}");
-        using var response = await this._httpClient.GetAsync($"api/resources/{filter.EntityIdentity}");
+        string? baseUri = this._nasConfig.NasConfiguration?.NasHttpAddress!.TrimEnd('/');
+        string url = $"{baseUri}/api/resources/Repository/{filter.EntityType}/{filter.EntityIdentity}";
 
-        if (response.StatusCode == HttpStatusCode.NotFound)
-            return new List<NasDocumentDto>();
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
 
+        request.Headers.Add("X-Auth", token);
+
+        using var response = await this._httpClient.SendAsync(request);
         response.EnsureSuccessStatusCode();
 
-        // TODO : Revisar para AOT
-        var folder = await response.Content.ReadFromJsonAsync<FileBrowserResourceDto>();
+        var fbResponse = await response.Content.ReadFromJsonAsync(NasJsonContext.Default.FileBrowserDirectoryResponse);
 
-        if (folder?.Items == null)
-            return new List<NasDocumentDto>();
+        var result = new List<NasDocumentDto>();
 
-        return folder.Items
-            .Where(x => !x.IsDir)
-            .Select(x => new NasDocumentDto(
-                entityType: x.Type,
-                name: x.Name,
-                dateUpdate: x.Modified.ToShortDateString(),
-                size: x.Size.ToString(),
-                extension: x.Extension
-            ))
-            .ToList();
+        if (fbResponse?.Items == null)
+            return result;
+
+        foreach (var item in fbResponse.Items)
+        {
+            if (!item.IsDir)
+            {
+                result.Add(new NasDocumentDto(entityType: filter.EntityIdentity,
+                name: item.Name,
+                dateUpdate: item.Modified.ToShortDateString(),
+                size: item.Size,
+                extension: item.Extension));
+            }
+        }
+
+        return result;
+
     }
 
     public async Task<List<NasDocumentDto>> SearchByPendingAsync(NasFilterDto filter)

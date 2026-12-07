@@ -10,7 +10,7 @@ public sealed record class NasDocumentDto
     public string EntityType { get; init; }
     public string Name { get; init; }
     public string DateUpdate { get; init; }
-    public string Size { get; init; }
+    public long Size { get; init; }
     public string Extension { get; init; }
 
     /// <summary>
@@ -21,7 +21,7 @@ public sealed record class NasDocumentDto
     /// <param name="dateUpdate">Fecha ultima modifiaccion del documento</param> 
     /// <param name="size">Tamaño del documento</param> 
     /// <param name="extension">Extension del documento</param> 
-    public NasDocumentDto(string entityType, string name, string dateUpdate, string size, string extension) 
+    public NasDocumentDto(string entityType, string name, string dateUpdate, long size, string extension) 
     {
         this.EntityType = entityType;
         this.Name = name;
