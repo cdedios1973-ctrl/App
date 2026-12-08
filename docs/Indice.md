@@ -26,6 +26,7 @@ Este documento contiene el registro cronológico de las decisiones de arquitectu
 | 0010	| Segregacion de Repositorios de Escritura y Control de Transacciones Nativo	| Aceptado	| 2026-00-00 | ADR-0002 |
 | 0011	| Copias de Seguridad de Base de Datos SQLite									| Aceptado	| 2026-11-08 |			|
 | 0012	| Estrategia de Localización y Soporte Multi-idioma								| Aceptado	| 2026-12-01 |			|
+| 0013	| Vigencia de impuestos (IVA) en Presupuestos									| Aceptado	| 2026-12-08 |			|
 
 ---
 
