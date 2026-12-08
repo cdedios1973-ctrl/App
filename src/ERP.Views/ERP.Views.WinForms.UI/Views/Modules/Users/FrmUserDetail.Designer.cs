@@ -54,15 +54,14 @@
             lblAddress = new Label();
             lblSurname = new Label();
             pnlTitle = new Panel();
-            pbIcon = new PictureBox();
             lblTitle = new Label();
+            lblIcon = new Label();
             pnlDetail.SuspendLayout();
             pnlDocs.SuspendLayout();
             pnlNas.SuspendLayout();
             flpDocuments.SuspendLayout();
             pnlActions.SuspendLayout();
             pnlTitle.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             SuspendLayout();
             // 
             // pnlDetail
@@ -376,7 +375,7 @@
             // pnlTitle
             // 
             pnlTitle.BackColor = Color.FromArgb(200, 200, 200);
-            pnlTitle.Controls.Add(pbIcon);
+            pnlTitle.Controls.Add(lblIcon);
             pnlTitle.Controls.Add(lblTitle);
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
@@ -384,26 +383,28 @@
             pnlTitle.Size = new Size(700, 36);
             pnlTitle.TabIndex = 26;
             // 
-            // pbIcon
-            // 
-            pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(12, 3);
-            pbIcon.Name = "pbIcon";
-            pbIcon.Size = new Size(23, 30);
-            pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbIcon.TabIndex = 100;
-            pbIcon.TabStop = false;
-            // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(64, 64, 64);
             lblTitle.Location = new Point(256, 9);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(114, 17);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Ficha de Usuari@";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblIcon
+            // 
+            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblIcon.ForeColor = Color.FromArgb(64, 64, 64);
+            lblIcon.Location = new Point(18, 3);
+            lblIcon.Name = "lblIcon";
+            lblIcon.Size = new Size(39, 30);
+            lblIcon.TabIndex = 110;
+            lblIcon.Text = "";
+            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FrmUserDetail
             // 
@@ -425,7 +426,6 @@
             pnlActions.ResumeLayout(false);
             pnlTitle.ResumeLayout(false);
             pnlTitle.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             ResumeLayout(false);
         }
 
@@ -451,7 +451,6 @@
         private Label lblSurname;
         private Panel pnlTitle;
         private Label lblTitle;
-        private PictureBox pbIcon;
         private Panel pnlDocs;
         private Label lblDocs;
         private Label label2;
@@ -459,5 +458,6 @@
         private Panel pnlNas;
         private Button btnNas;
         private Label lblDocCount;
+        private Label lblIcon;
     }
 }

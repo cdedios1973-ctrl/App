@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pbIcon = new PictureBox();
             lblTitle = new Label();
             pnlTitle = new Panel();
             pnlDetail = new Panel();
@@ -48,26 +47,17 @@
             txtDescription = new TextBox();
             txtName = new TextBox();
             lblDescription = new Label();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
+            lblIcon = new Label();
             pnlTitle.SuspendLayout();
             pnlDetail.SuspendLayout();
             panel1.SuspendLayout();
             pnlActions.SuspendLayout();
             SuspendLayout();
             // 
-            // pbIcon
-            // 
-            pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(12, 3);
-            pbIcon.Name = "pbIcon";
-            pbIcon.Size = new Size(23, 30);
-            pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbIcon.TabIndex = 100;
-            pbIcon.TabStop = false;
-            // 
             // lblTitle
             // 
             lblTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(64, 64, 64);
             lblTitle.Location = new Point(264, 7);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(130, 23);
@@ -78,7 +68,7 @@
             // pnlTitle
             // 
             pnlTitle.BackColor = Color.FromArgb(200, 200, 200);
-            pnlTitle.Controls.Add(pbIcon);
+            pnlTitle.Controls.Add(lblIcon);
             pnlTitle.Controls.Add(lblTitle);
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
@@ -313,6 +303,17 @@
             lblDescription.Text = "Descripcion:";
             lblDescription.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // lblIcon
+            // 
+            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblIcon.ForeColor = Color.FromArgb(64, 64, 64);
+            lblIcon.Location = new Point(22, 3);
+            lblIcon.Name = "lblIcon";
+            lblIcon.Size = new Size(34, 30);
+            lblIcon.TabIndex = 109;
+            lblIcon.Text = "";
+            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FrmRolesDetail
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -325,7 +326,6 @@
             Name = "FrmRolesDetail";
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlTitle.ResumeLayout(false);
             pnlDetail.ResumeLayout(false);
             pnlDetail.PerformLayout();
@@ -335,8 +335,6 @@
         }
 
         #endregion
-
-        private PictureBox pbIcon;
         private Label lblTitle;
         private Panel pnlTitle;
         private Panel pnlDetail;
@@ -356,5 +354,6 @@
         private CheckBox chkNasWrite;
         private Panel panel1;
         private Panel pnlFooter;
+        private Label lblIcon;
     }
 }

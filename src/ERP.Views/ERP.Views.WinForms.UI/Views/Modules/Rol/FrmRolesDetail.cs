@@ -14,7 +14,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 
         private bool _moving = false;
         private Point _initialPos;
-        private const string TITLE = "Ficha de: ";
 
         public FrmRolesDetail()
         {
@@ -99,7 +98,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private void BtnDelete_Click(object? sender, EventArgs e)
         {
             this.SetRolData();
-            var confirm = MessageBox.Show("¿Seguro que deseas eliminar este usuario?",
+            var confirm = MessageBox.Show("¿Seguro que deseas eliminar este rol?",
                 "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
             if (confirm == DialogResult.Yes)
@@ -107,7 +106,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         }
         private void BtnClose_Click(object? sender, EventArgs e)
         {
-            this.DialogResult = DialogResult.Cancel;
+            this.Close();
         }
 
         private void SetRolData()

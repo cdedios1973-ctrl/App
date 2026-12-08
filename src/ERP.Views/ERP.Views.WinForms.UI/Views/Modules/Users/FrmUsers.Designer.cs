@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             pnlContainer = new Panel();
+            pnlFooter = new Panel();
             pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
-            pbIcon = new PictureBox();
             lblUsresTitle = new Label();
             lblActive = new Label();
             cboStatus = new ComboBox();
@@ -44,10 +44,9 @@
             btnInsert = new Button();
             lblSearch = new Label();
             btnFilter = new Button();
-            pnlFooter = new Panel();
+            lblIcon = new Label();
             pnlContainer.SuspendLayout();
             pnlTitle.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlList.SuspendLayout();
             SuspendLayout();
             // 
@@ -69,12 +68,21 @@
             pnlContainer.Size = new Size(777, 267);
             pnlContainer.TabIndex = 26;
             // 
+            // pnlFooter
+            // 
+            pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
+            pnlFooter.Dock = DockStyle.Bottom;
+            pnlFooter.Location = new Point(0, 263);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(777, 4);
+            pnlFooter.TabIndex = 106;
+            // 
             // pnlTitle
             // 
             pnlTitle.BackColor = Color.FromArgb(15, 76, 129);
+            pnlTitle.Controls.Add(lblIcon);
             pnlTitle.Controls.Add(btnMinimize);
             pnlTitle.Controls.Add(btnClose);
-            pnlTitle.Controls.Add(pbIcon);
             pnlTitle.Controls.Add(lblUsresTitle);
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
@@ -111,16 +119,6 @@
             btnClose.TabIndex = 102;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
-            // 
-            // pbIcon
-            // 
-            pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(12, 2);
-            pbIcon.Name = "pbIcon";
-            pbIcon.Size = new Size(20, 27);
-            pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbIcon.TabIndex = 100;
-            pbIcon.TabStop = false;
             // 
             // lblUsresTitle
             // 
@@ -253,14 +251,16 @@
             btnFilter.Text = "🔍";
             btnFilter.UseVisualStyleBackColor = true;
             // 
-            // pnlFooter
+            // lblIcon
             // 
-            pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
-            pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 263);
-            pnlFooter.Name = "pnlFooter";
-            pnlFooter.Size = new Size(777, 4);
-            pnlFooter.TabIndex = 106;
+            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblIcon.ForeColor = Color.White;
+            lblIcon.Location = new Point(26, 0);
+            lblIcon.Name = "lblIcon";
+            lblIcon.Size = new Size(34, 30);
+            lblIcon.TabIndex = 109;
+            lblIcon.Text = "";
+            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FrmUsers
             // 
@@ -278,7 +278,6 @@
             pnlContainer.ResumeLayout(false);
             pnlContainer.PerformLayout();
             pnlTitle.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlList.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -296,10 +295,10 @@
         private Label lblActive;
         private ComboBox cboStatus;
         private Panel pnlTitle;
-        private PictureBox pbIcon;
         private Label lblUsresTitle;
         private Button btnMinimize;
         private Button btnClose;
         private Panel pnlFooter;
+        private Label lblIcon;
     }
 }

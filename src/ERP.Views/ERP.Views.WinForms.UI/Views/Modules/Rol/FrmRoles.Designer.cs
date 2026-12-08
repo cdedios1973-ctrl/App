@@ -33,21 +33,24 @@
             pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
-            pbIcon = new PictureBox();
             lblRolesTitle = new Label();
             flpRoles = new FlowLayoutPanel();
             pnlList = new Panel();
             icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
             btnInsert = new Button();
+            lblSep001 = new Label();
+            lblList = new Label();
+            lblIcon = new Label();
             pnlContainer.SuspendLayout();
             pnlTitle.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlList.SuspendLayout();
             SuspendLayout();
             // 
             // pnlContainer
             // 
             pnlContainer.BackColor = Color.WhiteSmoke;
+            pnlContainer.Controls.Add(lblSep001);
+            pnlContainer.Controls.Add(lblList);
             pnlContainer.Controls.Add(pnlFooter);
             pnlContainer.Controls.Add(pnlTitle);
             pnlContainer.Controls.Add(flpRoles);
@@ -55,14 +58,14 @@
             pnlContainer.Dock = DockStyle.Fill;
             pnlContainer.Location = new Point(0, 0);
             pnlContainer.Name = "pnlContainer";
-            pnlContainer.Size = new Size(777, 239);
+            pnlContainer.Size = new Size(777, 265);
             pnlContainer.TabIndex = 27;
             // 
             // pnlFooter
             // 
             pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 235);
+            pnlFooter.Location = new Point(0, 261);
             pnlFooter.Name = "pnlFooter";
             pnlFooter.Size = new Size(777, 4);
             pnlFooter.TabIndex = 105;
@@ -70,9 +73,9 @@
             // pnlTitle
             // 
             pnlTitle.BackColor = Color.FromArgb(15, 76, 129);
+            pnlTitle.Controls.Add(lblIcon);
             pnlTitle.Controls.Add(btnMinimize);
             pnlTitle.Controls.Add(btnClose);
-            pnlTitle.Controls.Add(pbIcon);
             pnlTitle.Controls.Add(lblRolesTitle);
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
@@ -110,24 +113,14 @@
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
             // 
-            // pbIcon
-            // 
-            pbIcon.Image = Properties.Resources.IconoUser;
-            pbIcon.Location = new Point(12, 2);
-            pbIcon.Name = "pbIcon";
-            pbIcon.Size = new Size(20, 27);
-            pbIcon.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbIcon.TabIndex = 100;
-            pbIcon.TabStop = false;
-            // 
             // lblRolesTitle
             // 
             lblRolesTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblRolesTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             lblRolesTitle.ForeColor = Color.White;
-            lblRolesTitle.Location = new Point(276, 4);
+            lblRolesTitle.Location = new Point(315, 4);
             lblRolesTitle.Name = "lblRolesTitle";
-            lblRolesTitle.Size = new Size(181, 23);
+            lblRolesTitle.Size = new Size(122, 23);
             lblRolesTitle.TabIndex = 0;
             lblRolesTitle.Text = "Roles";
             lblRolesTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -136,7 +129,7 @@
             // 
             flpRoles.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             flpRoles.BackColor = Color.White;
-            flpRoles.Location = new Point(147, 53);
+            flpRoles.Location = new Point(147, 79);
             flpRoles.Margin = new Padding(0);
             flpRoles.Name = "flpRoles";
             flpRoles.Padding = new Padding(15, 20, 5, 5);
@@ -148,7 +141,7 @@
             pnlList.BackColor = Color.Transparent;
             pnlList.Controls.Add(icardRoles1);
             pnlList.Controls.Add(btnInsert);
-            pnlList.Location = new Point(29, 53);
+            pnlList.Location = new Point(29, 79);
             pnlList.Name = "pnlList";
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
@@ -180,12 +173,46 @@
             btnInsert.Text = " Añadir";
             btnInsert.UseVisualStyleBackColor = false;
             // 
+            // lblSep001
+            // 
+            lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblSep001.BackColor = Color.Silver;
+            lblSep001.Location = new Point(35, 67);
+            lblSep001.Name = "lblSep001";
+            lblSep001.Size = new Size(714, 2);
+            lblSep001.TabIndex = 106;
+            // 
+            // lblList
+            // 
+            lblList.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblList.BackColor = Color.Transparent;
+            lblList.FlatStyle = FlatStyle.Flat;
+            lblList.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblList.ForeColor = Color.FromArgb(64, 64, 64);
+            lblList.Location = new Point(37, 46);
+            lblList.Name = "lblList";
+            lblList.Size = new Size(223, 17);
+            lblList.TabIndex = 107;
+            lblList.Text = " Listado de Roles de Aplicación";
+            lblList.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblIcon
+            // 
+            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblIcon.ForeColor = Color.White;
+            lblIcon.Location = new Point(29, 1);
+            lblIcon.Name = "lblIcon";
+            lblIcon.Size = new Size(34, 30);
+            lblIcon.TabIndex = 108;
+            lblIcon.Text = "";
+            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // FrmRoles
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(777, 239);
+            ClientSize = new Size(777, 265);
             Controls.Add(pnlContainer);
             FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
@@ -195,7 +222,6 @@
             Text = "Mantenimiento de Roles";
             pnlContainer.ResumeLayout(false);
             pnlTitle.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlList.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -213,5 +239,8 @@
         private PictureBox pbIcon;
         private Label lblRolesTitle;
         private Panel pnlFooter;
+        private Label lblSep001;
+        private Label lblList;
+        private Label lblIcon;
     }
 }
