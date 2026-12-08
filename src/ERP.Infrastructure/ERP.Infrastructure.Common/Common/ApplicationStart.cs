@@ -14,6 +14,7 @@ public static class ApplicationStart
             .AddConfiguration()
             .AddRepositories()
             .AddBusinessServices()
-            .AddNasServicesModule();
+            .AddNasServicesModule()
+            .AddQuoteServicesModule();
     }
 }

@@ -1,17 +1,20 @@
-﻿using ERP.Infrastructure.Common.Start;
+﻿using System;
+using System.Windows.Forms;
+
+using ERP.Infrastructure.Common.Start;
 using ERP.Views.Presenter.Modules.Login;
 using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.Presenter.Modules.Rol;
+using ERP.Views.Presenter.Modules.Quote;
+using ERP.Views.Presenter.Modules.Nas;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Modules.Users;
 using ERP.Views.WinForms.UI.Views.Modules.Rol;
+using ERP.Views.WinForms.UI.Views.Modules.Quote;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Windows.Forms;
-using ERP.Views.Presenter.Modules.Nas;
 
 namespace ERP.Views.WinForms.UI;
 
@@ -51,6 +54,10 @@ internal static class Program
             services.AddScoped<IRolView>(provider => provider.GetRequiredService<FrmRoles>());
             services.AddTransient<RolPresenter>();
 
+            // Formulario : Mantenimiento de Presupuestos
+            services.AddScoped<FrmQuote>();
+            services.AddScoped<IQuoteView>(provider => provider.GetRequiredService<FrmQuote>());
+            services.AddTransient<QuotePresenter>();
 
             // Formulario : Principal
             services.AddScoped<FrmMain>();

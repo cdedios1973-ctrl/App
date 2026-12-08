@@ -11,18 +11,13 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner;
 
 public partial class FrmFolderWatcher : Form
 {
-
     private readonly Form _parent;
 
-    public FrmFolderWatcher()
-    {
-        InitializeComponent();
-    }
-
-    public FrmFolderWatcher(Form parent) : this()
+    public FrmFolderWatcher(Form parent)
     {
         // TODO : Crear el presenter. Pasar interface del padre, Implementar el watcher en la carpeta
         this._parent = parent;
+        InitializeComponent();
         this.InitilizeForm();
         this.BringToFront();
         this.SetFiles(TestCurrentVindow());

@@ -50,9 +50,10 @@
             pnlSubBilling = new Panel();
             button1 = new Button();
             button2 = new Button();
-            button3 = new Button();
-            mnuStock = new Label();
+            btnOrder = new Button();
+            btnQuote = new Button();
             mnuConfig = new Label();
+            mnuStock = new Label();
             label7 = new Label();
             label2 = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
@@ -224,8 +225,8 @@
             flpMainMenu.Controls.Add(pnlSubAdmin);
             flpMainMenu.Controls.Add(mnuBill);
             flpMainMenu.Controls.Add(pnlSubBilling);
-            flpMainMenu.Controls.Add(mnuStock);
             flpMainMenu.Controls.Add(mnuConfig);
+            flpMainMenu.Controls.Add(mnuStock);
             flpMainMenu.FlowDirection = FlowDirection.TopDown;
             flpMainMenu.Location = new Point(3, 68);
             flpMainMenu.Name = "flpMainMenu";
@@ -339,14 +340,16 @@
             // 
             // pnlSubBilling
             // 
+            pnlSubBilling.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             pnlSubBilling.Controls.Add(button1);
             pnlSubBilling.Controls.Add(button2);
-            pnlSubBilling.Controls.Add(button3);
+            pnlSubBilling.Controls.Add(btnOrder);
+            pnlSubBilling.Controls.Add(btnQuote);
             pnlSubBilling.Location = new Point(20, 168);
             pnlSubBilling.Margin = new Padding(20, 4, 0, 4);
             pnlSubBilling.Name = "pnlSubBilling";
             pnlSubBilling.RightToLeft = RightToLeft.No;
-            pnlSubBilling.Size = new Size(163, 92);
+            pnlSubBilling.Size = new Size(130, 120);
             pnlSubBilling.TabIndex = 15;
             pnlSubBilling.Visible = false;
             // 
@@ -360,10 +363,10 @@
             button1.FlatAppearance.MouseOverBackColor = Color.LightGray;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(0, 60);
+            button1.Location = new Point(0, 90);
             button1.Name = "button1";
             button1.Padding = new Padding(2, 0, 0, 0);
-            button1.Size = new Size(163, 30);
+            button1.Size = new Size(130, 30);
             button1.TabIndex = 9;
             button1.Tag = "";
             button1.Text = " Facturas";
@@ -380,49 +383,55 @@
             button2.FlatAppearance.MouseOverBackColor = Color.LightGray;
             button2.FlatStyle = FlatStyle.Flat;
             button2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.Location = new Point(0, 30);
+            button2.Location = new Point(0, 60);
             button2.Name = "button2";
             button2.Padding = new Padding(2, 0, 0, 0);
-            button2.Size = new Size(163, 30);
+            button2.Size = new Size(130, 30);
             button2.TabIndex = 8;
             button2.Tag = "";
             button2.Text = " Albaranes";
             button2.TextAlign = ContentAlignment.MiddleLeft;
             button2.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnOrder
             // 
-            button3.BackColor = Color.Transparent;
-            button3.Cursor = Cursors.Hand;
-            button3.Dock = DockStyle.Top;
-            button3.FlatAppearance.BorderColor = Color.Gray;
-            button3.FlatAppearance.BorderSize = 0;
-            button3.FlatAppearance.MouseOverBackColor = Color.LightGray;
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button3.Location = new Point(0, 0);
-            button3.Name = "button3";
-            button3.Padding = new Padding(2, 0, 0, 0);
-            button3.Size = new Size(163, 30);
-            button3.TabIndex = 7;
-            button3.Tag = "";
-            button3.Text = " Pedidos";
-            button3.TextAlign = ContentAlignment.MiddleLeft;
-            button3.UseVisualStyleBackColor = false;
+            btnOrder.BackColor = Color.Transparent;
+            btnOrder.Cursor = Cursors.Hand;
+            btnOrder.Dock = DockStyle.Top;
+            btnOrder.FlatAppearance.BorderColor = Color.Gray;
+            btnOrder.FlatAppearance.BorderSize = 0;
+            btnOrder.FlatAppearance.MouseOverBackColor = Color.LightGray;
+            btnOrder.FlatStyle = FlatStyle.Flat;
+            btnOrder.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnOrder.Location = new Point(0, 30);
+            btnOrder.Name = "btnOrder";
+            btnOrder.Padding = new Padding(2, 0, 0, 0);
+            btnOrder.Size = new Size(130, 30);
+            btnOrder.TabIndex = 7;
+            btnOrder.Tag = "";
+            btnOrder.Text = " Pedidos";
+            btnOrder.TextAlign = ContentAlignment.MiddleLeft;
+            btnOrder.UseVisualStyleBackColor = false;
             // 
-            // mnuStock
+            // btnQuote
             // 
-            mnuStock.BackColor = Color.Transparent;
-            mnuStock.Cursor = Cursors.Hand;
-            mnuStock.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            mnuStock.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuStock.Location = new Point(3, 264);
-            mnuStock.Name = "mnuStock";
-            mnuStock.Padding = new Padding(6, 0, 0, 0);
-            mnuStock.Size = new Size(189, 32);
-            mnuStock.TabIndex = 13;
-            mnuStock.Text = "📁  Inventario";
-            mnuStock.TextAlign = ContentAlignment.MiddleLeft;
+            btnQuote.BackColor = Color.Transparent;
+            btnQuote.Cursor = Cursors.Hand;
+            btnQuote.Dock = DockStyle.Top;
+            btnQuote.FlatAppearance.BorderColor = Color.Gray;
+            btnQuote.FlatAppearance.BorderSize = 0;
+            btnQuote.FlatAppearance.MouseOverBackColor = Color.LightGray;
+            btnQuote.FlatStyle = FlatStyle.Flat;
+            btnQuote.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnQuote.Location = new Point(0, 0);
+            btnQuote.Name = "btnQuote";
+            btnQuote.Padding = new Padding(2, 0, 0, 0);
+            btnQuote.Size = new Size(130, 30);
+            btnQuote.TabIndex = 16;
+            btnQuote.Tag = "btnQuote";
+            btnQuote.Text = " Presupuestos";
+            btnQuote.TextAlign = ContentAlignment.MiddleLeft;
+            btnQuote.UseVisualStyleBackColor = false;
             // 
             // mnuConfig
             // 
@@ -430,13 +439,27 @@
             mnuConfig.Cursor = Cursors.Hand;
             mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuConfig.Location = new Point(3, 296);
+            mnuConfig.Location = new Point(3, 292);
             mnuConfig.Name = "mnuConfig";
             mnuConfig.Padding = new Padding(6, 0, 0, 0);
             mnuConfig.Size = new Size(189, 32);
             mnuConfig.TabIndex = 14;
             mnuConfig.Text = "⚙ Configuración";
             mnuConfig.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // mnuStock
+            // 
+            mnuStock.BackColor = Color.Transparent;
+            mnuStock.Cursor = Cursors.Hand;
+            mnuStock.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            mnuStock.ForeColor = Color.FromArgb(64, 64, 64);
+            mnuStock.Location = new Point(3, 324);
+            mnuStock.Name = "mnuStock";
+            mnuStock.Padding = new Padding(6, 0, 0, 0);
+            mnuStock.Size = new Size(189, 32);
+            mnuStock.TabIndex = 13;
+            mnuStock.Text = "📁  Inventario";
+            mnuStock.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label7
             // 
@@ -807,10 +830,11 @@
         private Panel pnlSubBilling;
         private Button button1;
         private Button button2;
-        private Button button3;
+        private Button btnOrder;
         private Panel pnlWindows;
         private Button btnWindows;
         private ToolStripMenuItem tsmScanner;
         private Panel panel1;
+        private Button btnQuote;
     }
 }

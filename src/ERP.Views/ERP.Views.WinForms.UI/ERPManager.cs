@@ -7,12 +7,13 @@ using ERP.Views.Presenter.Modules.Main;
 using ERP.Views.Presenter.Modules.SystemMonitor;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.Presenter.Modules.Rol;
+using ERP.Views.Presenter.Modules.Quote;
 using ERP.Views.WinForms.UI.Views.Main;
 using ERP.Views.WinForms.UI.Views.Modules.Users;
 using ERP.Views.WinForms.UI.Views.Modules.Rol;
+using ERP.Views.WinForms.UI.Views.Modules.Quote;
 using ERP.Views.WinForms.UI.Views.SystemMonitor;
 using Microsoft.Extensions.DependencyInjection;
-
 
 namespace ERP.Views.WinForms.UI;
 
@@ -124,6 +125,10 @@ internal class ErpManager : ApplicationContext
                 case "ROLES":
                     moduleForm = sp.GetRequiredService<FrmRoles>();
                     _ = sp.GetRequiredService<RolPresenter>();
+                    break;
+                case "QUOTES":
+                    moduleForm = sp.GetRequiredService<FrmQuote>();
+                    _ = sp.GetRequiredService<QuotePresenter>();
                     break;
                 default:
                     throw new NotSupportedException($"Módulo no registrado: {moduleKey}");

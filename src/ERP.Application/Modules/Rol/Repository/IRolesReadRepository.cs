@@ -19,7 +19,7 @@ public interface IRolesReadRepository
     /// Comprueba la existencia del Nombre del Rol.
     /// </summary>
     /// <param name="filter">El Nombre a buscar.</param>
-    /// <returns>Devuelve una lista de usuarios (dto).</returns>
+    /// <returns>Devuelve verdadero si lo encuentra, falso en caso contrario.</returns>
     bool SearchByName(RolesFilterDto filter);
 
 }

@@ -15,15 +15,13 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Scanner
     {
         private readonly string _fileName;
 
-        public FrmCatalogSystem()
-        {
-            InitializeComponent();
-        }
-
-        public FrmCatalogSystem(Form parent, string fileName) : this()
+        public FrmCatalogSystem(Form parent, string? fileName)
         {
             if (string.IsNullOrEmpty(fileName))
                 throw new ArgumentNullException(nameof(fileName));
+
+            InitializeComponent();
+
             this._fileName = fileName;
             this.InitilizeForm(parent);
         }

@@ -15,14 +15,10 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private bool _moving = false;
         private Point _initialPos;
 
-        public FrmRolesDetail()
-        {
-            InitializeComponent();
-        }
-
-        public FrmRolesDetail(IRolView parentView) : this()
+        public FrmRolesDetail(IRolView parentView)
         {
             this._view = parentView;
+            InitializeComponent();
             this.InitializeForm();
         }
 

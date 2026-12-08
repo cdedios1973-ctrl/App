@@ -14,14 +14,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         private Point _initialPos;
         private const string TITLE = "Ficha de: ";
 
-        public FrmUserDetail()
-        {
-            InitializeComponent();
-        }
-
-        public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles) : this()
+        public FrmUserDetail(IUsersView parentView, List<RolesDto>? roles)
         {
             this._parentView = parentView ?? throw new ArgumentNullException(nameof(parentView));
+
+            InitializeComponent();
             this.InitializeForm();
             this.cboRol.DataSource = roles;
         }

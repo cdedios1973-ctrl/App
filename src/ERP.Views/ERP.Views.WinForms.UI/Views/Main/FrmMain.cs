@@ -45,6 +45,8 @@ public partial class FrmMain : Form, IMainView
         btnCompany.Click += (s, e) => OpenModuleRequested?.Invoke(this, "COMPANY");
         btnRoles.Click += (s, e) => OpenModuleRequested?.Invoke(this, "ROLES");
 
+        btnQuote.Click += (s, e) => OpenModuleRequested?.Invoke(this, "QUOTES");
+
         UIHelper.RoundControl(this, 20);
 
         BindModuleCard(icardUser, "USERS");

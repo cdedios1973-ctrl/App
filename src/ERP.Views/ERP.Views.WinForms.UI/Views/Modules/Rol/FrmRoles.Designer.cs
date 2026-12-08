@@ -236,7 +236,6 @@
         private Panel pnlTitle;
         private Button btnMinimize;
         private Button btnClose;
-        private PictureBox pbIcon;
         private Label lblRolesTitle;
         private Panel pnlFooter;
         private Label lblSep001;
