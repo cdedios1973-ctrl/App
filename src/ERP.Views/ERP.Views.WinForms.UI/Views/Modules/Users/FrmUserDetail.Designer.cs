@@ -30,9 +30,12 @@
         {
             pnlDetail = new Panel();
             pnlDocs = new Panel();
+            pnlNas = new Panel();
+            lblDocCount = new Label();
+            lblDocs = new Label();
+            btnNas = new Button();
             flpDocuments = new FlowLayoutPanel();
             label2 = new Label();
-            lblDocs = new Label();
             txtId = new TextBox();
             lblId = new Label();
             txtCountryIdentity = new TextBox();
@@ -55,6 +58,7 @@
             lblTitle = new Label();
             pnlDetail.SuspendLayout();
             pnlDocs.SuspendLayout();
+            pnlNas.SuspendLayout();
             flpDocuments.SuspendLayout();
             pnlActions.SuspendLayout();
             pnlTitle.SuspendLayout();
@@ -81,55 +85,93 @@
             pnlDetail.Dock = DockStyle.Fill;
             pnlDetail.Location = new Point(0, 36);
             pnlDetail.Name = "pnlDetail";
-            pnlDetail.Size = new Size(862, 357);
+            pnlDetail.Size = new Size(700, 394);
             pnlDetail.TabIndex = 25;
             // 
             // pnlDocs
             // 
-            pnlDocs.BackColor = Color.Transparent;
+            pnlDocs.BackColor = Color.Gainsboro;
+            pnlDocs.Controls.Add(pnlNas);
+            pnlDocs.Controls.Add(btnNas);
             pnlDocs.Controls.Add(flpDocuments);
-            pnlDocs.Controls.Add(lblDocs);
-            pnlDocs.Dock = DockStyle.Right;
-            pnlDocs.Location = new Point(678, 0);
+            pnlDocs.Dock = DockStyle.Bottom;
+            pnlDocs.Location = new Point(0, 356);
             pnlDocs.Name = "pnlDocs";
-            pnlDocs.Size = new Size(184, 357);
+            pnlDocs.Size = new Size(700, 38);
             pnlDocs.TabIndex = 100;
+            // 
+            // pnlNas
+            // 
+            pnlNas.Controls.Add(lblDocCount);
+            pnlNas.Controls.Add(lblDocs);
+            pnlNas.Location = new Point(12, 3);
+            pnlNas.Name = "pnlNas";
+            pnlNas.Size = new Size(167, 32);
+            pnlNas.TabIndex = 101;
+            // 
+            // lblDocCount
+            // 
+            lblDocCount.BackColor = Color.Transparent;
+            lblDocCount.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDocCount.ForeColor = Color.FromArgb(64, 64, 64);
+            lblDocCount.Location = new Point(133, 3);
+            lblDocCount.Name = "lblDocCount";
+            lblDocCount.Size = new Size(31, 22);
+            lblDocCount.TabIndex = 102;
+            lblDocCount.Text = "(0)";
+            lblDocCount.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblDocs
+            // 
+            lblDocs.BackColor = Color.Transparent;
+            lblDocs.Cursor = Cursors.Hand;
+            lblDocs.FlatStyle = FlatStyle.Flat;
+            lblDocs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDocs.ForeColor = Color.FromArgb(64, 64, 64);
+            lblDocs.Location = new Point(3, 3);
+            lblDocs.Name = "lblDocs";
+            lblDocs.Size = new Size(124, 22);
+            lblDocs.TabIndex = 8;
+            lblDocs.Text = "📁 Documentos:";
+            lblDocs.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // btnNas
+            // 
+            btnNas.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnNas.BackColor = SystemColors.ScrollBar;
+            btnNas.FlatAppearance.BorderColor = Color.Gray;
+            btnNas.FlatAppearance.BorderSize = 0;
+            btnNas.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
+            btnNas.FlatStyle = FlatStyle.Flat;
+            btnNas.Font = new Font("Segoe UI", 9.75F);
+            btnNas.ForeColor = Color.Black;
+            btnNas.Location = new Point(616, 4);
+            btnNas.Name = "btnNas";
+            btnNas.Size = new Size(29, 31);
+            btnNas.TabIndex = 102;
+            btnNas.Tag = "";
+            btnNas.Text = "📁";
+            btnNas.UseVisualStyleBackColor = false;
             // 
             // flpDocuments
             // 
-            flpDocuments.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flpDocuments.BackColor = Color.FromArgb(235, 240, 245);
             flpDocuments.BorderStyle = BorderStyle.FixedSingle;
             flpDocuments.Controls.Add(label2);
-            flpDocuments.Location = new Point(3, 29);
+            flpDocuments.Location = new Point(185, 3);
             flpDocuments.Name = "flpDocuments";
             flpDocuments.Padding = new Padding(5, 5, 0, 0);
-            flpDocuments.Size = new Size(178, 325);
+            flpDocuments.Size = new Size(425, 32);
             flpDocuments.TabIndex = 0;
             // 
             // label2
             // 
             label2.Location = new Point(8, 5);
             label2.Name = "label2";
-            label2.Size = new Size(152, 27);
+            label2.Size = new Size(152, 19);
             label2.TabIndex = 0;
             label2.Text = "Sin Documentos asociados";
             label2.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblDocs
-            // 
-            lblDocs.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            lblDocs.BackColor = Color.Transparent;
-            lblDocs.Cursor = Cursors.Hand;
-            lblDocs.FlatStyle = FlatStyle.Flat;
-            lblDocs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblDocs.ForeColor = Color.FromArgb(64, 64, 64);
-            lblDocs.Location = new Point(27, 3);
-            lblDocs.Name = "lblDocs";
-            lblDocs.Size = new Size(127, 23);
-            lblDocs.TabIndex = 8;
-            lblDocs.Text = "📁 Documentos";
-            lblDocs.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtId
             // 
@@ -165,7 +207,6 @@
             // 
             // chkUserActive
             // 
-            chkUserActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             chkUserActive.BackColor = Color.Transparent;
             chkUserActive.CheckAlign = ContentAlignment.MiddleRight;
             chkUserActive.Checked = true;
@@ -182,11 +223,10 @@
             // 
             // pnlActions
             // 
-            pnlActions.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlActions.Controls.Add(btnClose);
             pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
-            pnlActions.Location = new Point(232, 291);
+            pnlActions.Location = new Point(247, 291);
             pnlActions.Margin = new Padding(45, 3, 3, 3);
             pnlActions.Name = "pnlActions";
             pnlActions.RightToLeft = RightToLeft.No;
@@ -276,7 +316,6 @@
             // 
             // txtSurname
             // 
-            txtSurname.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSurname.BorderStyle = BorderStyle.FixedSingle;
             txtSurname.Font = new Font("Segoe UI", 9.75F);
             txtSurname.Location = new Point(185, 152);
@@ -295,7 +334,6 @@
             // 
             // txtAddress
             // 
-            txtAddress.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtAddress.BorderStyle = BorderStyle.FixedSingle;
             txtAddress.Font = new Font("Segoe UI", 9.75F);
             txtAddress.Location = new Point(185, 196);
@@ -312,7 +350,7 @@
             cboRol.FormattingEnabled = true;
             cboRol.Location = new Point(185, 241);
             cboRol.Name = "cboRol";
-            cboRol.Size = new Size(202, 25);
+            cboRol.Size = new Size(177, 25);
             cboRol.TabIndex = 4;
             // 
             // lblAddress
@@ -343,7 +381,7 @@
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(862, 36);
+            pnlTitle.Size = new Size(700, 36);
             pnlTitle.TabIndex = 26;
             // 
             // pbIcon
@@ -358,11 +396,11 @@
             // 
             // lblTitle
             // 
-            lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTitle.AutoSize = true;
             lblTitle.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            lblTitle.Location = new Point(334, 7);
+            lblTitle.Location = new Point(256, 9);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(151, 23);
+            lblTitle.Size = new Size(114, 17);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Ficha de Usuari@";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
@@ -372,7 +410,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(242, 242, 242);
-            ClientSize = new Size(862, 393);
+            ClientSize = new Size(700, 430);
             Controls.Add(pnlDetail);
             Controls.Add(pnlTitle);
             FormBorderStyle = FormBorderStyle.None;
@@ -382,9 +420,11 @@
             pnlDetail.ResumeLayout(false);
             pnlDetail.PerformLayout();
             pnlDocs.ResumeLayout(false);
+            pnlNas.ResumeLayout(false);
             flpDocuments.ResumeLayout(false);
             pnlActions.ResumeLayout(false);
             pnlTitle.ResumeLayout(false);
+            pnlTitle.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             ResumeLayout(false);
         }
@@ -416,5 +456,8 @@
         private Label lblDocs;
         private Label label2;
         private FlowLayoutPanel flpDocuments;
+        private Panel pnlNas;
+        private Button btnNas;
+        private Label lblDocCount;
     }
 }

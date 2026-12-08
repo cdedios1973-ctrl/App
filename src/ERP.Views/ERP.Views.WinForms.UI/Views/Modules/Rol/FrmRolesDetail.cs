@@ -11,6 +11,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private readonly IRolView _view;
         public event EventHandler? SaveRequested;
         public event EventHandler? DeleteRequested;
+
+        private bool _moving = false;
+        private Point _initialPos;
+        private const string TITLE = "Ficha de: ";
+
         public FrmRolesDetail()
         {
             InitializeComponent();
@@ -25,6 +30,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private void InitializeForm()
         {
             this.Load += FrmRolesDetail_Load;
+
+            this.pnlTitle.MouseDown += PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove += PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp += PnlTitle_MouseUp;
+
             this.txtId.Text = this._view.RolId.ToString();
             this.txtName.Text = this._view.RolName;
             this.txtDescription.Text = this._view.RolDescription;
@@ -46,10 +56,38 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private void FrmRolesDetail_FormClosed(object? sender, FormClosedEventArgs e)
         {
             this.Load -= FrmRolesDetail_Load;
+
             this.btnSave.Click -= BtnSave_Click;
             this.btnDelete.Click -= BtnDelete_Click;
             this.btnClose.Click -= BtnClose_Click;
+
+            this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
+
             this.FormClosed -= FrmRolesDetail_FormClosed;
+        }
+
+        private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this._moving = true;
+                this._initialPos = e.Location;
+            }
+        }
+        private void PnlTitle_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (this._moving)
+            {
+                Point screenPos = this.pnlTitle.PointToScreen(e.Location);
+                Point targetPos = this.Parent != null ? this.Parent.PointToClient(screenPos) : screenPos;
+                this.Location = new Point(targetPos.X - this._initialPos.X, targetPos.Y - this._initialPos.Y);
+            }
+        }
+        private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
+        {
+            this._moving = false;
         }
 
         private void BtnSave_Click(object? sender, EventArgs e)

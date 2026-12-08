@@ -44,6 +44,7 @@
             btnInsert = new Button();
             lblSearch = new Label();
             btnFilter = new Button();
+            pnlFooter = new Panel();
             pnlContainer.SuspendLayout();
             pnlTitle.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
@@ -52,6 +53,7 @@
             // 
             // pnlContainer
             // 
+            pnlContainer.Controls.Add(pnlFooter);
             pnlContainer.Controls.Add(pnlTitle);
             pnlContainer.Controls.Add(lblActive);
             pnlContainer.Controls.Add(cboStatus);
@@ -64,7 +66,7 @@
             pnlContainer.Dock = DockStyle.Fill;
             pnlContainer.Location = new Point(0, 0);
             pnlContainer.Name = "pnlContainer";
-            pnlContainer.Size = new Size(777, 279);
+            pnlContainer.Size = new Size(777, 267);
             pnlContainer.TabIndex = 26;
             // 
             // pnlTitle
@@ -187,7 +189,7 @@
             flpUsers.Margin = new Padding(0);
             flpUsers.Name = "flpUsers";
             flpUsers.Padding = new Padding(15, 20, 5, 5);
-            flpUsers.Size = new Size(605, 185);
+            flpUsers.Size = new Size(605, 160);
             flpUsers.TabIndex = 13;
             // 
             // pnlList
@@ -251,12 +253,21 @@
             btnFilter.Text = "🔍";
             btnFilter.UseVisualStyleBackColor = true;
             // 
+            // pnlFooter
+            // 
+            pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
+            pnlFooter.Dock = DockStyle.Bottom;
+            pnlFooter.Location = new Point(0, 263);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(777, 4);
+            pnlFooter.TabIndex = 106;
+            // 
             // FrmUsers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(777, 279);
+            ClientSize = new Size(777, 267);
             Controls.Add(pnlContainer);
             FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
@@ -289,5 +300,6 @@
         private Label lblUsresTitle;
         private Button btnMinimize;
         private Button btnClose;
+        private Panel pnlFooter;
     }
 }

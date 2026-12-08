@@ -12,6 +12,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public event EventHandler? DeleteRequested;
         private bool _moving = false;
         private Point _initialPos;
+        private const string TITLE = "Ficha de: ";
 
         public FrmUserDetail()
         {
@@ -42,6 +43,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.txtAddress.Text = this._parentView.Address;
             this.txtCountryIdentity.Text = this._parentView.CountryIdentity;
             this.chkUserActive.Checked = this._parentView.IsActive;
+
+            this.lblTitle.Text = TITLE + this._parentView.Surname + ", " + this._parentView.User_Name;   
 
             this.btnDelete.Enabled = (this._parentView.UserId > 0);
             this.btnSave.Click += BtnSave_Click;
@@ -89,7 +92,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         {
             this._moving = false;
         }
-
 
         private void BtnSave_Click(object? sender, EventArgs e)
         {

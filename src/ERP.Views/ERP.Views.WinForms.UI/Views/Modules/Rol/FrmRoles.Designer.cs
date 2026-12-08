@@ -29,7 +29,8 @@
         private void InitializeComponent()
         {
             pnlContainer = new Panel();
-            pnlHeader = new Panel();
+            pnlFooter = new Panel();
+            pnlTitle = new Panel();
             btnMinimize = new Button();
             btnClose = new Button();
             pbIcon = new PictureBox();
@@ -39,7 +40,7 @@
             icardRoles1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Admin.icardRoles();
             btnInsert = new Button();
             pnlContainer.SuspendLayout();
-            pnlHeader.SuspendLayout();
+            pnlTitle.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pbIcon).BeginInit();
             pnlList.SuspendLayout();
             SuspendLayout();
@@ -47,27 +48,37 @@
             // pnlContainer
             // 
             pnlContainer.BackColor = Color.WhiteSmoke;
-            pnlContainer.Controls.Add(pnlHeader);
+            pnlContainer.Controls.Add(pnlFooter);
+            pnlContainer.Controls.Add(pnlTitle);
             pnlContainer.Controls.Add(flpRoles);
             pnlContainer.Controls.Add(pnlList);
             pnlContainer.Dock = DockStyle.Fill;
             pnlContainer.Location = new Point(0, 0);
             pnlContainer.Name = "pnlContainer";
-            pnlContainer.Size = new Size(777, 251);
+            pnlContainer.Size = new Size(777, 239);
             pnlContainer.TabIndex = 27;
             // 
-            // pnlHeader
+            // pnlFooter
             // 
-            pnlHeader.BackColor = Color.FromArgb(15, 76, 129);
-            pnlHeader.Controls.Add(btnMinimize);
-            pnlHeader.Controls.Add(btnClose);
-            pnlHeader.Controls.Add(pbIcon);
-            pnlHeader.Controls.Add(lblRolesTitle);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(777, 31);
-            pnlHeader.TabIndex = 104;
+            pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
+            pnlFooter.Dock = DockStyle.Bottom;
+            pnlFooter.Location = new Point(0, 235);
+            pnlFooter.Name = "pnlFooter";
+            pnlFooter.Size = new Size(777, 4);
+            pnlFooter.TabIndex = 105;
+            // 
+            // pnlTitle
+            // 
+            pnlTitle.BackColor = Color.FromArgb(15, 76, 129);
+            pnlTitle.Controls.Add(btnMinimize);
+            pnlTitle.Controls.Add(btnClose);
+            pnlTitle.Controls.Add(pbIcon);
+            pnlTitle.Controls.Add(lblRolesTitle);
+            pnlTitle.Dock = DockStyle.Top;
+            pnlTitle.Location = new Point(0, 0);
+            pnlTitle.Name = "pnlTitle";
+            pnlTitle.Size = new Size(777, 31);
+            pnlTitle.TabIndex = 104;
             // 
             // btnMinimize
             // 
@@ -83,7 +94,6 @@
             btnMinimize.TabIndex = 101;
             btnMinimize.Text = "0";
             btnMinimize.UseVisualStyleBackColor = true;
-            btnMinimize.Visible = false;
             // 
             // btnClose
             // 
@@ -99,7 +109,6 @@
             btnClose.TabIndex = 102;
             btnClose.Text = "r";
             btnClose.UseVisualStyleBackColor = true;
-            btnClose.Visible = false;
             // 
             // pbIcon
             // 
@@ -126,11 +135,12 @@
             // flpRoles
             // 
             flpRoles.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            flpRoles.Location = new Point(147, 51);
+            flpRoles.BackColor = Color.White;
+            flpRoles.Location = new Point(147, 53);
             flpRoles.Margin = new Padding(0);
             flpRoles.Name = "flpRoles";
             flpRoles.Padding = new Padding(15, 20, 5, 5);
-            flpRoles.Size = new Size(600, 185);
+            flpRoles.Size = new Size(600, 160);
             flpRoles.TabIndex = 13;
             // 
             // pnlList
@@ -138,7 +148,7 @@
             pnlList.BackColor = Color.Transparent;
             pnlList.Controls.Add(icardRoles1);
             pnlList.Controls.Add(btnInsert);
-            pnlList.Location = new Point(29, 51);
+            pnlList.Location = new Point(29, 53);
             pnlList.Name = "pnlList";
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
@@ -175,7 +185,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(777, 251);
+            ClientSize = new Size(777, 239);
             Controls.Add(pnlContainer);
             FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
@@ -184,7 +194,7 @@
             StartPosition = FormStartPosition.CenterParent;
             Text = "Mantenimiento de Roles";
             pnlContainer.ResumeLayout(false);
-            pnlHeader.ResumeLayout(false);
+            pnlTitle.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pbIcon).EndInit();
             pnlList.ResumeLayout(false);
             ResumeLayout(false);
@@ -197,10 +207,11 @@
         private Panel pnlList;
         private Button btnInsert;
         private Controls.ItemCards.Admin.icardRoles icardRoles1;
-        private Panel pnlHeader;
+        private Panel pnlTitle;
         private Button btnMinimize;
         private Button btnClose;
         private PictureBox pbIcon;
         private Label lblRolesTitle;
+        private Panel pnlFooter;
     }
 }

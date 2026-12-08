@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Windows.Forms;
-
-using ERP.Application.Modules.Rol;
+﻿using ERP.Application.Modules.Rol;
 using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 using ERP.Views.WinForms.UI.Helper;
+using ERP.Views.WinForms.UI.Views.Modules.Users;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Windows.Forms;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
@@ -23,17 +23,17 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool RolNasCanWrite { get; set; } = false;
 
-
-        public RolesDto? SelectedRole => throw new NotImplementedException();
-
+        public RolesDto? SelectedRole => _selectedRol;
         public event EventHandler? SaveClick;
         public event EventHandler? DeleteClick;
         public event EventHandler? ViewLoaded;
         public event EventHandler? ViewClosed;
 
         private RolesDto? _selectedRol;
-
         private bool _operationFailed;
+        private FrmRolesDetail? _currentModal; // <--
+        private bool _moving = false;
+        private Point _initialPos;
 
         public FrmRoles()
         {
@@ -46,6 +46,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
             this.btnInsert.Click += OnBtnInsertClick;
+
+            this.pnlTitle.MouseDown += PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove += PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp += PnlTitle_MouseUp;
+
             this.flpRoles.HorizontalScroll.Maximum = 0;
             this.flpRoles.AutoScroll = false;
             this.flpRoles.VerticalScroll.Visible = false;
@@ -64,7 +69,32 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             ViewClosed?.Invoke(this, EventArgs.Empty);
             this.btnInsert.Click -= OnBtnInsertClick;
             this.Load -= OnControlLoad;
+            this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
+            this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
+            this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
             this.FormClosing -= OnFormClosing;
+        }
+
+        private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                this._moving = true;
+                this._initialPos = e.Location;
+            }
+        }
+        private void PnlTitle_MouseMove(object? sender, MouseEventArgs e)
+        {
+            if (this._moving)
+            {
+                Point screenPos = this.pnlTitle.PointToScreen(e.Location);
+                Point targetPos = this.Parent != null ? this.Parent.PointToClient(screenPos) : screenPos;
+                this.Location = new Point(targetPos.X - this._initialPos.X, targetPos.Y - this._initialPos.Y);
+            }
+        }
+        private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
+        {
+            this._moving = false;
         }
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
@@ -112,15 +142,15 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this.RolNasCanWrite = rol.NasCanWrite;
             //this.RolIsActive = dto.IsActive;
 
-            using var modal = new FrmRolesDetail(this);
+            var modal = new FrmRolesDetail(this);
             modal.SaveRequested += (s, e) =>
             {
                 this._operationFailed = false;
                 SaveClick?.Invoke(this, EventArgs.Empty);
                 if (!this._operationFailed)
                 {
-                    modal.DialogResult = DialogResult.OK;
                     modal.Close();
+                    //ApplyFilterClick?.Invoke(this, EventArgs.Empty);
                 }
             };
             modal.DeleteRequested += (s, e) =>
@@ -129,14 +159,22 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
                 DeleteClick?.Invoke(this, EventArgs.Empty);
                 if (!this._operationFailed)
                 {
-                    modal.DialogResult = DialogResult.Abort;
                     modal.Close();
+                    //ApplyFilterClick?.Invoke(this, EventArgs.Empty);
                 }
             };
-            var result = modal.ShowDialog(this);
-            if (result != DialogResult.Cancel)
-                MessageBox.Show("Implementar el refresh.");
-                //ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+            modal.FormClosed += (s, e) =>
+            {
+                this.Enabled = true;
+                modal.Dispose();
+            };
+
+            this._currentModal = modal;
+            this.Enabled = false;
+            modal.StartPosition = FormStartPosition.Manual;
+            Point screenCenter = this.PointToScreen(new Point(this.Width / 2, this.Height / 2));
+            modal.Location = new Point(screenCenter.X - (modal.Width / 2), screenCenter.Y - (modal.Height / 2));
+            modal.Show(this);
         }
 
         public void DisplayErrors(List<string> errores)
