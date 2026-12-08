@@ -38,18 +38,16 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
         public long SelectedRoleId { get; set; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool IsActive { get; set; }
-
-
+        public UserDto? SelectedUser => _selectedUser;
         // Filtros de Busqueda
         public string FilterSurname => txtSearch.Text;
-        public bool? FilterActive => (bool?)cboStatus.SelectedValue;
+        public bool? FilterActive => _selectedStatus;
 
         private UserDto? _selectedUser;
-        public UserDto? SelectedUser => _selectedUser;
         private List<RolesDto>? _roles;
         private bool _operationFailed;
         private FrmUserDetail? _currentModal; // <--
-
+        private bool? _selectedStatus = true;
         private bool _moving = false;
         private Point _initialPos;
 
@@ -71,14 +69,13 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.pnlTitle.MouseMove += PnlTitle_MouseMove;
             this.pnlTitle.MouseUp += PnlTitle_MouseUp;
 
-            cboStatus.DataSource = new[]
+            var buttons = new Dictionary<string, bool?>
             {
-                new { Text = "Activos",   Value = (bool?)true },
-                new { Text = "Inactivos", Value = (bool?)false },
-                new { Text = "Todos",     Value = (bool?)null }
+                { "Activos", true },
+                { "Inactivos", false },
+                { "Todos" , null }
             };
-            cboStatus.DisplayMember = "Text";
-            cboStatus.ValueMember = "Value";
+            UIHelper.CreatePillSelection(this.flpFilter, buttons, OnCboStatusSelectedIndexChanged);
 
             flpUsers.HorizontalScroll.Maximum = 0;
             flpUsers.AutoScroll = false;
@@ -88,13 +85,17 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             UIHelper.RoundControl(this, 15);
         }
 
+        private void OnControlLoad(object? sender, EventArgs e)
+        {
+            ViewLoaded?.Invoke(this, EventArgs.Empty);
+        }
+
         private void OnFormClosing(object? sender, EventArgs e)
         {
             ViewClosed?.Invoke(this, EventArgs.Empty);
-            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
 
             this.Load -= OnControlLoad;
-            this.FormClosing -= OnFormClosing;
+
             this.btnFilter.Click -= OnBtnFilterClick;
             this.btnInsert.Click -= OnBtnInsertClick;
             this.btnClose.Click -= BtnClose_Click;
@@ -102,6 +103,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
             this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
             this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
+
+            this.FormClosing -= OnFormClosing;
         }
 
         private void BtnClose_Click(object? sender, EventArgs e)
@@ -130,14 +133,21 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
             this._moving = false;
         }
 
-        private void OnControlLoad(object? sender, EventArgs e) 
-        {
-            ViewLoaded?.Invoke(this, EventArgs.Empty);
-        } 
-
         private void OnBtnFilterClick(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
-
-        private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e) => ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        
+        private void OnCboStatusSelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (sender is Label lbl)
+            {
+                this._selectedStatus = (bool?)lbl.Tag;
+                foreach (Control c in this.flpFilter.Controls)
+                {
+                    c.ForeColor = (c == lbl) ? Color.FromArgb(0, 103, 192) : Color.Black;
+                    c.Font = new Font(c.Font, (c == lbl) ? FontStyle.Bold : FontStyle.Regular);
+                }
+            }
+            ApplyFilterClick?.Invoke(this, EventArgs.Empty);
+        }
 
         private void OnBtnInsertClick(object? sender, EventArgs e)
         {
@@ -151,9 +161,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Users
 
         public void SetRoles(List<RolesDto>? roles)
         {
-            this.cboStatus.SelectedIndexChanged -= OnCboStatusSelectedIndexChanged;
             this._roles = roles;
-            this.cboStatus.SelectedIndexChanged += OnCboStatusSelectedIndexChanged;
         }
 
         public void SetUsers(List<UserDto>? users)

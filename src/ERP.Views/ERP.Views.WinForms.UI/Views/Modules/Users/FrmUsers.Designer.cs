@@ -29,13 +29,14 @@
         private void InitializeComponent()
         {
             pnlContainer = new Panel();
+            flpFilter = new FlowLayoutPanel();
             pnlFooter = new Panel();
             pnlTitle = new Panel();
+            lblIcon = new Label();
             btnMinimize = new Button();
             btnClose = new Button();
             lblUsresTitle = new Label();
             lblActive = new Label();
-            cboStatus = new ComboBox();
             txtSearch = new TextBox();
             lblSep001 = new Label();
             flpUsers = new FlowLayoutPanel();
@@ -44,7 +45,6 @@
             btnInsert = new Button();
             lblSearch = new Label();
             btnFilter = new Button();
-            lblIcon = new Label();
             pnlContainer.SuspendLayout();
             pnlTitle.SuspendLayout();
             pnlList.SuspendLayout();
@@ -52,10 +52,10 @@
             // 
             // pnlContainer
             // 
+            pnlContainer.Controls.Add(flpFilter);
             pnlContainer.Controls.Add(pnlFooter);
             pnlContainer.Controls.Add(pnlTitle);
             pnlContainer.Controls.Add(lblActive);
-            pnlContainer.Controls.Add(cboStatus);
             pnlContainer.Controls.Add(txtSearch);
             pnlContainer.Controls.Add(lblSep001);
             pnlContainer.Controls.Add(flpUsers);
@@ -67,6 +67,13 @@
             pnlContainer.Name = "pnlContainer";
             pnlContainer.Size = new Size(777, 267);
             pnlContainer.TabIndex = 26;
+            // 
+            // flpFilter
+            // 
+            flpFilter.Location = new Point(123, 37);
+            flpFilter.Name = "flpFilter";
+            flpFilter.Size = new Size(156, 32);
+            flpFilter.TabIndex = 107;
             // 
             // pnlFooter
             // 
@@ -89,6 +96,17 @@
             pnlTitle.Name = "pnlTitle";
             pnlTitle.Size = new Size(777, 31);
             pnlTitle.TabIndex = 103;
+            // 
+            // lblIcon
+            // 
+            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblIcon.ForeColor = Color.White;
+            lblIcon.Location = new Point(26, 0);
+            lblIcon.Name = "lblIcon";
+            lblIcon.Size = new Size(34, 30);
+            lblIcon.TabIndex = 109;
+            lblIcon.Text = "";
+            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // btnMinimize
             // 
@@ -139,24 +157,12 @@
             lblActive.FlatStyle = FlatStyle.Flat;
             lblActive.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblActive.ForeColor = Color.DimGray;
-            lblActive.Location = new Point(25, 48);
+            lblActive.Location = new Point(43, 46);
             lblActive.Name = "lblActive";
-            lblActive.Size = new Size(127, 17);
+            lblActive.Size = new Size(74, 17);
             lblActive.TabIndex = 26;
-            lblActive.Text = "Estado";
+            lblActive.Text = "Estado:";
             lblActive.TextAlign = ContentAlignment.MiddleRight;
-            // 
-            // cboStatus
-            // 
-            cboStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            cboStatus.BackColor = Color.White;
-            cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboStatus.FlatStyle = FlatStyle.Flat;
-            cboStatus.FormattingEnabled = true;
-            cboStatus.Location = new Point(158, 46);
-            cboStatus.Name = "cboStatus";
-            cboStatus.Size = new Size(109, 23);
-            cboStatus.TabIndex = 0;
             // 
             // txtSearch
             // 
@@ -165,16 +171,16 @@
             txtSearch.BorderStyle = BorderStyle.None;
             txtSearch.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtSearch.ForeColor = Color.FromArgb(64, 64, 64);
-            txtSearch.Location = new Point(441, 47);
+            txtSearch.Location = new Point(441, 46);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(253, 20);
+            txtSearch.Size = new Size(270, 20);
             txtSearch.TabIndex = 16;
             // 
             // lblSep001
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblSep001.BackColor = Color.Silver;
-            lblSep001.Location = new Point(32, 72);
+            lblSep001.Location = new Point(32, 74);
             lblSep001.Name = "lblSep001";
             lblSep001.Size = new Size(714, 2);
             lblSep001.TabIndex = 12;
@@ -183,7 +189,7 @@
             // 
             flpUsers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             flpUsers.BackColor = Color.White;
-            flpUsers.Location = new Point(143, 81);
+            flpUsers.Location = new Point(143, 85);
             flpUsers.Margin = new Padding(0);
             flpUsers.Name = "flpUsers";
             flpUsers.Padding = new Padding(15, 20, 5, 5);
@@ -195,7 +201,7 @@
             pnlList.BackColor = Color.Transparent;
             pnlList.Controls.Add(icardUser1);
             pnlList.Controls.Add(btnInsert);
-            pnlList.Location = new Point(25, 81);
+            pnlList.Location = new Point(25, 85);
             pnlList.Name = "pnlList";
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 23;
@@ -234,7 +240,7 @@
             lblSearch.FlatStyle = FlatStyle.Flat;
             lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSearch.ForeColor = Color.DimGray;
-            lblSearch.Location = new Point(285, 48);
+            lblSearch.Location = new Point(285, 47);
             lblSearch.Name = "lblSearch";
             lblSearch.Size = new Size(150, 17);
             lblSearch.TabIndex = 17;
@@ -244,23 +250,12 @@
             // btnFilter
             // 
             btnFilter.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            btnFilter.Location = new Point(700, 46);
+            btnFilter.Location = new Point(717, 45);
             btnFilter.Name = "btnFilter";
-            btnFilter.Size = new Size(48, 23);
+            btnFilter.Size = new Size(31, 23);
             btnFilter.TabIndex = 22;
             btnFilter.Text = "🔍";
             btnFilter.UseVisualStyleBackColor = true;
-            // 
-            // lblIcon
-            // 
-            lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblIcon.ForeColor = Color.White;
-            lblIcon.Location = new Point(26, 0);
-            lblIcon.Name = "lblIcon";
-            lblIcon.Size = new Size(34, 30);
-            lblIcon.TabIndex = 109;
-            lblIcon.Text = "";
-            lblIcon.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // FrmUsers
             // 
@@ -293,12 +288,12 @@
         private Label lblSearch;
         private Button btnFilter;
         private Label lblActive;
-        private ComboBox cboStatus;
         private Panel pnlTitle;
         private Label lblUsresTitle;
         private Button btnMinimize;
         private Button btnClose;
         private Panel pnlFooter;
         private Label lblIcon;
+        private FlowLayoutPanel flpFilter;
     }
 }

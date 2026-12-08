@@ -225,8 +225,8 @@
             flpMainMenu.Controls.Add(pnlSubAdmin);
             flpMainMenu.Controls.Add(mnuBill);
             flpMainMenu.Controls.Add(pnlSubBilling);
-            flpMainMenu.Controls.Add(mnuConfig);
             flpMainMenu.Controls.Add(mnuStock);
+            flpMainMenu.Controls.Add(mnuConfig);
             flpMainMenu.FlowDirection = FlowDirection.TopDown;
             flpMainMenu.Location = new Point(3, 68);
             flpMainMenu.Name = "flpMainMenu";
@@ -268,6 +268,7 @@
             btnCompany.BackColor = Color.Transparent;
             btnCompany.Cursor = Cursors.Hand;
             btnCompany.Dock = DockStyle.Top;
+            btnCompany.Enabled = false;
             btnCompany.FlatAppearance.BorderColor = Color.Gray;
             btnCompany.FlatAppearance.BorderSize = 0;
             btnCompany.FlatAppearance.MouseOverBackColor = Color.FromArgb(207, 214, 220);
@@ -358,6 +359,7 @@
             button1.BackColor = Color.Transparent;
             button1.Cursor = Cursors.Hand;
             button1.Dock = DockStyle.Top;
+            button1.Enabled = false;
             button1.FlatAppearance.BorderColor = Color.Gray;
             button1.FlatAppearance.BorderSize = 0;
             button1.FlatAppearance.MouseOverBackColor = Color.LightGray;
@@ -378,6 +380,7 @@
             button2.BackColor = Color.Transparent;
             button2.Cursor = Cursors.Hand;
             button2.Dock = DockStyle.Top;
+            button2.Enabled = false;
             button2.FlatAppearance.BorderColor = Color.Gray;
             button2.FlatAppearance.BorderSize = 0;
             button2.FlatAppearance.MouseOverBackColor = Color.LightGray;
@@ -398,6 +401,7 @@
             btnOrder.BackColor = Color.Transparent;
             btnOrder.Cursor = Cursors.Hand;
             btnOrder.Dock = DockStyle.Top;
+            btnOrder.Enabled = false;
             btnOrder.FlatAppearance.BorderColor = Color.Gray;
             btnOrder.FlatAppearance.BorderSize = 0;
             btnOrder.FlatAppearance.MouseOverBackColor = Color.LightGray;
@@ -439,7 +443,7 @@
             mnuConfig.Cursor = Cursors.Hand;
             mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuConfig.Location = new Point(3, 292);
+            mnuConfig.Location = new Point(3, 324);
             mnuConfig.Name = "mnuConfig";
             mnuConfig.Padding = new Padding(6, 0, 0, 0);
             mnuConfig.Size = new Size(189, 32);
@@ -451,9 +455,10 @@
             // 
             mnuStock.BackColor = Color.Transparent;
             mnuStock.Cursor = Cursors.Hand;
+            mnuStock.Enabled = false;
             mnuStock.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             mnuStock.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuStock.Location = new Point(3, 324);
+            mnuStock.Location = new Point(3, 292);
             mnuStock.Name = "mnuStock";
             mnuStock.Padding = new Padding(6, 0, 0, 0);
             mnuStock.Size = new Size(189, 32);

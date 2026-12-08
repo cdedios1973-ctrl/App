@@ -46,6 +46,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
             this.btnInsert.Click += OnBtnInsertClick;
+            this.btnClose.Click += BtnClose_Click;
 
             this.pnlTitle.MouseDown += PnlTitle_MouseDown;
             this.pnlTitle.MouseMove += PnlTitle_MouseMove;
@@ -67,14 +68,23 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         private void OnFormClosing(object? sender, EventArgs e)
         {
             ViewClosed?.Invoke(this, EventArgs.Empty);
-            this.btnInsert.Click -= OnBtnInsertClick;
+
             this.Load -= OnControlLoad;
+
+            this.btnInsert.Click -= OnBtnInsertClick;
+            this.btnClose.Click -= BtnClose_Click;
+
             this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
             this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
             this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
+
             this.FormClosing -= OnFormClosing;
         }
 
+        private void BtnClose_Click(object? sender, EventArgs e)
+        {
+            this.Close();
+        }
         private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
