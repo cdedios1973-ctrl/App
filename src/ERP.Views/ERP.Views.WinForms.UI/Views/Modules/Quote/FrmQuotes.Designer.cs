@@ -36,12 +36,16 @@
             lblQuoteTtile = new Label();
             pnlFooter = new Panel();
             lblSep001 = new Label();
-            lblList = new Label();
             pnlList = new Panel();
             icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
             btnInsert = new Button();
             label2 = new Label();
             pnlDetail = new Panel();
+            txt = new TextBox();
+            lblSearch = new Label();
+            btnFilter = new Button();
+            flpFilter = new FlowLayoutPanel();
+            lblActive = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
             pnlTitle.SuspendLayout();
             pnlList.SuspendLayout();
@@ -123,7 +127,7 @@
             lblQuoteTtile.Name = "lblQuoteTtile";
             lblQuoteTtile.Size = new Size(211, 23);
             lblQuoteTtile.TabIndex = 0;
-            lblQuoteTtile.Text = "Presupuestos";
+            lblQuoteTtile.Text = "Presupuestos a Clientes";
             lblQuoteTtile.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlFooter
@@ -143,20 +147,6 @@
             lblSep001.Name = "lblSep001";
             lblSep001.Size = new Size(835, 2);
             lblSep001.TabIndex = 108;
-            // 
-            // lblList
-            // 
-            lblList.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblList.BackColor = Color.Transparent;
-            lblList.FlatStyle = FlatStyle.Flat;
-            lblList.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblList.ForeColor = Color.FromArgb(64, 64, 64);
-            lblList.Location = new Point(10, 12);
-            lblList.Name = "lblList";
-            lblList.Size = new Size(78, 17);
-            lblList.TabIndex = 109;
-            lblList.Text = " Listado:";
-            lblList.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlList
             // 
@@ -211,16 +201,78 @@
             // pnlDetail
             // 
             pnlDetail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pnlDetail.Controls.Add(txt);
+            pnlDetail.Controls.Add(lblSearch);
+            pnlDetail.Controls.Add(btnFilter);
+            pnlDetail.Controls.Add(flpFilter);
+            pnlDetail.Controls.Add(lblActive);
             pnlDetail.Controls.Add(flowLayoutPanel1);
             pnlDetail.Controls.Add(label2);
             pnlDetail.Controls.Add(lblSep001);
             pnlDetail.Controls.Add(pnlList);
-            pnlDetail.Controls.Add(lblList);
             pnlDetail.Controls.Add(label1);
             pnlDetail.Location = new Point(27, 48);
             pnlDetail.Name = "pnlDetail";
             pnlDetail.Size = new Size(835, 314);
             pnlDetail.TabIndex = 112;
+            // 
+            // txt
+            // 
+            txt.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txt.BackColor = Color.LightGray;
+            txt.BorderStyle = BorderStyle.None;
+            txt.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txt.ForeColor = Color.FromArgb(64, 64, 64);
+            txt.Location = new Point(512, 10);
+            txt.Name = "txt";
+            txt.Size = new Size(270, 20);
+            txt.TabIndex = 115;
+            // 
+            // lblSearch
+            // 
+            lblSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSearch.BackColor = Color.Transparent;
+            lblSearch.FlatStyle = FlatStyle.Flat;
+            lblSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSearch.ForeColor = Color.DimGray;
+            lblSearch.Location = new Point(356, 11);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(150, 17);
+            lblSearch.TabIndex = 116;
+            lblSearch.Text = "buscar por 'Cliente':";
+            lblSearch.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // btnFilter
+            // 
+            btnFilter.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnFilter.FlatAppearance.MouseOverBackColor = Color.Green;
+            btnFilter.Location = new Point(788, 9);
+            btnFilter.Name = "btnFilter";
+            btnFilter.Size = new Size(31, 23);
+            btnFilter.TabIndex = 117;
+            btnFilter.Text = "🔍";
+            btnFilter.UseVisualStyleBackColor = true;
+            // 
+            // flpFilter
+            // 
+            flpFilter.Location = new Point(120, 3);
+            flpFilter.Name = "flpFilter";
+            flpFilter.Size = new Size(146, 32);
+            flpFilter.TabIndex = 114;
+            // 
+            // lblActive
+            // 
+            lblActive.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblActive.BackColor = Color.Transparent;
+            lblActive.FlatStyle = FlatStyle.Flat;
+            lblActive.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblActive.ForeColor = Color.DimGray;
+            lblActive.Location = new Point(33, 11);
+            lblActive.Name = "lblActive";
+            lblActive.Size = new Size(74, 17);
+            lblActive.TabIndex = 113;
+            lblActive.Text = " Estado:";
+            lblActive.TextAlign = ContentAlignment.MiddleRight;
             // 
             // flowLayoutPanel1
             // 
@@ -243,6 +295,7 @@
             pnlTitle.ResumeLayout(false);
             pnlList.ResumeLayout(false);
             pnlDetail.ResumeLayout(false);
+            pnlDetail.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -256,12 +309,16 @@
         private Label lblQuoteTtile;
         private Panel pnlFooter;
         private Label lblSep001;
-        private Label lblList;
         private Panel pnlList;
         private Controls.ItemCards.Billing.icardOrder icardOrder1;
         private Button btnInsert;
         private Label label2;
         private Panel pnlDetail;
         private FlowLayoutPanel flowLayoutPanel1;
+        private FlowLayoutPanel flpFilter;
+        private Label lblActive;
+        private TextBox txt;
+        private Label lblSearch;
+        private Button btnFilter;
     }
 }

@@ -30,7 +30,7 @@
         {
             pnlDetail = new Panel();
             pnlActions = new Panel();
-            btnCloseB = new Button();
+            btnClose = new Button();
             btnSave = new Button();
             btnDelete = new Button();
             textBox7 = new TextBox();
@@ -56,7 +56,6 @@
             pnlTitle = new Panel();
             lblIcon = new Label();
             btnMinimize = new Button();
-            btnClose = new Button();
             lblQuoteTtile = new Label();
             pnlMaster = new Panel();
             button5 = new Button();
@@ -92,7 +91,7 @@
             // 
             // pnlActions
             // 
-            pnlActions.Controls.Add(btnCloseB);
+            pnlActions.Controls.Add(btnClose);
             pnlActions.Controls.Add(btnSave);
             pnlActions.Controls.Add(btnDelete);
             pnlActions.Location = new Point(441, 363);
@@ -102,22 +101,22 @@
             pnlActions.Size = new Size(378, 38);
             pnlActions.TabIndex = 120;
             // 
-            // btnCloseB
+            // btnClose
             // 
-            btnCloseB.BackColor = Color.FromArgb(230, 230, 230);
-            btnCloseB.FlatAppearance.BorderColor = Color.Gray;
-            btnCloseB.FlatAppearance.BorderSize = 0;
-            btnCloseB.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
-            btnCloseB.FlatStyle = FlatStyle.Flat;
-            btnCloseB.Font = new Font("Segoe UI", 9.75F);
-            btnCloseB.ForeColor = Color.Black;
-            btnCloseB.Location = new Point(262, 4);
-            btnCloseB.Name = "btnCloseB";
-            btnCloseB.Size = new Size(110, 31);
-            btnCloseB.TabIndex = 33;
-            btnCloseB.Tag = "";
-            btnCloseB.Text = " Cerrar";
-            btnCloseB.UseVisualStyleBackColor = false;
+            btnClose.BackColor = Color.FromArgb(230, 230, 230);
+            btnClose.FlatAppearance.BorderColor = Color.Gray;
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatAppearance.MouseOverBackColor = Color.Gainsboro;
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.Font = new Font("Segoe UI", 9.75F);
+            btnClose.ForeColor = Color.Black;
+            btnClose.Location = new Point(262, 4);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(110, 31);
+            btnClose.TabIndex = 33;
+            btnClose.Tag = "";
+            btnClose.Text = " Cerrar";
+            btnClose.UseVisualStyleBackColor = false;
             // 
             // btnSave
             // 
@@ -125,7 +124,7 @@
             btnSave.Enabled = false;
             btnSave.FlatAppearance.BorderColor = Color.Gray;
             btnSave.FlatAppearance.BorderSize = 0;
-            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(25, 117, 197);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.Green;
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.75F);
             btnSave.ForeColor = Color.White;
@@ -245,6 +244,7 @@
             // button3
             // 
             button3.BackColor = Color.FromArgb(0, 120, 212);
+            button3.FlatAppearance.MouseOverBackColor = Color.Green;
             button3.FlatStyle = FlatStyle.Flat;
             button3.ForeColor = Color.White;
             button3.Location = new Point(3, 3);
@@ -265,6 +265,7 @@
             // button2
             // 
             button2.BackColor = Color.FromArgb(0, 120, 212);
+            button2.FlatAppearance.MouseOverBackColor = Color.Green;
             button2.FlatStyle = FlatStyle.Flat;
             button2.ForeColor = Color.White;
             button2.Location = new Point(443, 3);
@@ -277,6 +278,7 @@
             // button1
             // 
             button1.BackColor = Color.FromArgb(0, 120, 212);
+            button1.FlatAppearance.MouseOverBackColor = Color.Green;
             button1.FlatStyle = FlatStyle.Flat;
             button1.ForeColor = Color.White;
             button1.Location = new Point(367, 3);
@@ -383,7 +385,6 @@
             pnlTitle.BackColor = SystemColors.ScrollBar;
             pnlTitle.Controls.Add(lblIcon);
             pnlTitle.Controls.Add(btnMinimize);
-            pnlTitle.Controls.Add(btnClose);
             pnlTitle.Controls.Add(lblQuoteTtile);
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
@@ -409,28 +410,13 @@
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
             btnMinimize.ForeColor = Color.FromArgb(64, 64, 64);
-            btnMinimize.Location = new Point(828, 0);
+            btnMinimize.Location = new Point(858, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(30, 31);
             btnMinimize.TabIndex = 101;
             btnMinimize.Text = "0";
             btnMinimize.UseVisualStyleBackColor = true;
-            // 
-            // btnClose
-            // 
-            btnClose.Dock = DockStyle.Right;
-            btnClose.FlatAppearance.BorderSize = 0;
-            btnClose.FlatStyle = FlatStyle.Flat;
-            btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
-            btnClose.ForeColor = Color.FromArgb(64, 64, 64);
-            btnClose.Location = new Point(858, 0);
-            btnClose.Margin = new Padding(4, 3, 4, 3);
-            btnClose.Name = "btnClose";
-            btnClose.Size = new Size(30, 31);
-            btnClose.TabIndex = 102;
-            btnClose.Text = "r";
-            btnClose.UseVisualStyleBackColor = true;
             // 
             // lblQuoteTtile
             // 
@@ -459,6 +445,7 @@
             // button5
             // 
             button5.BackColor = Color.FromArgb(0, 120, 212);
+            button5.FlatAppearance.MouseOverBackColor = Color.Green;
             button5.FlatStyle = FlatStyle.Flat;
             button5.ForeColor = Color.White;
             button5.Location = new Point(96, 2);
@@ -503,13 +490,14 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
             ClientSize = new Size(888, 568);
             Controls.Add(pnlMaster);
             Controls.Add(pnlDetail);
             Controls.Add(pnlFooter);
             Controls.Add(pnlTitle);
             FormBorderStyle = FormBorderStyle.None;
-            MinimizeBox = false;
+            MaximizeBox = false;
             Name = "FrmQuoteDetail";
             ShowIcon = false;
             ShowInTaskbar = false;
@@ -540,7 +528,6 @@
         private Panel pnlTitle;
         private Label lblIcon;
         private Button btnMinimize;
-        private Button btnClose;
         private Label lblQuoteTtile;
         private Panel pnlMaster;
         private Label label3;
@@ -563,7 +550,7 @@
         private TextBox textBox7;
         private Button button5;
         private Panel pnlActions;
-        private Button btnCloseB;
+        private Button btnClose;
         private Button btnSave;
         private Button btnDelete;
     }

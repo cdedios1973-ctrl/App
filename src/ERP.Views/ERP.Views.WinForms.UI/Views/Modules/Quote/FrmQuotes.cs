@@ -34,12 +34,19 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
         {
             this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
-            this.btnInsert.Click += OnBtnInsertClick;
+            this.btnInsert.Click += OnBtnInsertClick; // TODO : <- presenter
+            this.btnClose.Click += BtnClose_Click;
             this.pnlTitle.MouseDown += PnlTitle_MouseDown;
             this.pnlTitle.MouseMove += PnlTitle_MouseMove;
             this.pnlTitle.MouseUp += PnlTitle_MouseUp;
 
-            UIHelper.RoundControl(this, 15);
+            var buttons = new Dictionary<string, bool?>
+            {
+                { "En curso", true },
+                { "Rechazados", false },
+                { "Todos" , null }
+            };
+            UIHelper.CreatePillSelection(this.flpFilter, buttons, OnStatusIndexChanged);
         }
 
         private void OnControlLoad(object? sender, EventArgs e)
@@ -52,17 +59,23 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
             ViewClosed?.Invoke(this, EventArgs.Empty);
             
             this.Load -= OnControlLoad;
+            this.btnInsert.Click -= OnBtnInsertClick; // TODO : <- presenter
+            this.btnClose.Click -= BtnClose_Click;
             this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
             this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
             this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
             this.FormClosing -= OnFormClosing;
         }
 
-        private void OnBtnInsertClick(object? sender, EventArgs e)
+        private void OnStatusIndexChanged(object? sender, EventArgs e)
+        { 
+            // TODO : Los presupuestos ya aceptados tendran numero interno, aplicar ese filtro.
+        }
+
+        private void OnBtnInsertClick(object? sender, EventArgs e) // TODO : <- presenter
         {
             // POCO a 0
             var quoteDetail = new FrmQuoteDetail();
-            //quoteDetail.Parent = this.Parent;
             quoteDetail.Show(this);
         }
 
@@ -86,6 +99,10 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
         private void PnlTitle_MouseUp(object? sender, MouseEventArgs e)
         {
             this._moving = false;
+        }
+        private void BtnClose_Click(object? sender, EventArgs e)
+        {
+            this.Close();
         }
 
         public void DisplayErrors(List<string> errors)

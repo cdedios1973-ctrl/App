@@ -4,6 +4,12 @@ namespace ERP.Views.WinForms.UI.Helper;
 
 public static class UIHelper
 {
+
+    private static readonly Font _pillFont = new("Segoe UI", 9.5F, FontStyle.Bold);
+    private static readonly Color _pillTextColor = Color.FromArgb(0, 103, 192);
+    private static readonly Color _pillBackColor = Color.FromArgb(232, 234, 237);
+
+
     [DllImport("Gdi32.dll", EntryPoint = "CreateRoundRectRgn")]
     private static extern IntPtr CreateRoundRectRgn(
         int nLeftRect, int nTopRect, int nRightRect, int nBottomRect,
@@ -23,46 +29,31 @@ public static class UIHelper
         if (options.Count == 0) return;
 
         int index = 0;
-        int height = container.Height;
+        int height = container.Height - 2;
         var items = options.ToList();
+        //var margin = new Padding(0);
 
-        var lblPrev = new Label
-        {
-            Text = "<",
-            AutoSize = false,
-            Width = 30,
-            Height = height,
-            TextAlign = ContentAlignment.MiddleCenter,
-            Margin = new Padding(0),
-            Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
-        };
+        var lblPrev = CreateLabel("<", 30);
+        var lblNext = CreateLabel(">", 30);
+        var lblCenter = CreateLabel(items[0].Key, (container.Width - 66));
+        lblCenter.Tag = items[0].Value;
+        lblCenter.ForeColor = _pillTextColor;
 
-        var lblCenter = new Label
+        Label CreateLabel(string text, int width)
         {
-            Text = items[0].Key,
-            Tag = items[0].Value,
-            AutoSize = false,
-            Width = 85,
-            Height = height,
-            TextAlign = ContentAlignment.MiddleCenter,
-            Margin = new Padding(0),
-            Cursor = Cursors.Hand,
-            ForeColor = Color.FromArgb(0, 103, 192),
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
-        };
-
-        var lblNext = new Label
-        {
-            Text = ">",
-            AutoSize = false,
-            Width = 30,
-            Height = height,
-            TextAlign = ContentAlignment.MiddleCenter,
-            Margin = new Padding(0),
-            Cursor = Cursors.Hand,
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
-        };
+            var label = new Label
+            {
+                Text = text,
+                AutoSize = false,
+                Width = width,
+                Height = height,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Cursor = Cursors.Hand,
+                Margin = Padding.Empty,
+                Font = _pillFont
+            };
+            return label;
+        }
 
         void ChangeOption(int paso, EventArgs e)
         {
@@ -84,4 +75,5 @@ public static class UIHelper
 
         RoundControl(container, container.Height);
     }
+
 }

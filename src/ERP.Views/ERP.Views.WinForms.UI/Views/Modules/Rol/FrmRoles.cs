@@ -1,12 +1,12 @@
-﻿using ERP.Application.Modules.Rol;
-using ERP.Views.Presenter.Modules.Rol;
-using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
-using ERP.Views.WinForms.UI.Helper;
-using ERP.Views.WinForms.UI.Views.Modules.Users;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
+
+using ERP.Application.Modules.Rol;
+using ERP.Views.Presenter.Modules.Rol;
+using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
+using ERP.Views.WinForms.UI.Helper;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Rol
 {
@@ -45,9 +45,8 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
         {
             this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
-            this.btnInsert.Click += OnBtnInsertClick;
+            this.btnInsert.Click += OnBtnInsertClick; // TODO : <-- presenter
             this.btnClose.Click += BtnClose_Click;
-
             this.pnlTitle.MouseDown += PnlTitle_MouseDown;
             this.pnlTitle.MouseMove += PnlTitle_MouseMove;
             this.pnlTitle.MouseUp += PnlTitle_MouseUp;
@@ -70,14 +69,11 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             ViewClosed?.Invoke(this, EventArgs.Empty);
 
             this.Load -= OnControlLoad;
-
-            this.btnInsert.Click -= OnBtnInsertClick;
+            this.btnInsert.Click -= OnBtnInsertClick; // TODO : <-- presenter
             this.btnClose.Click -= BtnClose_Click;
-
             this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
             this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
             this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
-
             this.FormClosing -= OnFormClosing;
         }
 
@@ -107,7 +103,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             this._moving = false;
         }
 
-        private void OnBtnInsertClick(object? sender, EventArgs e)
+        private void OnBtnInsertClick(object? sender, EventArgs e) // TODO : <-- Presenter
         {
             this._selectedRol = new RolesDto(0, "", "", false, false);
             ShowRolDetail(this._selectedRol);
@@ -142,7 +138,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Rol
             }
         }
 
-        private void ShowRolDetail(RolesDto rol)
+        private void ShowRolDetail(RolesDto rol) // TODO : Refresco de registros (presenter)
         {
             this._selectedRol = rol;
             this.RolId = rol.Id;
