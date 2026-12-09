@@ -60,7 +60,7 @@
             txtPass.Name = "txtPass";
             txtPass.PasswordChar = '*';
             txtPass.Size = new Size(271, 33);
-            txtPass.TabIndex = 3;
+            txtPass.TabIndex = 1;
             // 
             // txtUser
             // 
@@ -72,7 +72,7 @@
             txtUser.Margin = new Padding(4, 3, 4, 3);
             txtUser.Name = "txtUser";
             txtUser.Size = new Size(271, 33);
-            txtUser.TabIndex = 2;
+            txtUser.TabIndex = 0;
             // 
             // lblPassword
             // 
@@ -109,7 +109,7 @@
             btnLogin.Margin = new Padding(4, 3, 4, 3);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(126, 35);
-            btnLogin.TabIndex = 0;
+            btnLogin.TabIndex = 2;
             btnLogin.Text = "&Login";
             btnLogin.UseVisualStyleBackColor = false;
             // 

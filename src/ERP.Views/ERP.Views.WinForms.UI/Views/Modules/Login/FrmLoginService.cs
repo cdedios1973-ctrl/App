@@ -23,20 +23,45 @@ public partial class FrmLoginService : Form, ILoginServiceView
     public FrmLoginService()
     {
         InitializeComponent();
+        this.InitializeForm();
+        this.AcceptButton = this.btnLogin;
+    }
 
+    private void InitializeForm()
+    {
+        this.Load += FrmLoginService_Load;
+        this.Shown += FrmLoginService_Shown;
+        this.FormClosed += FrmLoginService_FormClosed;
         this.btnClose.Click += BtnClose_Click;
         this.btnCancel.Click += BtnClose_Click;
-        this.FormClosed += FrmLoginService_FormClosing;
-
-        this.btnLogin.Click += (s, e) => LoginButtonClick?.Invoke(this, EventArgs.Empty);
-        this.FormClosed += (s, e) => ViewClosed?.Invoke(this, EventArgs.Empty);
-
         this.pnlTitle.MouseDown += PnlTitle_MouseDown;
         this.pnlTitle.MouseMove += PnlTitle_MouseMove;
         this.pnlTitle.MouseUp += PnlTitle_MouseUp;
+        this.btnLogin.Click += (s, e) => LoginButtonClick?.Invoke(this, EventArgs.Empty);
+    }
 
+    private void FrmLoginService_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        ViewClosed?.Invoke(this, EventArgs.Empty);
+
+        this.Load -= FrmLoginService_Load;
+        this.Shown -= FrmLoginService_Shown;
+        this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
+        this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
+        this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
+        this.btnClose.Click -= BtnClose_Click;
+        this.btnCancel.Click -= BtnClose_Click;
+        this.FormClosed -= FrmLoginService_FormClosed;
+    }
+
+    private void FrmLoginService_Load(object? sender, EventArgs e)
+    {
         UIHelper.RoundControl(this, 20);
-
+    }
+    private void FrmLoginService_Shown(object? sender, EventArgs e)
+    {
+        this.ActiveControl = txtUser;
+        this.txtUser.Focus();
     }
 
     private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
@@ -83,12 +108,5 @@ public partial class FrmLoginService : Form, ILoginServiceView
     public void CloseForm()
     {
         this.Close();
-    }
-
-    private void FrmLoginService_FormClosing(object? sender, FormClosedEventArgs e)
-    {
-        this.btnClose.Click -= BtnClose_Click;
-        this.btnCancel.Click -= BtnClose_Click;
-        this.FormClosed -= FrmLoginService_FormClosing;
     }
 }

@@ -40,6 +40,7 @@
             tsmClose = new ToolStripMenuItem();
             statusBar = new StatusStrip();
             pnlMenu = new Panel();
+            btnToggleMenu = new Button();
             flpMainMenu = new FlowLayoutPanel();
             mnuAdmin = new Label();
             pnlSubAdmin = new Panel();
@@ -52,8 +53,8 @@
             button2 = new Button();
             btnOrder = new Button();
             btnQuote = new Button();
-            mnuConfig = new Label();
             mnuStock = new Label();
+            mnuConfig = new Label();
             label7 = new Label();
             label2 = new Label();
             flowLayoutPanel1 = new FlowLayoutPanel();
@@ -208,6 +209,7 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(235, 240, 245);
+            pnlMenu.Controls.Add(btnToggleMenu);
             pnlMenu.Controls.Add(flpMainMenu);
             pnlMenu.Controls.Add(label7);
             pnlMenu.Controls.Add(label2);
@@ -217,6 +219,16 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(206, 710);
             pnlMenu.TabIndex = 3;
+            // 
+            // btnToggleMenu
+            // 
+            btnToggleMenu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnToggleMenu.Location = new Point(163, 37);
+            btnToggleMenu.Name = "btnToggleMenu";
+            btnToggleMenu.Size = new Size(37, 23);
+            btnToggleMenu.TabIndex = 11;
+            btnToggleMenu.Text = "☰";
+            btnToggleMenu.UseVisualStyleBackColor = true;
             // 
             // flpMainMenu
             // 
@@ -248,7 +260,7 @@
             mnuAdmin.TabIndex = 1;
             mnuAdmin.Text = "📁 Administración";
             mnuAdmin.TextAlign = ContentAlignment.MiddleLeft;
-            mnuAdmin.Click += mnuAdmin_Click;
+            mnuAdmin.Click += MnuAdmin_Click;
             // 
             // pnlSubAdmin
             // 
@@ -337,7 +349,7 @@
             mnuBill.TabIndex = 12;
             mnuBill.Text = "📁 Facturación";
             mnuBill.TextAlign = ContentAlignment.MiddleLeft;
-            mnuBill.Click += mnuBill_Click;
+            mnuBill.Click += MnuBill_Click;
             // 
             // pnlSubBilling
             // 
@@ -437,20 +449,6 @@
             btnQuote.TextAlign = ContentAlignment.MiddleLeft;
             btnQuote.UseVisualStyleBackColor = false;
             // 
-            // mnuConfig
-            // 
-            mnuConfig.BackColor = Color.Transparent;
-            mnuConfig.Cursor = Cursors.Hand;
-            mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
-            mnuConfig.Location = new Point(3, 324);
-            mnuConfig.Name = "mnuConfig";
-            mnuConfig.Padding = new Padding(6, 0, 0, 0);
-            mnuConfig.Size = new Size(189, 32);
-            mnuConfig.TabIndex = 14;
-            mnuConfig.Text = "⚙ Configuración";
-            mnuConfig.TextAlign = ContentAlignment.MiddleLeft;
-            // 
             // mnuStock
             // 
             mnuStock.BackColor = Color.Transparent;
@@ -466,13 +464,27 @@
             mnuStock.Text = "📁  Inventario";
             mnuStock.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // mnuConfig
+            // 
+            mnuConfig.BackColor = Color.Transparent;
+            mnuConfig.Cursor = Cursors.Hand;
+            mnuConfig.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            mnuConfig.ForeColor = Color.FromArgb(64, 64, 64);
+            mnuConfig.Location = new Point(3, 324);
+            mnuConfig.Name = "mnuConfig";
+            mnuConfig.Padding = new Padding(6, 0, 0, 0);
+            mnuConfig.Size = new Size(189, 32);
+            mnuConfig.TabIndex = 14;
+            mnuConfig.Text = "⚙ Configuración";
+            mnuConfig.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // label7
             // 
             label7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label7.BackColor = Color.Transparent;
             label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.SlateGray;
-            label7.Location = new Point(6, 562);
+            label7.Location = new Point(3, 526);
             label7.Name = "label7";
             label7.Size = new Size(194, 23);
             label7.TabIndex = 7;
@@ -487,7 +499,7 @@
             label2.ForeColor = Color.Black;
             label2.Location = new Point(6, 37);
             label2.Name = "label2";
-            label2.Size = new Size(194, 23);
+            label2.Size = new Size(151, 23);
             label2.TabIndex = 2;
             label2.Text = "📁 Repositorio";
             label2.TextAlign = ContentAlignment.MiddleLeft;
@@ -495,12 +507,12 @@
             // flowLayoutPanel1
             // 
             flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.BackColor = Color.FromArgb(220, 227, 236);
+            flowLayoutPanel1.BackColor = Color.FromArgb(224, 224, 224);
             flowLayoutPanel1.Dock = DockStyle.Bottom;
-            flowLayoutPanel1.Location = new Point(0, 588);
+            flowLayoutPanel1.Location = new Point(0, 552);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Padding = new Padding(12);
-            flowLayoutPanel1.Size = new Size(206, 122);
+            flowLayoutPanel1.Size = new Size(206, 158);
             flowLayoutPanel1.TabIndex = 0;
             // 
             // btnDashboard
@@ -841,5 +853,6 @@
         private ToolStripMenuItem tsmScanner;
         private Panel panel1;
         private Button btnQuote;
+        private Button btnToggleMenu;
     }
 }
