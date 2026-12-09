@@ -20,7 +20,7 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
         public event EventHandler? ViewLoaded;
         public event EventHandler? ViewClosed;
 
-        private QuoteDto? _selectedQuote;
+        private readonly QuoteDto? _selectedQuote;
         private bool _moving = false;
         private Point _initialPos;
 
@@ -32,9 +32,9 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
 
         private void InitializeForm()
         {
-            //this.Load += OnControlLoad;
+            this.Load += OnControlLoad;
             this.FormClosing += OnFormClosing;
-            //this.btnInsert.Click += OnBtnInsertClick;
+            this.btnInsert.Click += OnBtnInsertClick;
             this.pnlTitle.MouseDown += PnlTitle_MouseDown;
             this.pnlTitle.MouseMove += PnlTitle_MouseMove;
             this.pnlTitle.MouseUp += PnlTitle_MouseUp;
@@ -42,15 +42,28 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
             UIHelper.RoundControl(this, 15);
         }
 
+        private void OnControlLoad(object? sender, EventArgs e)
+        {
+            UIHelper.RoundControl(this, 15);
+        }
+
         private void OnFormClosing(object? sender, EventArgs e)
         {
             ViewClosed?.Invoke(this, EventArgs.Empty);
-            //this.btnInsert.Click -= OnBtnInsertClick;
-            //this.Load -= OnControlLoad;
+            
+            this.Load -= OnControlLoad;
             this.pnlTitle.MouseDown -= PnlTitle_MouseDown;
             this.pnlTitle.MouseMove -= PnlTitle_MouseMove;
             this.pnlTitle.MouseUp -= PnlTitle_MouseUp;
             this.FormClosing -= OnFormClosing;
+        }
+
+        private void OnBtnInsertClick(object? sender, EventArgs e)
+        {
+            // POCO a 0
+            var quoteDetail = new FrmQuoteDetail();
+            //quoteDetail.Parent = this.Parent;
+            quoteDetail.Show(this);
         }
 
         private void PnlTitle_MouseDown(object? sender, MouseEventArgs e)
@@ -74,10 +87,6 @@ namespace ERP.Views.WinForms.UI.Views.Modules.Quote
         {
             this._moving = false;
         }
-
-
-
-
 
         public void DisplayErrors(List<string> errors)
         {

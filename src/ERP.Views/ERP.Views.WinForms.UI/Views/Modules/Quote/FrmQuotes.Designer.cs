@@ -41,17 +41,21 @@
             icardOrder1 = new ERP.Views.WinForms.UI.Controls.ItemCards.Billing.icardOrder();
             btnInsert = new Button();
             label2 = new Label();
+            pnlDetail = new Panel();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             pnlTitle.SuspendLayout();
             pnlList.SuspendLayout();
+            pnlDetail.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(139, 123);
+            label1.ForeColor = Color.FromArgb(0, 64, 0);
+            label1.Location = new Point(10, 263);
             label1.Name = "label1";
-            label1.Size = new Size(602, 44);
+            label1.Size = new Size(231, 44);
             label1.TabIndex = 0;
             label1.Text = "// TODO : Hire me";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -66,14 +70,14 @@
             pnlTitle.Dock = DockStyle.Top;
             pnlTitle.Location = new Point(0, 0);
             pnlTitle.Name = "pnlTitle";
-            pnlTitle.Size = new Size(781, 31);
+            pnlTitle.Size = new Size(892, 31);
             pnlTitle.TabIndex = 105;
             // 
             // lblIcon
             // 
             lblIcon.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblIcon.ForeColor = Color.White;
-            lblIcon.Location = new Point(29, 1);
+            lblIcon.Location = new Point(27, 0);
             lblIcon.Name = "lblIcon";
             lblIcon.Size = new Size(34, 30);
             lblIcon.TabIndex = 108;
@@ -87,7 +91,7 @@
             btnMinimize.FlatStyle = FlatStyle.Flat;
             btnMinimize.Font = new Font("Marlett", 8.25F);
             btnMinimize.ForeColor = Color.White;
-            btnMinimize.Location = new Point(721, 0);
+            btnMinimize.Location = new Point(832, 0);
             btnMinimize.Margin = new Padding(4, 3, 4, 3);
             btnMinimize.Name = "btnMinimize";
             btnMinimize.Size = new Size(30, 31);
@@ -102,7 +106,7 @@
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Marlett", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 2);
             btnClose.ForeColor = Color.White;
-            btnClose.Location = new Point(751, 0);
+            btnClose.Location = new Point(862, 0);
             btnClose.Margin = new Padding(4, 3, 4, 3);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(30, 31);
@@ -117,7 +121,7 @@
             lblQuoteTtile.ForeColor = Color.White;
             lblQuoteTtile.Location = new Point(305, 4);
             lblQuoteTtile.Name = "lblQuoteTtile";
-            lblQuoteTtile.Size = new Size(100, 23);
+            lblQuoteTtile.Size = new Size(211, 23);
             lblQuoteTtile.TabIndex = 0;
             lblQuoteTtile.Text = "Presupuestos";
             lblQuoteTtile.TextAlign = ContentAlignment.MiddleCenter;
@@ -126,18 +130,18 @@
             // 
             pnlFooter.BackColor = Color.FromArgb(15, 76, 129);
             pnlFooter.Dock = DockStyle.Bottom;
-            pnlFooter.Location = new Point(0, 270);
+            pnlFooter.Location = new Point(0, 384);
             pnlFooter.Name = "pnlFooter";
-            pnlFooter.Size = new Size(781, 4);
+            pnlFooter.Size = new Size(892, 4);
             pnlFooter.TabIndex = 106;
             // 
             // lblSep001
             // 
             lblSep001.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             lblSep001.BackColor = Color.Silver;
-            lblSep001.Location = new Point(27, 74);
+            lblSep001.Location = new Point(0, 38);
             lblSep001.Name = "lblSep001";
-            lblSep001.Size = new Size(714, 2);
+            lblSep001.Size = new Size(835, 2);
             lblSep001.TabIndex = 108;
             // 
             // lblList
@@ -147,11 +151,11 @@
             lblList.FlatStyle = FlatStyle.Flat;
             lblList.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblList.ForeColor = Color.FromArgb(64, 64, 64);
-            lblList.Location = new Point(29, 53);
+            lblList.Location = new Point(10, 12);
             lblList.Name = "lblList";
-            lblList.Size = new Size(223, 17);
+            lblList.Size = new Size(78, 17);
             lblList.TabIndex = 109;
-            lblList.Text = " Listado de Presupuestos";
+            lblList.Text = " Listado:";
             lblList.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlList
@@ -159,7 +163,7 @@
             pnlList.BackColor = Color.Transparent;
             pnlList.Controls.Add(icardOrder1);
             pnlList.Controls.Add(btnInsert);
-            pnlList.Location = new Point(29, 88);
+            pnlList.Location = new Point(10, 59);
             pnlList.Name = "pnlList";
             pnlList.Size = new Size(104, 160);
             pnlList.TabIndex = 110;
@@ -193,32 +197,52 @@
             // 
             // label2
             // 
-            label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(139, 167);
+            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            label2.BackColor = Color.WhiteSmoke;
+            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.FromArgb(15, 76, 129);
+            label2.Location = new Point(679, 263);
             label2.Name = "label2";
-            label2.Size = new Size(602, 44);
+            label2.Size = new Size(153, 44);
             label2.TabIndex = 111;
             label2.Text = "Find me on LinkedIn";
             label2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // pnlDetail
+            // 
+            pnlDetail.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pnlDetail.Controls.Add(flowLayoutPanel1);
+            pnlDetail.Controls.Add(label2);
+            pnlDetail.Controls.Add(lblSep001);
+            pnlDetail.Controls.Add(pnlList);
+            pnlDetail.Controls.Add(lblList);
+            pnlDetail.Controls.Add(label1);
+            pnlDetail.Location = new Point(27, 48);
+            pnlDetail.Name = "pnlDetail";
+            pnlDetail.Size = new Size(835, 314);
+            pnlDetail.TabIndex = 112;
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Location = new Point(120, 59);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(699, 201);
+            flowLayoutPanel1.TabIndex = 112;
             // 
             // FrmQuote
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(781, 274);
-            Controls.Add(label2);
-            Controls.Add(pnlList);
-            Controls.Add(lblSep001);
-            Controls.Add(lblList);
+            ClientSize = new Size(892, 388);
+            Controls.Add(pnlDetail);
             Controls.Add(pnlFooter);
             Controls.Add(pnlTitle);
-            Controls.Add(label1);
             FormBorderStyle = FormBorderStyle.None;
             Name = "FrmQuote";
             pnlTitle.ResumeLayout(false);
             pnlList.ResumeLayout(false);
+            pnlDetail.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -237,5 +261,7 @@
         private Controls.ItemCards.Billing.icardOrder icardOrder1;
         private Button btnInsert;
         private Label label2;
+        private Panel pnlDetail;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }
