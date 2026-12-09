@@ -71,7 +71,7 @@ public static class UIHelper
         container.Controls.Add(lblCenter);
         container.Controls.Add(lblNext);
 
-        container.BackColor = Color.FromArgb(232, 234, 237);
+        container.BackColor = _pillBackColor;
 
         RoundControl(container, container.Height);
     }
