@@ -1,11 +1,12 @@
 ﻿using System;
 using ERP.Application.Common;
+using ERP.Application.Modules.MasterData.Users;
 
 /// <summary>
 /// Define las operaciones de lógica de negocio para la gestión de usuarios.
 /// </summary>
 
-namespace ERP.Application.Modules.Users.Service;
+namespace ERP.Application.Modules.MasterData.Users.Service;
 
 public interface IUserWriteService
 {

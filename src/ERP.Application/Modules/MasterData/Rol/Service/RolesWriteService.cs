@@ -1,11 +1,11 @@
 ﻿using System;
-
 using ERP.Application.Common;
-using ERP.Application.Modules.Rol.Repository;
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Rol.Repository;
 using ERP.Domain.Entity;
 using ERP.Domain.Interfaces.Authentication;
 
-namespace ERP.Application.Modules.Rol.Service;
+namespace ERP.Application.Modules.MasterData.Rol.Service;
 
 public sealed class RolesWriteService : IRolesWriteService
 {

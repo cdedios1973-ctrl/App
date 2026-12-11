@@ -1,11 +1,12 @@
-﻿using System;
+﻿using ERP.Application.Modules.MasterData.Rol;
+using System;
 using System.Collections.Generic;
 
 /// <summary>
 /// Define la operación de búsqueda para la gestión de Roles.
 /// </summary>
 
-namespace ERP.Application.Modules.Rol.Service;
+namespace ERP.Application.Modules.MasterData.Rol.Service;
 
 public interface IRolesReadService
 {

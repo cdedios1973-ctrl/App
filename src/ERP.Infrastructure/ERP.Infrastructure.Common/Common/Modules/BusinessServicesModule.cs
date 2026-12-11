@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using ERP.Application.Authentication.LoginService;
 using ERP.Application.DemoSetup.Service;
-using ERP.Application.Modules.Users.Service;
-using ERP.Application.Modules.Rol.Service;
 using Microsoft.Extensions.DependencyInjection;
+using ERP.Application.Modules.MasterData.Rol.Service;
+using ERP.Application.Modules.MasterData.Users.Service;
 
 namespace ERP.Infrastructure.Common.Start.Modules;
 

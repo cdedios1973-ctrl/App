@@ -1,7 +1,8 @@
-﻿using System;
+﻿using ERP.Application.Modules.MasterData.Rol;
+using System;
 using System.Collections.Generic;
 
-namespace ERP.Application.Modules.Rol.Repository;
+namespace ERP.Application.Modules.MasterData.Rol.Repository;
 
 /// <summary>
 /// Esta interfaz define la accion básica para leer datos de la tabla Roles en la base de datos.

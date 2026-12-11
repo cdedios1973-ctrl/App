@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
-
-using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.MasterData.Rol;
 using ERP.Views.Presenter.Modules.Rol;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;
 using ERP.Views.WinForms.UI.Helper;

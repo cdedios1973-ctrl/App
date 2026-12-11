@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Data.Sqlite;
 using ERP.Application.Common.Interfaces;
-using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Rol.Repository;
 using ERP.Domain.Interfaces.Authentication;
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Rol.Repository;
 
 namespace ERP.Infrastructure.Sqlite;
 

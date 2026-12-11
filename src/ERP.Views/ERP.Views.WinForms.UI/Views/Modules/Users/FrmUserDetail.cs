@@ -1,5 +1,5 @@
-﻿using ERP.Application.Modules.Nas;
-using ERP.Application.Modules.Rol;
+﻿using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.Nas;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Helper;
 

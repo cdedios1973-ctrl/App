@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-
 using ERP.Application.Modules.Quote.Repository;
 using ERP.Application.Modules.Quote.Service;
 using Microsoft.Extensions.DependencyInjection;

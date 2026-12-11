@@ -1,7 +1,7 @@
 ﻿using System;
 using ERP.Domain.Entity;
 
-namespace ERP.Application.Modules.Rol.Repository;
+namespace ERP.Application.Modules.MasterData.Rol.Repository;
 
 /// <summary>
 /// Esta interfaz define las acciones básicas para guardar, cambiar o borrar (soft-delete) registros de la base de datos.

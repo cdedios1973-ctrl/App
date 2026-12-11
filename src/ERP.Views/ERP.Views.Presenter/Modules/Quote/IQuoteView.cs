@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-
 using ERP.Application.Modules.Quote;
 
 namespace ERP.Views.Presenter.Modules.Quote;

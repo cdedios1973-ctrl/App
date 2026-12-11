@@ -4,7 +4,7 @@
 /// FilterDto de la tabla maestra 'User' (Vista).
 /// </summary>
 
-namespace ERP.Application.Modules.Users;
+namespace ERP.Application.Modules.MasterData.Users;
 
 public sealed record class UserFilterDto
 {

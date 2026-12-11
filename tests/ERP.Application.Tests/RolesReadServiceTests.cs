@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Security;
-using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Rol.Repository;
-using ERP.Application.Modules.Rol.Service;
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Rol.Repository;
+using ERP.Application.Modules.MasterData.Rol.Service;
 using ERP.Domain.Interfaces.Authentication;
 using Moq;
 using Xunit;

@@ -1,11 +1,12 @@
-﻿using System;
+﻿using ERP.Application.Modules.MasterData.Users;
+using System;
 using System.Collections.Generic;
 
 /// <summary>
 /// Define la operación de búsqueda para la gestión de usuarios.
 /// </summary>
 
-namespace ERP.Application.Modules.Users.Service;
+namespace ERP.Application.Modules.MasterData.Users.Service;
 
 public interface IUserReadService
 {

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ERP.Application.Modules.Quote;
+using System;
 using System.Collections.Generic;
 
 /// <summary>

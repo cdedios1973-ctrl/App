@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Modules.Users.Repository;
-using ERP.Application.Modules.Rol.Repository;
 using ERP.Application.Authentication.Repository;
 using ERP.Application.DemoSetup.Repository;
 using ERP.Infrastructure.Sqlite;
 using ERP.Infrastructure.Sqlite.Installation;
 using Microsoft.Extensions.DependencyInjection;
+using ERP.Application.Modules.MasterData.Rol.Repository;
+using ERP.Application.Modules.MasterData.Users.Repository;
 
 namespace ERP.Infrastructure.Common.Start.Modules;
 

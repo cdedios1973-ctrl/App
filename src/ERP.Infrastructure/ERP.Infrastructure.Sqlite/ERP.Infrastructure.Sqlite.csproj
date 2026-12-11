@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\005_Table_Tax.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\008_Table_QuoteLine.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\007_Table_Quote.sql" />
+    <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\006_Table_Product.sql" />
     <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\000_Table_Roles.sql" />
     <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\100_Roles_Seed.sql" />
     <EmbeddedResource Include="InstallSqlite\SqLiteIniScripts\103_UserLogin_Seed.sql" />

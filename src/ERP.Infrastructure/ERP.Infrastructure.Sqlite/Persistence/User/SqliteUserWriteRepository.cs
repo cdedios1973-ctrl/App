@@ -2,8 +2,8 @@
 using Microsoft.Data.Sqlite;
 using ERP.Domain.Entity;
 using ERP.Application.Common.Interfaces;
-using ERP.Application.Modules.Users.Repository;
 using ERP.Domain.Interfaces.Authentication;
+using ERP.Application.Modules.MasterData.Users.Repository;
 
 namespace ERP.Infrastructure.Sqlite;
 

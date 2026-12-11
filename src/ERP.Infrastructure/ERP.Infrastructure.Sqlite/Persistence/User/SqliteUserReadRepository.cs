@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Text;
 using ERP.Application.Common.Interfaces;
-using ERP.Application.Modules.Users;
-using ERP.Application.Modules.Users.Repository;
+using ERP.Application.Modules.MasterData.Users;
+using ERP.Application.Modules.MasterData.Users.Repository;
 using ERP.Domain.Interfaces.Authentication;
 using Microsoft.Data.Sqlite;
 

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace ERP.Application.Modules.Rol;
+namespace ERP.Application.Modules.MasterData.Rol;
 
 public sealed record class RolesFilterDto
 {

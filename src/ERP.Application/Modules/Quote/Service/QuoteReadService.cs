@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using ERP.Application.Modules.Quote;
 using ERP.Application.Modules.Quote.Repository;
 using ERP.Domain.Interfaces.Authentication;
 

@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
-using ERP.Application.Modules.Quote;
 using ERP.Views.Presenter.Modules.Quote;
 using ERP.Views.WinForms.UI.Helper;
 using System.ComponentModel;
+using ERP.Application.Modules.Quote;
 
 namespace ERP.Views.WinForms.UI.Views.Modules.Quote
 {

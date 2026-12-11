@@ -1,7 +1,7 @@
 ﻿using ERP.Application.Common;
-using ERP.Application.Modules.Users;
-using ERP.Application.Modules.Users.Repository;
-using ERP.Application.Modules.Users.Service;
+using ERP.Application.Modules.MasterData.Users;
+using ERP.Application.Modules.MasterData.Users.Repository;
+using ERP.Application.Modules.MasterData.Users.Service;
 using ERP.Domain.Entity;
 using ERP.Domain.Interfaces.Authentication;
 using Moq;

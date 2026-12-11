@@ -69,6 +69,12 @@ internal sealed class SqLiteDbInstaller : ICreateRepository
 
             transaction.Commit();
 
+            // Activar WAL de forma persistente (Modo monopuesto)
+            using (var walCmd = new SqliteCommand("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;", connection))
+            {
+                walCmd.ExecuteNonQuery();
+            }
+
             this._statusNotifier.NotifyStatus("SQLite", "Estructura y semillas instaladas con éxito.", "OK");
             return true;
 

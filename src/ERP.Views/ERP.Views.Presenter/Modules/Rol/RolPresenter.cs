@@ -1,7 +1,7 @@
 ﻿using System;
 using ERP.Application.Common;
-using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Rol.Service;
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Rol.Service;
 using ERP.Domain.Interfaces.Authentication;
 
 /// <summary>

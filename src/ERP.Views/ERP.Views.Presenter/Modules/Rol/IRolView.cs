@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.MasterData.Rol;
 
 namespace ERP.Views.Presenter.Modules.Rol;
 

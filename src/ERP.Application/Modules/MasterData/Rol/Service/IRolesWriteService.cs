@@ -1,11 +1,12 @@
 ﻿using System;
 using ERP.Application.Common;
+using ERP.Application.Modules.MasterData.Rol;
 
 /// <summary>
 /// Define las operaciones de lógica de negocio para la gestión de Roles.
 /// </summary>
 
-namespace ERP.Application.Modules.Rol.Service;
+namespace ERP.Application.Modules.MasterData.Rol.Service;
 
 public interface IRolesWriteService
 {

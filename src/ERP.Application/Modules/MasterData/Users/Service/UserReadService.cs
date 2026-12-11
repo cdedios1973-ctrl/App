@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using ERP.Application.Modules.Users.Repository;
+using ERP.Application.Modules.MasterData.Users;
+using ERP.Application.Modules.MasterData.Users.Repository;
 using ERP.Domain.Interfaces.Authentication;
 
-namespace ERP.Application.Modules.Users.Service;
+namespace ERP.Application.Modules.MasterData.Users.Service;
 
 public sealed class UserReadService : IUserReadService
 {

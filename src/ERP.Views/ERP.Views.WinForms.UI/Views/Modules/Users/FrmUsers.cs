@@ -2,10 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
-
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Users;
 using ERP.Application.Modules.Nas;
-using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Users;
 using ERP.Views.Presenter.Modules.Nas;
 using ERP.Views.Presenter.Modules.Users;
 using ERP.Views.WinForms.UI.Controls.ItemCards.Admin;

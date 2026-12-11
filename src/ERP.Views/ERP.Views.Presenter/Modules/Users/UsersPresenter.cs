@@ -1,14 +1,14 @@
 ﻿using System;
 
 using ERP.Application.Common;
-using ERP.Application.Modules.Users;
-using ERP.Application.Modules.Rol;
+using ERP.Application.Modules.MasterData.Users;
 using ERP.Application.Modules.Nas;
 using ERP.Application.Modules.Nas.Service;
-using ERP.Application.Modules.Rol.Service;
-using ERP.Application.Modules.Users.Service;
 using ERP.Domain.Interfaces.Authentication;
 using ERP.Views.Presenter.Modules.Nas;
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Rol.Service;
+using ERP.Application.Modules.MasterData.Users.Service;
 
 /// <summary>
 /// 

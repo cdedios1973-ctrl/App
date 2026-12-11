@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-
+using ERP.Application.Modules.MasterData.Rol;
+using ERP.Application.Modules.MasterData.Users;
 using ERP.Application.Modules.Nas;
-using ERP.Application.Modules.Rol;
-using ERP.Application.Modules.Users;
 
 namespace ERP.Views.Presenter.Modules.Users;
 
