@@ -29,4 +29,5 @@ public sealed record class QuoteDto
         this.CustomerName = customerName;
         this.QuoteDate = quoteDate;
     }
+
 }
